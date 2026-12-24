@@ -321,7 +321,7 @@ function vRev(){
   for(let d=1;d<=dias;d++){const s=ymd(new Date(y,m-1,d));const rv=Object.values(S.revs).filter(r=>r.data===s&&r.st!=='rem');const tm=S.dono&&s>=INICIO&&s<PROVA?temaDoDia(s):null;
     cells+='<button data-dia="'+s+'" class="'+(s===t?'td':'')+'"><b>'+d+'</b>'+(tm?'<span class="pip" style="background:'+TEMAS[tm].c+';opacity:.35"></span>':'')+rv.map(r=>'<span class="pip" style="background:'+TEMAS[GB(r.b).tema].c+'"></span>').join('')+'</button>'}
   let h='<div class="row" style="justify-content:space-between;margin-top:8px"><button class="ic" data-mes="-1" aria-label="Mês anterior">‹</button><h2 style="text-transform:capitalize">'+MS[m-1]+' '+y+'</h2><button class="ic" data-mes="1" aria-label="Próximo mês">›</button></div>';
-  h+='<div class="cal">'+DS.map(x=>'<span class="h">'+x+'</span>').join('')+cells+'</div><p class="note">Faixa clara: tema do dia. Faixa forte: revisão marcada. Toque num dia para ver.</p>';
+  h+='<div class="cal">'+DS.map(x=>'<span class="h">'+x+'</span>').join('')+cells+'</div><p class="note">'+(S.dono?'Faixa clara: tema do dia. Faixa forte: revisão marcada.':'Dia marcado: revisão do tema que você estudou.')+' Toque num dia para ver.</p>';
   const prox=Object.values(S.revs).filter(r=>r.st==='pend').sort((a,b)=>a.data<b.data?-1:1);
   h+='<div class="card"><h3>Próximas revisões</h3>'+(prox.length?prox.slice(0,12).map(liRev).join(''):'<p class="sub">Nenhuma ainda. Cada bloco que você termina marca a primeira revisão do tema na semana seguinte.</p>')+'</div>';
   const feitas=Object.values(S.revs).filter(r=>r.st==='feita').sort((a,b)=>a.data<b.data?1:-1);
