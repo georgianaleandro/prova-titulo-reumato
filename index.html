@@ -73,7 +73,19 @@ nav.tabs svg{width:22px;height:22px}
 .pl button{background:var(--card2);border:1px solid var(--line);border-radius:8px;min-height:64px;padding:3px;display:flex;flex-direction:column;align-items:stretch;gap:2px;font-size:11px;text-align:left}
 .pl button.td{outline:2px solid var(--pri)}
 .pl button b{font-size:11px;text-align:right;color:var(--mut)}
-.pl .ch{display:block;border-radius:4px;padding:1px 3px;font-size:10px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font-weight:600}
+.pl .ch{display:block;border-radius:4px;padding:2px 3px 2px 4px;font-size:9.5px;line-height:1.2;white-space:normal;overflow-wrap:anywhere;color:#fff;font-weight:600;border-left:4px solid transparent}
+.wrap.larga{max-width:1080px}
+.pl button{min-height:84px}
+.vt{display:flex;gap:6px;margin-top:10px}.vt button{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:6px;font:inherit;font-size:14px;font-weight:700;color:var(--ink)}.vt button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.sem{margin-top:8px}.sem .dl{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font:inherit;color:var(--ink)}
+.sem .dl:first-child{border-top:0}.sem .dl .dd{width:64px;flex:none;font-size:13px;color:var(--mut)}.sem .dl.td .dd{color:var(--pri);font-weight:800}
+.sem .ch{display:inline-block;border-radius:5px;padding:3px 7px;font-size:13px;line-height:1.3;color:#fff;font-weight:600;margin:0 4px 4px 0;border-left:5px solid transparent}
+.fcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:12px;min-height:180px}
+.fcard .fr{font-size:19px;font-weight:700;line-height:1.35}
+.fcard .vs{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.fcard .vs p{margin:6px 0}
+.gr{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.gr button{border:0;border-radius:12px;padding:10px 4px;font:inherit;font-weight:800;color:#fff;font-size:14px}.gr small{display:block;font-weight:600;opacity:.9;font-size:11px}
+.mini{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin:6px 0 12px}.mini span{font-size:11px;text-align:center;border-radius:6px;padding:3px 0;min-height:30px;background:var(--card2);color:var(--ink)}.mini span.h{background:none;color:var(--mut);min-height:0}.mini span i{display:block;font-style:normal;font-size:10px;color:var(--mut)}.mini span.st-ok,.mini span.st-late,.mini span.st-pend{color:#fff}.mini span.st-ok i,.mini span.st-late i,.mini span.st-pend i{color:#fff}
 .st-ok{background:var(--ok)}.st-pend{background:#8a92a6}.st-late{background:#f08a24}
 .tk{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
 .tk:first-of-type{border-top:0}.tk .sw{width:12px;height:12px;border-radius:50%;flex:none}
@@ -146,7 +158,7 @@ function poolTema(t,n){const vis=respondidas();const nI=Math.max(3,Math.round(n/
   return ids.slice(0,n)}
 function idDia(t,d){return 'PV_'+t+'_'+d}
 
-const S={banco:null,Q:{},B:{},db:null,uid:null,cfg:{quinta:'alternar',meta:60,revN:8,diaN:20},ses:{},revs:{},erros:{},prat:{},tab:'hoje',cur:null,loaded:false,offline:false,dono:false,abre:null};
+const S={banco:null,Q:{},B:{},db:null,uid:null,cfg:{quinta:'alternar',meta:60,revN:8,diaN:20},ses:{},revs:{},erros:{},prat:{},fc:{},fclog:{},fcs:null,tab:'hoje',cur:null,loaded:false,offline:false,dono:false,abre:null};
 
 /* ---------- gravação (uma escrita por documento por vez) ---------- */
 const fila={};
@@ -159,6 +171,8 @@ function salvaSes(s){S.ses[s.id]=s;grava(base()+'/ses/'+s.id,s)}
 function salvaRev(r){S.revs[r.id]=r;grava(base()+'/revs/'+r.id,r)}
 function salvaErro(qid,o){if(o){S.erros[qid]=o;grava(base()+'/erros/'+qid,o)}else{delete S.erros[qid];grava(base()+'/erros/'+qid,null,true)}}
 function salvaPrat(id,o){S.prat[id]=o;grava(base()+'/prat/'+id,o)}
+function salvaFc(id,o){S.fc[id]=o;grava(base()+'/fc/'+id,o)}
+function logFc(d,k){const o={novos:0,revs:0,...(S.fclog[d]||{})};o[k]++;S.fclog[d]=o;grava(base()+'/fclog/'+d,o)}
 function salvaCfg(){grava('data/users/'+S.uid+'/u',S.cfg)}
 function aviso(t){const m=$('#mod');m.innerHTML='<div class="modal"><div><p>'+esc(t)+'</p><button class="btn pri" id="mok">Ok</button></div></div>';$('#mok').onclick=()=>m.innerHTML=''}
 
@@ -238,15 +252,16 @@ function avanca(){const c=S.cur,s=S.ses[c.sid];
   Object.assign(c,{sel:null,ch:false,cut:{},mostra:false});render();scrollTo(0,0)}
 
 /* ---------- telas ---------- */
-const ICON={hoje:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',quest:'<path d="M4 5h16M4 12h16M4 19h10"/>',rev:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',prat:'<path d="M9 3h6v4H9zM6 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1M8 13h8M8 17h5"/>',des:'<path d="M5 20V10M12 20V4M19 20v-7"/>'};
-const TABS=[['hoje','Hoje'],['quest','Questões'],['rev','Revisões'],['prat','Prática'],['des','Desempenho']];
+const ICON={hoje:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',quest:'<path d="M4 5h16M4 12h16M4 19h10"/>',rev:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',prat:'<path d="M9 3h6v4H9zM6 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1M8 13h8M8 17h5"/>',des:'<path d="M5 20V10M12 20V4M19 20v-7"/>',fc:'<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>'};
+const TABS=[['hoje','Hoje'],['quest','Questões'],['fc','Flashcards'],['prat','Prática'],['des','Desempenho']];
 function nav(){$('#tabs').innerHTML=TABS.map(([k,n])=>'<button data-tab="'+k+'" class="'+(S.tab===k?'on':'')+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICON[k]+'</svg>'+n+'</button>').join('')}
 const tagT=t=>'<span class="tag" style="background:'+TEMAS[t].c+'">'+esc(TEMAS[t].n)+'</span>';
 
 function render(){
   nav();const a=$('#app');
   if(!S.banco){a.innerHTML='<p class="sub">Carregando o banco de questões…</p>';return}
-  const f={hoje:vInicio,plano:vHoje,quest:vQuest,rev:vRev,prat:vPrat,des:vDes,q:vQ,res:vRes,cfg:vCfg,caso:vCaso,est:vEst}[S.tab]||vHoje;
+  memo={};a.classList?.toggle('larga',S.tab==='hoje');
+  const f={hoje:vInicio,plano:vHoje,quest:vQuest,rev:vRev,prat:vPrat,des:vDes,q:vQ,res:vRes,cfg:vCfg,caso:vCaso,est:vEst,fc:vFc,fcs:vFcs}[S.tab]||vHoje;
   a.innerHTML=(S.offline?'<div class="warn">'+(S.uid?'Sem conexão agora. Suas respostas ficam guardadas neste aparelho e sobem quando a internet voltar.':'Seu progresso não está sendo salvo porque você não entrou com o Google.')+'</div>':'')+f()+(S.tab==='cfg'&&S.email?'<div class="card"><h3>Conta</h3><p class="sub">Entrou como '+esc(S.email)+'. Seu progresso fica salvo nessa conta do Google.</p><button class="btn" id="sair">Sair</button></div>':'');
   hotSnap()}
 
@@ -293,6 +308,53 @@ function contadorGeral(){const g=contaProvas(null);let h='<div class="card"><div
 const CURTO={AR:'AR',VAS:'Vasculites',SPA:'EpA',NI:'Não imune',OST:'Osteomet.',COL:'Colagenoses'};
 let mesPainel=null;
 function stDe(feito,d){return feito?'ok':(d<hoje()?'late':'pend')}
+let memo={};
+const MEMO=(k,f)=>k in memo?memo[k]:(memo[k]=f());
+function fxAnos(ys){ys=[...new Set(ys)].sort((a,b)=>b-a);if(!ys.length)return '';if(ys.length===1)return String(ys[0]);return ys[0]+'–'+ys[ys.length-1]}
+function anosDia(tema,d){
+  const s=S.ses['b_'+idDia(tema,d)];
+  if(s&&s.qids){const ys=s.qids.map(q=>S.Q[q]&&S.Q[q].prova).filter(Boolean);return ys.length?'provas '+fxAnos(ys):'inéditas e erros'}
+  const t=hoje();if(d<t)return '';
+  const vis=MEMO('vis',respondidas),rest=MEMO('rest_'+tema,()=>provasDe(tema).filter(q=>!vis[q.id]));
+  const per=Math.max(1,S.cfg.diaN-Math.max(3,Math.round(S.cfg.diaN/4)));
+  let j=0,x=t;while(x<d){if(temaDoDia(x)===tema||(x<INICIO&&x===t&&DIA_TEMA[wd(x)]===tema)){const se=S.ses['b_'+idDia(tema,x)];if(!(se&&se.fim))j++}x=addD(x,1)}
+  const sl=rest.slice(j*per,(j+1)*per);return sl.length?'provas '+fxAnos(sl.map(q=>q.prova)):'inéditas e erros'}
+/* ---------- flashcards: plano ---------- */
+const FC_INI='2027-01-16',FC_FIM='2027-04-03';
+const fcCards=()=>S.banco&&S.banco.fc?S.banco.fc.cards:[];
+const fcOrdem=()=>MEMO('fcord',()=>fcCards().map((c,i)=>[c,i]).sort((a,b)=>a[0].p-b[0].p||a[1]-b[1]).map(x=>x[0]));
+const fcDiaEstudo=d=>d>=FC_INI&&d<=FC_FIM&&!(S.dono&&wd(d)===4);
+function fcDiasEntre(a,b){let n=0,d=a;while(d<=b){if(fcDiaEstudo(d))n++;d=addD(d,1)}return n}
+const fcBase=()=>Math.ceil(fcCards().length/Math.max(1,fcDiasEntre(FC_INI,FC_FIM)));
+function fcCumFixo(d){const m=MEMO('fccum',()=>{let f=fcCards().length,left=fcDiasEntre(FC_INI,FC_FIM),c=0,x=FC_INI;const o={};while(x<=FC_FIM){if(fcDiaEstudo(x)){const q=Math.min(f,Math.ceil(f/Math.max(1,left)));c+=q;f-=q;left--}o[x]=c;x=addD(x,1)}return o});return d<FC_INI?0:d>FC_FIM?fcCards().length:m[d]}
+const fcAprend=ate=>Object.values(S.fc).filter(x=>x&&x.ini&&(!ate||x.ini<=ate)).length;
+function fcPlano(){return MEMO('fcplano',()=>{const t=hoje(),st=t>FC_INI?t:FC_INI;let f=fcCards().length-fcAprend(addD(t,-1)),left=fcDiasEntre(st,FC_FIM);const m={};let d=st;
+  while(d<=FC_FIM){if(fcDiaEstudo(d)){const q=Math.max(0,Math.min(f,Math.ceil(f/Math.max(1,left))));m[d]=q;f-=q;left--}d=addD(d,1)}return m})}
+const fcFeitosNoDia=d=>Object.values(S.fc).filter(x=>x&&x.ini===d).length;
+const fcNovosHoje=()=>{const t=hoje();return Math.max(0,(fcPlano()[t]||0)-fcFeitosNoDia(t))};
+const fcVencidos=d=>fcCards().filter(c=>{const s=S.fc[c.id];return s&&s.ini&&s.due&&s.due<=d});
+const fcVencemEm=d=>fcCards().filter(c=>{const s=S.fc[c.id];return s&&s.ini&&s.due===d}).length;
+function fcTarefa(d){
+  const t=hoje(),lg=S.fclog[d],feitos=lg?lg.novos+lg.revs:0;
+  if(d<t){if(fcDiaEstudo(d)){const plan=fcCumFixo(d);const ok=fcAprend(d)>=plan;
+      return {k:'fc',tema:null,st:ok?'ok':'late',lab:'Flashcards ('+(feitos||fcBase())+') · exame físico',txt:'Flashcards de exame físico',sub:feitos?feitos+' cartões estudados':'Nenhum cartão estudado',go:ok?'':'data-go="fc"'}}
+    return feitos?{k:'fc',tema:null,st:'ok',lab:'Flashcards ('+feitos+') · exame físico',txt:'Flashcards de exame físico',sub:feitos+' cartões estudados',go:''}:null}
+  if(d===t){const nv=fcNovosHoje(),rv=fcVencidos(t).length;if(!nv&&!rv&&!feitos)return null;
+    const fz=!nv&&!rv;return {k:'fc',tema:null,st:fz?'ok':'pend',lab:'Flashcards ('+(fz?feitos:nv+rv)+') · exame físico',txt:'Flashcards de exame físico',sub:fz?feitos+' cartões estudados hoje':nv+' novos e '+rv+' para revisar',go:'data-go="fc"'}}
+  const nv=fcPlano()[d]||0,rv=fcVencemEm(d);if(!nv&&!rv)return null;
+  return {k:'fc',tema:null,st:'pend',lab:'Flashcards ('+(nv+rv)+') · exame físico',txt:'Flashcards de exame físico',sub:nv+' novos e '+rv+' para revisar',go:''}}
+/* ---------- prova prática: agenda ---------- */
+function pratAgenda(){return MEMO('pag',()=>{const p=S.banco.pratica,out={};if(!p)return out;let ie=0,ic=0;
+  const add=(d,x)=>(out[d]=out[d]||[]).push(x);
+  const est=d=>{const c=p.estacoes[ie%p.estacoes.length];add(d,{tipo:'est',id:c.id,n:ie%p.estacoes.length+1,rep:ie>=p.estacoes.length,c});ie++};
+  const cas=d=>{const c=p.casos[ic%p.casos.length];add(d,{tipo:'caso',id:c.id,n:ic%p.casos.length+1,rep:ic>=p.casos.length,c});ic++};
+  let d='2027-01-04';while(d<='2027-03-28'){const w=wd(d);if(d<='2027-01-31'){if(w===1)est(d);if(w===0)cas(d)}else{if(w===1||w===6)est(d);if(w===6||w===0)cas(d)}d=addD(d,1)}
+  add('2027-04-03',{tipo:'sim',id:'sim1'});return out})}
+function pratTarefas(d){const t=hoje();return (pratAgenda()[d]||[]).map(x=>{
+  if(x.tipo==='sim'){const f=!!S.cfg.sim1;return {k:'sim',tema:null,st:stDe(f,d),lab:'Simulado prático completo',txt:'Simulado prático: 5 estações e 3 casos, com tempo de prova',sub:f?'Marcado como feito':'Faça em Prática, cronometrando',go:'data-tab="prat"',simok:!f}}
+  const r=S.prat[x.id],f=!!(r&&r.fim&&(!x.rep||(r.dFim&&r.dFim>=addD(d,-6))));
+  if(x.tipo==='est')return {k:'est',tema:null,st:stDe(f,d),lab:'Exame físico · estação '+x.n+(x.rep?' (refazer)':''),txt:x.c.titulo+(x.rep?' (refazer)':''),sub:f&&r.nota?'Nota '+r.nota+' de 0,75':'Estação de 0,75 ponto',go:'data-est="'+x.id+'"'};
+  return {k:'caso',tema:x.c.tema,st:stDe(f,d),lab:'Caso discursivo nº '+x.n+' · '+CURTO[x.c.tema]+(x.rep?' (refazer)':''),txt:x.c.titulo+(x.rep?' (refazer)':''),sub:f&&r.nota!=null?'Nota '+r.nota+' de '+x.c.max:'Caso clínico discursivo',go:'data-caso="'+x.id+'"'}})}
 function tarefasDia(d){
   const t=hoje(),out=[],usadas={};
   if(S.dono){
@@ -300,15 +362,17 @@ function tarefasDia(d){
     if(d>=INICIO&&d<PROVA)tema=temaDoDia(d);
     else if(d===t&&d<INICIO&&wd(d)!==4)tema=DIA_TEMA[wd(d)];
     if(tema){const sid='b_'+idDia(tema,d),se=S.ses[sid];usadas[sid]=1;
-      out.push({k:'dia',tema,st:stDe(se&&se.fim,d),lab:'Questões · '+CURTO[tema],txt:'Questões de prova do dia: '+TEMAS[tema].n,sub:se&&se.fim?se.pct+'% de acerto':(se?'Em andamento':S.cfg.diaN+' questões'),go:d===t?'data-go="dia" data-t="'+tema+'"':''})}
+      out.push({k:'dia',tema,st:stDe(se&&se.fim,d),lab:'Questões · '+CURTO[tema]+(anosDia(tema,d)?' · '+anosDia(tema,d):''),txt:'Questões do dia: '+TEMAS[tema].n+(anosDia(tema,d)?' ('+anosDia(tema,d)+')':''),sub:se&&se.fim?se.pct+'% de acerto':(se?'Em andamento':S.cfg.diaN+' questões'),go:d===t?'data-go="dia" data-t="'+tema+'"':''})}
     const b=d>=INICIO?CAL.porData[d]:null;
     if(b&&GB(b)&&GB(b).pronto){const sb=sesBloco(b),f=blocoFeito(b);usadas['b_'+b]=1;
-      out.push({k:'bloco',tema:GB(b).tema,st:stDe(f,d),lab:'Bônus · '+CURTO[GB(b).tema],txt:'Bônus: '+GB(b).titulo,sub:f&&sb?sb.pct+'% de acerto':'Inéditas comentadas',go:'data-go="'+(f?'refazer':'bloco')+'" data-b="'+b+'"'})}}
+      out.push({k:'bloco',tema:GB(b).tema,st:stDe(f,d),lab:'Questões · '+CURTO[GB(b).tema]+' · inéditas',txt:'Inéditas: '+GB(b).titulo,sub:f&&sb?sb.pct+'% de acerto':'Inéditas comentadas',go:'data-go="'+(f?'refazer':'bloco')+'" data-b="'+b+'"'})}}
   Object.values(S.revs).filter(r=>r.data===d&&r.st!=='rem').forEach(r=>{const g=GB(r.b);if(!g)return;usadas['r_'+r.id]=1;
-    out.push({k:'rev',tema:g.tema,st:stDe(r.st==='feita',d),lab:'Rev #'+r.n+' · '+CURTO[g.tema],txt:'Revisão #'+r.n+': '+g.titulo,sub:r.st==='feita'?r.pct+'% de acerto':'Etapa '+r.etapa+' de 4',go:r.st==='pend'?'data-go="rev" data-r="'+r.id+'"':'',rid:r.id})});
+    out.push({k:'rev',tema:g.tema,st:stDe(r.st==='feita',d),lab:'Revisão #'+r.n+' · '+CURTO[g.tema],txt:'Revisão #'+r.n+': '+g.titulo,sub:r.st==='feita'?r.pct+'% de acerto':'Etapa '+r.etapa+' de 4',go:r.st==='pend'?'data-go="rev" data-r="'+r.id+'"':'',rid:r.id})});
   Object.values(S.ses).filter(x=>x.fim&&x.dFim===d&&!usadas[x.id]&&x.tipo!=='rev').forEach(x=>{
-    const g=x.b&&GB(x.b),tm=g?g.tema:null;const lab=x.tipo==='erros'?'Erros':String(x.id).startsWith('ano_')?'Prova '+String(x.id).split('_')[1]:g?(g.virt?'Questões':'Bônus')+' · '+CURTO[tm]:'Questões';
+    const g=x.b&&GB(x.b),tm=g?g.tema:null;const lab=x.tipo==='erros'?'Erros':String(x.id).startsWith('ano_')?'Prova '+String(x.id).split('_')[1]:g?'Questões · '+CURTO[tm]+(g.virt?'':' · inéditas'):'Questões';
     out.push({k:'livre',tema:tm,st:'ok',lab,txt:'Feito: '+(x.tipo==='erros'?'treino da lista de erros':String(x.id).startsWith('ano_')?'Prova SBR '+String(x.id).split('_')[1]:g?g.titulo:'sessão de questões'),sub:x.pct+'% de acerto',go:''})});
+  if(S.dono)pratTarefas(d).forEach(x=>out.push(x));
+  const fc=fcTarefa(d);if(fc)out.push(fc);
   return out}
 function saudacao(){const hr=new Date().getHours();return hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite'}
 function painel(){
@@ -319,26 +383,49 @@ function painel(){
   if(S.dono){atrasados().forEach(({d,b})=>atr.push({st:'late',tema:GB(b).tema,txt:'Bônus: '+GB(b).titulo,sub:'Era para '+fmtc(d),go:'data-go="bloco" data-b="'+b+'"'}));
     let nd=0,d0=INICIO;while(d0<t&&d0<PROVA){const tm=temaDoDia(d0);if(tm){const se=S.ses['b_'+idDia(tm,d0)];if(!(se&&se.fim))nd++}d0=addD(d0,1)}
     if(nd)atr.push({st:'late',tema:null,txt:nd+(nd>1?' dias':' dia')+' de questões do tema sem fazer',sub:'Recupere pelo grande tema, em Questões',go:'data-tab="quest"'})}
+  {const ft=fcTarefa(addD(t,-1));if(ft&&ft.st==='late'&&!fcTarefa(t))atr.push({st:'late',tema:null,txt:'Flashcards de exame físico',sub:'Há cartões do plano para recuperar',go:'data-go="fc"'})}
+  if(S.dono){Object.keys(pratAgenda()).filter(d=>d<t).forEach(d=>pratTarefas(d).filter(x=>x.st==='late'&&x.k!=='sim').forEach(x=>atr.push({...x,sub:'Era para '+fmtc(d)})))}
   const nome=S.nome?', '+esc(S.nome):'';
   const pend=hoj.filter(x=>x.st!=='ok').length+atr.length;
   let h='<section class="hero"><p>'+esc(fmt(t))+'</p><h2>'+saudacao()+nome+'!</h2><p>'+(pend?'Essas são as tarefas que você precisa fazer hoje.':(hoj.length?'Você já fez todas as tarefas de hoje.':'Nada marcado para hoje. Escolha abaixo o que estudar.'))+'</p></section>';
   const li=x=>'<div class="tk"><span class="sw st-'+x.st+'"></span><div class="grow">'+(x.tema?'<span class="tag" style="background:'+TEMAS[x.tema].c+';margin-right:6px">'+esc(CURTO[x.tema])+'</span>':'')+'<b>'+esc(x.txt)+'</b><div class="sub">'+esc(x.sub)+'</div></div>'+(x.go&&x.st!=='ok'?'<button class="btn'+(x.st==='late'?'':' pri')+'" '+x.go+'>Fazer</button>':x.st==='ok'?'<span style="color:var(--ok);font-weight:800">Feita</span>':'')+'</div>';
   if(hoj.length||atr.length){const MX=5;h+='<div class="card">'+(hoj.length?'<h3>Tarefas de hoje</h3>'+hoj.map(li).join(''):'')+(atr.length?'<p class="sec" style="margin-top:'+(hoj.length?10:0)+'px">Atrasadas</p>'+atr.slice(0,MX).map(li).join('')+(atr.length>MX?'<p class="sub">E mais '+(atr.length-MX)+' atrasadas. Toque nos dias em laranja do planner para ver.</p>':''):'')+'</div>'}
-  if(!mesPainel)mesPainel=t.slice(0,7);
-  const[y,m]=mesPainel.split('-').map(Number),first=new Date(y,m-1,1),dias=new Date(y,m,0).getDate();
-  let cells='';for(let i=0;i<first.getDay();i++)cells+='<span></span>';
-  for(let d=1;d<=dias;d++){const s=ymd(new Date(y,m-1,d)),tk=tarefasDia(s);
-    cells+='<button data-dia="'+s+'" class="'+(s===t?'td':'')+'"><b>'+d+'</b>'+tk.slice(0,4).map(x=>'<span class="ch st-'+x.st+'">'+esc(x.lab)+'</span>').join('')+(tk.length>4?'<span class="sub" style="font-size:10px">+'+(tk.length-4)+'</span>':'')+'</button>'}
-  h+='<div class="card"><div class="row" style="justify-content:space-between"><button class="ic" data-mesp="-1" aria-label="Mês anterior">‹</button><h3 style="margin:0;text-transform:capitalize">'+MS[m-1]+' '+y+'</h3><button class="ic" data-mesp="1" aria-label="Próximo mês">›</button></div>'+
-    '<div class="pl">'+DS.map(x=>'<span class="h">'+x+'</span>').join('')+cells+'</div>'+
-    '<div class="leg"><span><i class="st-ok"></i>Feita</span><span><i class="st-pend"></i>Aguardando</span><span><i class="st-late"></i>Atrasada</span></div>'+
-    '<p class="note">'+(S.dono?'Aparecem as questões do tema do dia, os blocos bônus e as revisões do seu plano.':'Aparecem as revisões marcadas e o que você já estudou em cada dia.')+' Toque num dia para ver.</p></div>';
+  h+=planner();
+  return h}
+let vistaPl='mes',semPainel=null;
+const chip=x=>'<span class="ch st-'+x.st+'"'+(x.tema?' style="border-left-color:'+TEMAS[x.tema].c+'"':'')+'>'+esc(x.lab)+'</span>';
+function planner(){
+  const t=hoje();let h='<div class="card"><h3 style="margin-bottom:0">Meu planner</h3><div class="vt"><button data-vpl="mes" class="'+(vistaPl==='mes'?'on':'')+'">Mês</button><button data-vpl="sem" class="'+(vistaPl==='sem'?'on':'')+'">Semana</button></div>';
+  if(vistaPl==='mes'){
+    if(!mesPainel)mesPainel=(t<INICIO&&S.dono?t:t).slice(0,7);
+    const[y,m]=mesPainel.split('-').map(Number),first=new Date(y,m-1,1),dias=new Date(y,m,0).getDate();
+    let cells='';for(let i=0;i<first.getDay();i++)cells+='<span></span>';
+    for(let d=1;d<=dias;d++){const s=ymd(new Date(y,m-1,d)),tk=tarefasDia(s);
+      cells+='<button data-dia="'+s+'" class="'+(s===t?'td':'')+'"><b>'+d+'</b>'+tk.map(chip).join('')+'</button>'}
+    h+='<div class="row" style="justify-content:space-between;margin-top:10px"><button class="ic" data-mesp="-1" aria-label="Mês anterior">‹</button><h3 style="margin:0;text-transform:capitalize">'+MS[m-1]+' '+y+'</h3><button class="ic" data-mesp="1" aria-label="Próximo mês">›</button></div>'+
+      '<div class="pl">'+DS.map(x=>'<span class="h">'+x+'</span>').join('')+cells+'</div>'}
+  else{
+    if(!semPainel)semPainel=addD(t,-wd(t));
+    let rows='';for(let i=0;i<7;i++){const s=addD(semPainel,i),tk=tarefasDia(s);
+      rows+='<button class="dl'+(s===t?' td':'')+'" data-dia="'+s+'"><span class="dd">'+DS[wd(s)]+' '+fmtc(s)+'</span><span class="grow">'+(tk.length?tk.map(chip).join(''):'<span class="sub">'+(S.dono&&wd(s)===4?'Descanso':'Nada marcado')+'</span>')+'</span></button>'}
+    h+='<div class="row" style="justify-content:space-between;margin-top:10px"><button class="ic" data-semp="-7" aria-label="Semana anterior">‹</button><h3 style="margin:0">'+fmtc(semPainel)+' a '+fmtc(addD(semPainel,6))+'</h3><button class="ic" data-semp="7" aria-label="Próxima semana">›</button></div><div class="sem">'+rows+'</div>'}
+  h+='<div class="leg"><span><i class="st-ok"></i>Feita</span><span><i class="st-pend"></i>Aguardando</span><span><i class="st-late"></i>Atrasada</span><span>A faixa à esquerda tem a cor do tema</span></div>'+
+    '<p class="note">'+(S.dono?'Tudo do seu plano num lugar só: questões do tema do dia (provas antigas, com os anos), inéditas, revisões, flashcards, estações de exame físico e casos discursivos.':'Aparecem as revisões, os flashcards e o que você já estudou em cada dia.')+' Toque num dia para abrir.</p></div>';
+  return h}
+function visaoGeral(){
+  const p=S.banco.pratica,apr=fcAprend(),tot=fcCards().length;
+  let h='<div class="card"><h3>Visão geral do plano</h3>';
+  h+='<p class="sec">Questões: um tema por dia</p><div class="row" style="flex-wrap:wrap;gap:6px">'+[[1,'NI'],[2,'OST'],[3,'COL'],[5,'AR'],[6,'VAS'],[0,'SPA']].map(([w,k])=>'<span class="tag" style="background:'+TEMAS[k].c+'">'+DS[w]+': '+esc(CURTO[k])+'</span>').join('')+'<span class="tag" style="background:var(--mut)">qui: descanso</span></div>';
+  h+='<p class="sub">Primeiro as provas antigas do tema, das mais recentes para as mais antigas, com inéditas de bônus. Nas quintas de janeiro, blocos extras de colagenoses e não imune. Revisões caem no dia do próprio tema, em 1, 3, 6 e 11 semanas, ajustadas pelo seu acerto.</p>';
+  h+='<p class="sec">Flashcards de exame físico</p><p class="sub">'+apr+' de '+tot+' cartões aprendidos. Cartões novos de 16 de janeiro a 3 de abril (cerca de '+fcBase()+' por dia'+(S.dono?', sem quintas':'')+'), primeiro os que já caíram na prova; a última semana fica só para revisar.</p>';
+  if(p)h+='<p class="sec">Prova prática</p>'+p.plano.slice(0,3).map(x=>'<p class="sub" style="margin:4px 0"><b>'+esc(x.q)+':</b> '+esc(x.o)+'</p>').join('');
+  const prox=Object.values(S.revs).filter(r=>r.st==='pend').sort((a,b)=>a.data<b.data?-1:1);
+  h+='<p class="sec">Próximas revisões</p>'+(prox.length?prox.slice(0,5).map(liRev).join(''):'<p class="sub">Nenhuma ainda. Cada bloco terminado marca a primeira revisão.</p>');
+  h+='<div class="row" style="margin-top:10px"><button class="btn ghost" data-tab="plano">Detalhes do tema de hoje</button><button class="btn ghost" data-tab="rev">Todas as revisões</button></div></div>';
   return h}
 
 function vInicio(){
-  const t=hoje();let h=painel()+'<h2 style="margin-top:18px">O que você quer estudar agora?</h2><p class="sub">As questões das provas anteriores vêm primeiro, das mais recentes para as mais antigas. As inéditas ficam como bônus.</p>';
-  if(S.dono){const tema=temaDoDia(t)||(t<INICIO&&wd(t)!==4?DIA_TEMA[wd(t)]:null);const rv=revsDoDia(t).length+vencidas().length;
-    h+='<div class="card"><div class="li" style="border:0"><div class="grow"><h3>Meu planejamento</h3><p class="sub">'+(tema?'Hoje: '+esc(TEMAS[tema].n):'Hoje é quinta de descanso')+(rv?' · '+rv+(rv>1?' revisões':' revisão')+' para fazer':'')+'</p></div><button class="btn pri" data-tab="plano">Abrir</button></div></div>'}
+  const t=hoje();let h=painel()+(S.dono?visaoGeral():'')+'<h2 style="margin-top:18px">O que você quer estudar agora?</h2><p class="sub">As questões das provas anteriores vêm primeiro, das mais recentes para as mais antigas. As inéditas ficam como bônus.</p>';
   h+=contadorGeral();
   const ab=S.abre;
   h+='<div class="card"><div class="li" style="border:0"><div class="grow"><h3>Grande tema</h3><p class="sub">20 questões de prova do tema que você ainda não fez.</p></div><button class="btn" data-abre="g">'+(ab==='g'?'Fechar':'Escolher')+'</button></div>';
@@ -350,8 +437,6 @@ function vInicio(){
   h+='</div>';
   const ne=Object.keys(S.erros).length;
   h+='<div class="card"><div class="li" style="border:0"><div class="grow"><h3>Só as que errei</h3><p class="sub">Sai da lista com 2 acertos sem chute, em dias diferentes.</p></div><span class="big" style="color:var(--acc)">'+ne+'</span></div>'+(ne?'<button class="btn" data-go="erros">Treinar 10 da lista</button>':'')+'</div>';
-  const cs=casoDaSemana();
-  if(cs)h+='<div class="card"><h3>Prova prática desta semana</h3><p class="sub">'+esc(cs)+'</p><button class="btn" data-tab="prat">Abrir prática</button></div>';
   const dias=Math.ceil((pd(PROVA)-pd(t))/864e5);
   h+='<p class="note" style="text-align:center;margin-top:18px">'+dias+' dias até a prova teórica, em 11 de abril de 2027.</p>';
   return h}
@@ -386,7 +471,7 @@ function modalDia(s){
   const tk=tarefasDia(s);let h='<h3>'+esc(fmt(s))+'</h3>';
   const nm={ok:'Feita',pend:'Aguardando',late:'Atrasada'};
   tk.forEach(x=>{h+='<div class="tk"><span class="sw st-'+x.st+'"></span><div class="grow">'+(x.tema?'<span class="tag" style="background:'+TEMAS[x.tema].c+';margin-right:6px">'+esc(CURTO[x.tema])+'</span>':'')+'<b>'+esc(x.txt)+'</b><div class="sub">'+nm[x.st]+' · '+esc(x.sub)+'</div></div></div>'+
-    ((x.go&&x.st!=='ok')||x.rid?'<div class="row">'+(x.go&&x.st!=='ok'?'<button class="btn pri" '+x.go+'>Fazer agora</button>':'')+(x.rid&&x.st!=='ok'?'<button class="btn ghost" data-rem="'+x.rid+'">Remover</button>':'')+'</div>':'')});
+    ((x.go&&x.st!=='ok')||x.rid||x.simok?'<div class="row">'+(x.go&&x.st!=='ok'?'<button class="btn pri" '+x.go+'>Fazer agora</button>':'')+(x.rid&&x.st!=='ok'?'<button class="btn ghost" data-rem="'+x.rid+'">Remover</button>':'')+(x.simok?'<button class="btn ghost" data-simok="1">Marcar como feito</button>':'')+'</div>':'')});
   if(!tk.length)h+='<p class="sub">Nada marcado neste dia.</p>';
   $('#mod').innerHTML='<div class="modal" data-fecha="1"><div>'+h+'<div class="row" style="margin-top:14px"><button class="btn" data-fecha="1">Fechar</button></div></div></div>'}
 
@@ -506,6 +591,11 @@ document.addEventListener('click',e=>{
   if(el.dataset.mesp){const[y,m]=mesPainel.split('-').map(Number);const d=new Date(y,m-1+Number(el.dataset.mesp),1);mesPainel=ymd(d).slice(0,7);render();return}
   if(el.dataset.mes){const[y,m]=mesVisto.split('-').map(Number);const d=new Date(y,m-1+Number(el.dataset.mes),1);mesVisto=ymd(d).slice(0,7);render();return}
   if(el.dataset.dia){modalDia(el.dataset.dia);return}
+  if(el.dataset.vpl){vistaPl=el.dataset.vpl;render();return}
+  if(el.dataset.semp){semPainel=addD(semPainel,Number(el.dataset.semp));render();return}
+  if(el.dataset.simok){S.cfg.sim1=true;salvaCfg();$('#mod').innerHTML='';render();return}
+  if(el.dataset.fcv){S.fcs.aberto=true;render();return}
+  if(el.dataset.fcg!=null){fcNota(Number(el.dataset.fcg));return}
   if(el.dataset.rem){const r=S.revs[el.dataset.rem];salvaRev({...r,st:'rem'});$('#mod').innerHTML='';render();return}
   const go=el.dataset.go;
   if(go){$('#mod').innerHTML='';
@@ -518,6 +608,7 @@ document.addEventListener('click',e=>{
     if(go==='rev'){const r=S.revs[el.dataset.r];const sid='r_'+r.id;let ids=S.ses[sid]?.qids;if(!ids){const x=questoesRev(r.b);ids=x.ids}iniciar({id:sid,tipo:'rev',b:r.b,etapa:r.etapa,rid:r.id,ids})}
     if(go==='erros'){const ids=Object.keys(S.erros).filter(q=>S.Q[q]).sort(()=>Math.random()-.5).slice(0,10);if(ids.length)iniciar({id:'e_'+hoje()+'_'+Date.now(),tipo:'erros',ids})}
     if(go==='resumo'){S.cur={sid:'b_'+b};S.tab='res';render()}
+    if(go==='fc'||go==='fcadi'||go==='fcreg'){fcIniciar(go,el.dataset.r)}
     if(go==='cont'){const s=S.ses[S.cur.sid];iniciar({id:s.id,tipo:s.tipo,b:s.b,ids:s.qids})}
     scrollTo(0,0);return}
   if(el.dataset.alt!=null&&S.tab==='q'){const k=Number(el.dataset.alt),c=S.cur;if(c.mostra)return;
@@ -526,13 +617,13 @@ document.addEventListener('click',e=>{
   if(el.id==='conf'){responder();return}
   if(el.id==='prox'){avanca();return}
   if(el.id==='iab'){resumoIA();return}
-  if(el.dataset.caso){pAtual=el.dataset.caso;S.tab='caso';render();scrollTo(0,0);return}
-  if(el.dataset.est){pAtual=el.dataset.est;S.tab='est';render();scrollTo(0,0);return}
+  if(el.dataset.caso){$('#mod').innerHTML='';pAtual=el.dataset.caso;S.tab='caso';render();scrollTo(0,0);return}
+  if(el.dataset.est){$('#mod').innerHTML='';pAtual=el.dataset.est;S.tab='est';render();scrollTo(0,0);return}
   if(el.dataset.esp){const r={resp:{},chk:{},ab:{},lam:1,...S.prat[pAtual]};r.ab={...r.ab,[el.dataset.esp]:true};salvaPrat(pAtual,r);render();return}
   if(el.dataset.lam){const r={...S.prat[pAtual]};r.lam=(r.lam||1)+1;salvaPrat(pAtual,r);render();return}
-  if(el.dataset.chk){const c=S.banco.pratica.casos.find(x=>x.id===pAtual);const r={...S.prat[pAtual]};r.chk={...r.chk,[el.dataset.chk]:el.checked};r.nota=notaCaso(c,r);r.fim=c.lam.every((l,li)=>l.pq.every((q,qi)=>r.ab[li+'_'+qi]));salvaPrat(pAtual,r);const y=scrollY;render();scrollTo(0,y);return}
+  if(el.dataset.chk){const c=S.banco.pratica.casos.find(x=>x.id===pAtual);const r={...S.prat[pAtual]};r.chk={...r.chk,[el.dataset.chk]:el.checked};r.nota=notaCaso(c,r);r.fim=c.lam.every((l,li)=>l.pq.every((q,qi)=>r.ab[li+'_'+qi]));if(r.fim)r.dFim=hoje();salvaPrat(pAtual,r);const y=scrollY;render();scrollTo(0,y);return}
   if(el.dataset.espe){const r={resp:'',chk:{},...S.prat[pAtual],ab:true};salvaPrat(pAtual,r);render();return}
-  if(el.dataset.chke){const c=S.banco.pratica.estacoes.find(x=>x.id===pAtual);const r={...S.prat[pAtual]};r.chk={...r.chk,[el.dataset.chke]:el.checked};let p=0;c.esp.forEach((x,i)=>{if(r.chk[i])p+=x.pts});r.nota=String(Math.round(p*100)/100).replace('.',',');r.fim=true;salvaPrat(pAtual,r);const y=scrollY;render();scrollTo(0,y);return}
+  if(el.dataset.chke){const c=S.banco.pratica.estacoes.find(x=>x.id===pAtual);const r={...S.prat[pAtual]};r.chk={...r.chk,[el.dataset.chke]:el.checked};let p=0;c.esp.forEach((x,i)=>{if(r.chk[i])p+=x.pts});r.nota=String(Math.round(p*100)/100).replace('.',',');r.fim=true;r.dFim=hoje();salvaPrat(pAtual,r);const y=scrollY;render();scrollTo(0,y);return}
 });
 document.addEventListener('input',e=>{const el=e.target;if(el.tagName==='TEXTAREA')guardaTexto(el)});
 document.addEventListener('change',e=>{const el=e.target;
@@ -552,8 +643,62 @@ async function resumoIA(){
   try{const r=await sample(prompt,{onText:({text})=>{out.innerHTML='<div class="fb" style="white-space:pre-line"></div>';out.firstChild.textContent=text}});out.innerHTML='<div class="fb" style="white-space:pre-line"></div><p class="note">Gerado pelo Claude agora, sem conferência com o livro.</p>';out.firstChild.textContent=r.text}
   catch(x){out.innerHTML='<p class="note">'+(x&&x.code==='rate_limited'?'Muitos pedidos agora. Tente daqui a pouco.':'Não consegui gerar o resumo agora.')+'</p>';btn.disabled=false}}
 
+
+/* ---------- flashcards: telas ---------- */
+function fcProx(st,g){let n=st&&st.n||0,ef=st&&st.ef||2.5,iv=st&&st.iv||0;
+  if(g===0)return {n:0,ef:Math.max(1.3,ef-0.2),iv:0};
+  if(n===0)iv=[0,1,2,4][g];else if(n===1)iv=[0,3,5,8][g];else iv=Math.max(iv+1,Math.round(iv*[0,1.2,ef,ef*1.3][g]));
+  return {n:n+1,ef:Math.max(1.3,ef+[0,-0.15,0,0.15][g]),iv}}
+const fcIv=iv=>iv===0?'agora':iv===1?'1 dia':iv<30?iv+' dias':Math.round(iv/30)+' mês';
+function fcIniciar(modo,reg){const t=hoje(),ord=fcOrdem(),nov=ord.filter(c=>!(S.fc[c.id]&&S.fc[c.id].ini));let fila;
+  if(modo==='fcreg'){const r=S.banco.fc.regioes[Number(reg)];fila=fcVencidos(t).filter(c=>c.r===r).concat(nov.filter(c=>c.r===r)).map(c=>c.id)}
+  else if(modo==='fcadi'){fila=nov.slice(0,5).map(c=>c.id)}
+  else{fila=fcVencidos(t).sort((a,b)=>S.fc[a.id].due<S.fc[b.id].due?-1:1).map(c=>c.id).concat(nov.slice(0,fcNovosHoje()).map(c=>c.id));if(!fila.length)fila=nov.slice(0,5).map(c=>c.id)}
+  if(!fila.length){aviso('Não há cartões para estudar agora.');return}
+  S.fcs={fila,i:0,aberto:false,tot:fila.length,res:{0:0,1:0,2:0,3:0}};S.tab='fcs';render()}
+function fcNota(g){const z=S.fcs;if(!z)return;const id=z.fila[z.i],t=hoje(),st=S.fc[id],nx=fcProx(st,g);
+  const cap=addD(PROVA,-1);let due=addD(t,nx.iv);if(due>cap&&cap>t)due=cap;
+  const novo=!(st&&st.ini);
+  salvaFc(id,{...nx,due,ini:st&&st.ini||t,last:t,lap:(st&&st.lap||0)+(g===0?1:0)});logFc(t,novo?'novos':'revs');
+  z.res[g]++;if(g===0)z.fila.push(id);z.i++;z.aberto=false;render();scrollTo(0,0)}
+const fcVerso=c=>c.v.map(l=>{const m=l.match(/^(Execução|Positivo|Avalia):\s*(.*)$/);return '<p>'+(m?'<b>'+m[1]+':</b> '+esc(m[2]):esc(l))+'</p>'}).join('');
+function vFcs(){const z=S.fcs;if(!z)return vFc();
+  if(z.i>=z.fila.length){const tot=z.res[0]+z.res[1]+z.res[2]+z.res[3];
+    return '<section class="hero"><h2>Sessão concluída</h2><p>'+tot+' respostas: '+z.res[3]+' fácil, '+z.res[2]+' bom, '+z.res[1]+' difícil, '+z.res[0]+' errei. Os cartões que você errou voltaram na mesma sessão e reaparecem amanhã.</p></section><div class="row" style="margin-top:14px"><button class="btn pri" data-tab="hoje">Voltar ao início</button><button class="btn" data-tab="fc">Ver flashcards</button></div>'}
+  const id=z.fila[z.i],c=fcCards().find(x=>x.id===id),st=S.fc[id];
+  let h='<div class="q-head"><button class="btn ghost" data-tab="fc">Sair</button><span class="sub">'+(z.i+1)+' de '+z.fila.length+'</span></div>';
+  h+='<div class="fcard"><p class="sub" style="margin:0 0 8px">'+esc(c.r)+(st&&st.ini?' · revisão':' · novo')+'</p><div class="fr">'+esc(c.f)+'</div>';
+  if(z.aberto)h+='<div class="vs">'+fcVerso(c)+'<p class="note">Fonte: '+esc(c.fo)+'</p></div>';
+  h+='</div>';
+  if(!z.aberto)h+='<p class="note">Responda em voz alta (ou execute a manobra), como diante do avaliador. Depois confira.</p><button class="btn pri" style="width:100%;margin-top:6px" data-fcv="1">Mostrar resposta</button>';
+  else{const cs=['var(--bad)','var(--warn)','var(--ok)','var(--pri)'],ns=['Errei','Difícil','Bom','Fácil'];
+    h+='<div class="gr">'+ns.map((n,g)=>'<button style="background:'+cs[g]+'" data-fcg="'+g+'">'+n+'<small>'+fcIv(fcProx(st,g).iv)+'</small></button>').join('')+'</div><p class="note">O número embaixo de cada botão é quando o cartão volta.</p>'}
+  return h}
+function fcMes(y,m){const t=hoje(),first=new Date(y,m-1,1),dias=new Date(y,m,0).getDate(),pl=fcPlano();let c='';
+  for(let i=0;i<first.getDay();i++)c+='<span style="background:none"></span>';
+  for(let d=1;d<=dias;d++){const s=ymd(new Date(y,m-1,d));let cl='',n='';
+    if(s<FC_INI||s>addD(PROVA,-1)){n=''}
+    else if(s>FC_FIM){n='rev';}
+    else if(!fcDiaEstudo(s)){n='–'}
+    else if(s<t){const plan=fcCumFixo(s);cl=fcAprend(s)>=plan?'st-ok':'st-late';n=String(fcFeitosNoDia(s))}
+    else{n=String(s===t?fcNovosHoje():pl[s]||0);cl=s===t?'st-pend':''}
+    c+='<span class="'+cl+'">'+d+(n?'<i>'+n+'</i>':'')+'</span>'}
+  return '<p class="sec" style="text-transform:capitalize">'+MS[m-1]+' '+y+'</p><div class="mini">'+DS.map(x=>'<span class="h">'+x+'</span>').join('')+c+'</div>'}
+function vFc(){const t=hoje(),cs=fcCards();if(!cs.length)return '<p class="sub">Em preparo.</p>';
+  const apr=fcAprend(),nv=fcNovosHoje(),rv=fcVencidos(t).length,lg=S.fclog[t];
+  let h='<section class="hero"><p>Exame físico · '+cs.length+' cartões</p><h2>'+(nv+rv?'Hoje: '+nv+' novos e '+rv+' para revisar':(t<FC_INI?'O plano começa em 16 de janeiro':'Nada pendente hoje'))+'</h2><p>'+(lg?'Você já estudou '+(lg.novos+lg.revs)+' cartões hoje. ':'')+(t<FC_INI?'Se quiser, já pode adiantar alguns cartões; o plano se reajusta sozinho.':'Cartões novos entram em ordem: primeiro os que já caíram na prova prática.')+'</p><div class="row" style="margin-top:12px">'+(nv+rv?'<button class="btn pri" data-go="fc">Estudar agora</button>':'<button class="btn pri" data-go="fcadi">Adiantar 5 novos</button>')+'</div></section>';
+  const pp=Math.round(100*apr/cs.length),byP=[1,2,3].map(p=>{const a=cs.filter(c=>c.p===p);return [a.length,a.filter(c=>S.fc[c.id]&&S.fc[c.id].ini).length]});
+  h+='<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Aprendidos</h3><b>'+apr+' de '+cs.length+'</b></div><div class="bar"><i style="width:'+pp+'%;background:var(--pri)"></i></div>'+
+    '<p class="sub">Já caíram na prova prática: '+byP[0][1]+' de '+byP[0][0]+' · Do seu documento: '+byP[1][1]+' de '+byP[1][0]+' · Complementares: '+byP[2][1]+' de '+byP[2][0]+'</p></div>';
+  h+='<div class="card"><h3>Planejamento de cartões por dia</h3><p class="sub">Cartões novos de 16 de janeiro a 3 de abril, cerca de '+fcBase()+' por dia'+(S.dono?' (quinta é descanso)':'')+'. De 4 a 10 de abril, só revisão. O número de cada dia é quantos novos estão planejados; nos dias passados, quantos você aprendeu. Se atrasar ou adiantar, os próximos dias se reajustam.</p>'+
+    [[2027,1],[2027,2],[2027,3],[2027,4]].map(([y,m])=>fcMes(y,m)).join('')+'<div class="leg"><span><i class="st-ok"></i>Em dia</span><span><i class="st-late"></i>Abaixo do plano</span><span><i class="st-pend"></i>Hoje</span></div></div>';
+  h+='<div class="card"><h3>Por região</h3>'+S.banco.fc.regioes.map((r,i)=>{const a=cs.filter(c=>c.r===r),f=a.filter(c=>S.fc[c.id]&&S.fc[c.id].ini).length,ve=fcVencidos(t).filter(c=>c.r===r).length;
+    return '<div class="li"><div class="grow"><b>'+esc(r)+'</b><div class="sub">'+f+' de '+a.length+' aprendidos'+(ve?' · '+ve+' para revisar':'')+'</div></div>'+(f<a.length||ve?'<button class="btn" data-go="fcreg" data-r="'+i+'">Estudar</button>':'<span style="color:var(--ok);font-weight:800">Em dia</span>')+'</div>'}).join('')+'</div>';
+  h+='<p class="note">Cada cartão mostra a fonte: o que já caiu na prova prática da SBR, o que está no seu documento de exame físico e o que é complementar (semiologia padrão, ainda a conferir no livro de referência). Errei faz o cartão voltar na mesma sessão; Difícil, Bom e Fácil espaçam cada vez mais. Nenhuma revisão é marcada depois de 10 de abril.</p>';
+  return h}
+
 /* ---------- manter tela ao atualizar ---------- */
-function hotSnap(){window.claude?.hot?.snapshot?.(()=>({tab:['q','res'].includes(S.tab)?'hoje':S.tab,pAtual,mesVisto}))}
+function hotSnap(){window.claude?.hot?.snapshot?.(()=>({tab:['q','res'].includes(S.tab)?'hoje':S.tab==='fcs'?'fc':S.tab,pAtual,mesVisto}))}
 
 /* ---------- login com Google ---------- */
 function telaLogin(){S.offline=false;$('#app').innerHTML='<div class="card" style="text-align:center;padding:28px 18px"><h2>Banco de questões da prova de título</h2><p class="sub" style="margin:10px 0 18px">Entre com sua conta do Google para salvar seu progresso, suas revisões e seus erros, dia a dia, em qualquer aparelho.</p><button class="btn pri" id="entrar">Entrar com o Google</button><p class="note" id="lerr"></p></div>'}
@@ -579,11 +724,11 @@ async function boot(d){
   const dono=String(window.DONO_EMAIL||'').trim().toLowerCase();S.dono=!!dono&&!/cole/.test(dono)&&S.email.toLowerCase()===dono;
   calBlocos();const db=fdb;
   S.db=db;S.uid=uid;S.offline=false;
-  const root=db.doc('usuarios/'+uid);let n=0;const pronto=()=>{if(++n>=5){S.loaded=true;clearTimeout(timer);S.offline=false;calBlocos();render()}};
-  const once=f=>{let d=false;return x=>{f(x);if(!d&&!x.metadata?.fromCache){d=true;pronto()}else if(S.loaded&&!['q','caso','est'].includes(S.tab))render()}};
+  const root=db.doc('usuarios/'+uid);let n=0;const pronto=()=>{if(++n>=7){S.loaded=true;clearTimeout(timer);S.offline=false;calBlocos();render()}};
+  const once=f=>{let d=false;return x=>{f(x);if(!d&&!x.metadata?.fromCache){d=true;pronto()}else if(S.loaded&&!['q','caso','est','fcs'].includes(S.tab))render()}};
   const err=x=>{console.warn(x);pronto()};
   root.onSnapshot(once(s=>{if(s.exists)S.cfg={...S.cfg,...s.data()}}),err);
-  for(const[c,k]of[['ses','ses'],['revs','revs'],['erros','erros'],['prat','prat']])
+  for(const[c,k]of[['ses','ses'],['revs','revs'],['erros','erros'],['prat','prat'],['fc','fc'],['fclog','fclog']])
     root.collection(c).onSnapshot(once(q=>{const m={};q.docs.forEach(x=>m[x.id]={...x.data()});if(k==='ses'&&S.cur){const cur=S.ses[S.cur.sid];if(cur&&m[cur.id]&&Object.keys(m[cur.id].resp||{}).length<Object.keys(cur.resp||{}).length)m[cur.id]=cur}S[k]=m}),err)}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
