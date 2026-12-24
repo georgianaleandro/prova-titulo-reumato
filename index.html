@@ -614,7 +614,7 @@ function vEst(){
   const c=S.banco.pratica.estacoes.find(x=>x.id===pAtual);const r=S.prat[c.id]||{resp:'',chk:{},ab:false};
   let h='<div class="q-head"><button class="btn ghost" data-tab="prat">Voltar</button><span class="sub">Exame físico</span></div><h2 style="margin-top:12px">'+esc(c.titulo)+'</h2><div class="card"><b>'+esc(c.cen)+'</b>'+c.cmd.map((x,i)=>'<p>Comando '+(i+1)+': '+esc(x)+'</p>').join('')+'<p class="sub">Execute em você ou num colega e descreva em voz alta, como diante do avaliador. Se quiser, anote abaixo.</p><textarea id="te" data-k="e">'+esc(r.resp||'')+'</textarea></div>';
   if(!r.ab)h+='<button class="btn pri" data-espe="1">Ver espelho</button>';
-  else{let pts=0;h+='<div class="fb"><b>Espelho de correção</b>'+c.esp.map((e,ei)=>{const on=r.chk[ei];if(on)pts+=e.pts;return '<label class="chk"><input type="checkbox" data-chke="'+ei+'" '+(on?'checked':'')+'> '+esc(e.i)+' <span class="sub">('+String(e.pts).replace('.',',')+')</span></label>'}).join('')+(c.com?'<p class="sub">'+esc(c.com)+'</p>':'')+'</div><div class="hero" style="margin-top:12px"><p>Nota</p><h2>'+String(Math.round(pts*100)/100).replace('.',',')+' de 0,75</h2></div>'}
+  else{let pts=0;h+='<div class="fb"><b>Espelho de correção</b>'+c.esp.map((e,ei)=>{const on=r.chk[ei];if(on)pts+=e.pts;return '<label class="chk"><input type="checkbox" data-chke="'+ei+'" '+(on?'checked':'')+'> '+esc(e.i)+' <span class="sub">('+String(e.pts).replace('.',',')+')</span></label>'}).join('')+(c.com?'<p class="sub">'+esc(c.com)+'</p>':'')+'</div><div class="hero" style="margin-top:12px"><p>Nota</p><h2>'+String(Math.round(pts*100)/100).replace('.',',')+' de 0,75</h2></div>'+estRefs(c.id)}
   h+='<p class="note">Fonte: '+esc(c.f)+'</p>';return h}
 let tPrat=null;
 function guardaTexto(el){
@@ -724,6 +724,10 @@ function fcNota(g){const z=S.fcs;if(!z)return;const id=z.fila[z.i],t=hoje(),st=S
   const novo=!(st&&st.ini);
   salvaFc(id,{...nx,due,ini:st&&st.ini||t,last:t,lap:(st&&st.lap||0)+(g===0?1:0)});logFc(t,novo?'novos':'revs');
   z.res[g]++;if(g===0)z.fila.push(id);z.i++;z.aberto=false;render();scrollTo(0,0)}
+const ytUrl=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const fcRefs=c=>'<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px">'+(c.yt?'<a class="btn" target="_blank" rel="noopener" href="'+esc(ytUrl(c.yt))+'">Ver execução no YouTube</a>':'')+'</div>'+(c.bk?'<p class="note">Figura no livro: '+esc(c.bk)+'</p>':'');
+const EST_FC={e1:['omb_jobe','omb_infra_t','omb_patte','omb_lagRE'],e2:['mao_phalen','mao_carpo'],e3:['lom_fabere','lom_sacro','lom_schober'],e4:['joe_derrame','joe_mcmurray'],e5:['cnt_palp','mao_squeeze'],e6:['ent_sitios','ent_forca'],e7:['cer_spurling','cer_bakody','cer_c6'],e8:['pe_tibpost','pe_ponta'],e9:['cot_cozen','cot_mill','cot_maudsley'],e10:['qua_logroll','lom_fabere'],e11:['mao_finkel','mao_grind'],e12:['ger_mrc','ger_mmt8'],e13:['joe_lachman','joe_gavetas'],e14:['lom_lasegue','lom_raizes']};
+function estRefs(id){const cs=(EST_FC[id]||[]).map(k=>fcCards().find(c=>c.id===k)).filter(Boolean);if(!cs.length)return '';return '<div class="card"><h3>Veja as manobras</h3>'+cs.map(c=>'<div class="li"><div class="grow"><b>'+esc(c.f.split(':')[0])+'</b>'+(c.bk?'<div class="sub">Figura no livro: '+esc(c.bk)+'</div>':'')+'</div><a class="btn" target="_blank" rel="noopener" href="'+esc(ytUrl(c.yt))+'">Vídeo</a></div>').join('')+'<p class="note">O botão abre a busca do YouTube com o nome da manobra. Prefira vídeos de serviços de ortopedia ou reumatologia.</p></div>'}
 const fcVerso=c=>c.v.map(l=>{const m=l.match(/^(Execução|Positivo|Avalia):\s*(.*)$/);return '<p>'+(m?'<b>'+m[1]+':</b> '+esc(m[2]):esc(l))+'</p>'}).join('');
 function vFcs(){const z=S.fcs;if(!z)return vFc();
   if(z.i>=z.fila.length){const tot=z.res[0]+z.res[1]+z.res[2]+z.res[3];
@@ -731,7 +735,7 @@ function vFcs(){const z=S.fcs;if(!z)return vFc();
   const id=z.fila[z.i],c=fcCards().find(x=>x.id===id),st=S.fc[id];
   let h='<div class="q-head"><button class="btn ghost" data-tab="fc">Sair</button><span class="sub">'+(z.i+1)+' de '+z.fila.length+'</span></div>';
   h+='<div class="fcard"><p class="sub" style="margin:0 0 8px">'+esc(c.r)+(st&&st.ini?' · revisão':' · novo')+'</p><div class="fr">'+esc(c.f)+'</div>';
-  if(z.aberto)h+='<div class="vs">'+fcVerso(c)+'<p class="note">Fonte: '+esc(c.fo)+'</p></div>';
+  if(z.aberto)h+='<div class="vs">'+fcVerso(c)+'<p class="note">Fonte: '+esc(c.fo)+'</p>'+fcRefs(c)+'</div>';
   h+='</div>';
   if(!z.aberto)h+='<p class="note">Responda em voz alta (ou execute a manobra), como diante do avaliador. Depois confira.</p><button class="btn pri" style="width:100%;margin-top:6px" data-fcv="1">Mostrar resposta</button>';
   else{const cs=['var(--bad)','var(--warn)','var(--ok)','var(--pri)'],ns=['Errei','Difícil','Bom','Fácil'];
@@ -752,7 +756,7 @@ function vFc(){const t=hoje(),cs=fcCards();if(!cs.length)return '<p class="sub">
   let h='<section class="hero"><p>Exame físico · '+cs.length+' cartões</p><h2>'+(nv+rv?'Hoje: '+nv+' novos e '+rv+' para revisar':(t<FC_INI?'O plano começa em 16 de janeiro':'Nada pendente hoje'))+'</h2><p>'+(lg?'Você já estudou '+(lg.novos+lg.revs)+' cartões hoje. ':'')+(t<FC_INI?'Se quiser, já pode adiantar alguns cartões; o plano se reajusta sozinho.':'Cartões novos entram em ordem: primeiro os que já caíram na prova prática.')+'</p><div class="row" style="margin-top:12px">'+(nv+rv?'<button class="btn pri" data-go="fc">Estudar agora</button>':'<button class="btn pri" data-go="fcadi">Adiantar 5 novos</button>')+'</div></section>';
   const pp=Math.round(100*apr/cs.length),byP=[1,2,3].map(p=>{const a=cs.filter(c=>c.p===p);return [a.length,a.filter(c=>S.fc[c.id]&&S.fc[c.id].ini).length]});
   h+='<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Aprendidos</h3><b>'+apr+' de '+cs.length+'</b></div><div class="bar"><i style="width:'+pp+'%;background:var(--pri)"></i></div>'+
-    '<p class="sub">Já caíram na prova prática: '+byP[0][1]+' de '+byP[0][0]+' · Do seu documento: '+byP[1][1]+' de '+byP[1][0]+' · Complementares: '+byP[2][1]+' de '+byP[2][0]+'</p></div>';
+    '<p class="sub">Já caíram na prova prática: '+byP[0][1]+' de '+byP[0][0]+' · Do seu documento ou do livro: '+byP[1][1]+' de '+byP[1][0]+' · Complementares: '+byP[2][1]+' de '+byP[2][0]+'</p></div>';
   h+='<div class="card"><h3>Planejamento de cartões por dia</h3><p class="sub">Cartões novos de 16 de janeiro a 3 de abril, cerca de '+fcBase()+' por dia'+(S.dono?' (quinta é descanso)':'')+'. De 4 a 10 de abril, só revisão. O número de cada dia é quantos novos estão planejados; nos dias passados, quantos você aprendeu. Se atrasar ou adiantar, os próximos dias se reajustam.</p>'+
     [[2027,1],[2027,2],[2027,3],[2027,4]].map(([y,m])=>fcMes(y,m)).join('')+'<div class="leg"><span><i class="st-ok"></i>Em dia</span><span><i class="st-late"></i>Abaixo do plano</span><span><i class="st-pend"></i>Hoje</span></div></div>';
   h+='<div class="card"><h3>Por região</h3>'+S.banco.fc.regioes.map((r,i)=>{const a=cs.filter(c=>c.r===r),f=a.filter(c=>S.fc[c.id]&&S.fc[c.id].ini).length,ve=fcVencidos(t).filter(c=>c.r===r).length;
