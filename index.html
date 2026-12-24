@@ -92,9 +92,9 @@ textarea{min-height:110px}
 <main class="wrap" id="app"><p class="sub">Carregando o banco de questões…</p></main>
 <nav class="tabs" id="tabs"></nav>
 <div id="mod"></div>
-<script src="firebase-app-compat.js"></script>
-<script src="firebase-auth-compat.js"></script>
-<script src="firebase-firestore-compat.js"></script>
+<script src="js/firebase-app-compat.js"></script>
+<script src="js/firebase-auth-compat.js"></script>
+<script src="js/firebase-firestore-compat.js"></script>
 <script>if(!window.firebase){for(const f of ["app","auth","firestore"])document.write('<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-'+f+'-compat.js"><\/script>')}</script>
 <script src="config.js"></script>
 <script>
@@ -511,7 +511,7 @@ async function entrarGoogle(){const p=new firebase.auth.GoogleAuthProvider();p.s
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
   try{const r=await fetch('banco.json');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
-  S.banco.q.forEach(q=>{if(q.img)q.img=q.img.map(x=>x.replace(/^img\//,''));S.Q[q.id]=q});S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
+  S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
   const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},10000);
   const cfgOk=window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey&&!/COLE/.test(window.FIREBASE_CONFIG.apiKey);
   if(!cfgOk||!window.firebase){clearTimeout(timer);S.offline=true;$('#app').innerHTML='<div class="card"><h3>Falta configurar o Firebase</h3><p class="sub">Abra o arquivo config.js desta pasta e cole o bloco de configuração do seu projeto Firebase.</p></div>';return}
