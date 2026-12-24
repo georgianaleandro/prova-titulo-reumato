@@ -158,7 +158,7 @@ function poolTema(t,n){const vis=respondidas();const nI=Math.max(3,Math.round(n/
   return ids.slice(0,n)}
 function idDia(t,d){return 'PV_'+t+'_'+d}
 
-const S={banco:null,Q:{},B:{},db:null,uid:null,cfg:{quinta:'alternar',meta:60,revN:8,diaN:20},ses:{},revs:{},erros:{},prat:{},fc:{},fclog:{},fcs:null,tab:'hoje',cur:null,loaded:false,offline:false,dono:false,abre:null};
+const S={banco:null,Q:{},B:{},db:null,uid:null,cfg:{quinta:'alternar',meta:60,revN:8,diaN:20},ses:{},revs:{},erros:{},prat:{},fc:{},fclog:{},livre:{},fcs:null,tab:'hoje',cur:null,loaded:false,offline:false,dono:false,abre:null};
 
 /* ---------- gravação (uma escrita por documento por vez) ---------- */
 const fila={};
@@ -173,11 +173,19 @@ function salvaErro(qid,o){if(o){S.erros[qid]=o;grava(base()+'/erros/'+qid,o)}els
 function salvaPrat(id,o){S.prat[id]=o;grava(base()+'/prat/'+id,o)}
 function salvaFc(id,o){S.fc[id]=o;grava(base()+'/fc/'+id,o)}
 function logFc(d,k){const o={novos:0,revs:0,...(S.fclog[d]||{})};o[k]++;S.fclog[d]=o;grava(base()+'/fclog/'+d,o)}
+function salvaLivre(o,del){if(del){delete S.livre[o.id];grava(base()+'/livre/'+o.id,null,true)}else{S.livre[o.id]=o;grava(base()+'/livre/'+o.id,o)}}
 function salvaCfg(){grava('data/users/'+S.uid+'/u',S.cfg)}
 function aviso(t){const m=$('#mod');m.innerHTML='<div class="modal"><div><p>'+esc(t)+'</p><button class="btn pri" id="mok">Ok</button></div></div>';$('#mok').onclick=()=>m.innerHTML=''}
 
 /* ---------- calendário de blocos ---------- */
+const SEQ_PLANO=['COL','NI','AR','OST','COL','SPA','NI','VAS','AR','OST'];
+const iniPlano=()=>S.dono?INICIO:(S.cfg.plano?S.cfg.plano.ini:null);
+const FIM_PLANO=addD(PROVA,-8);
+function mapaPlano(){return MEMO('mapaPlano',()=>{const pl=S.cfg.plano,m={};if(!pl)return m;let d=pl.ini,i=0,sim=0;const ys=anos();
+  while(d<=FIM_PLANO){if(pl.dias.includes(wd(d))){i++;if(i%10===0){m[d]={sim:ys[sim%ys.length]};sim++}else m[d]={tema:SEQ_PLANO[(i-1-Math.floor(i/10))%SEQ_PLANO.length]}}d=addD(d,1)}
+  return m})}
 function temaDoDia(s){
+  if(!S.dono){const x=mapaPlano()[s];return x&&x.tema||null}
   const w=wd(s);
   if(w===4){
     if(s<INICIO||s>FIM_JAN)return null;
@@ -185,10 +193,10 @@ function temaDoDia(s){
     const n=Math.floor((pd(s).getDate()-1)/7);return n%2===0?'COL':'NI'}
   return DIA_TEMA[w]}
 let CAL=null;
-function calBlocos(){
+function calBlocos(){memo={};
   const filas={};S.banco.blocos.forEach(b=>(filas[b.tema]=filas[b.tema]||[]).push(b.id));
-  const m={},byB={};let d=INICIO,guard=0;
-  while(Object.values(filas).some(f=>f.length)&&guard++<200){const t=temaDoDia(d);if(t&&filas[t]&&filas[t].length){const b=filas[t].shift();m[d]=b;byB[b]=d}d=addD(d,1)}
+  const m={},byB={};let d=iniPlano()||INICIO,guard=0;
+  while(Object.values(filas).some(f=>f.length)&&guard++<220){const t=temaDoDia(d);if(t&&filas[t]&&filas[t].length){const b=filas[t].shift();m[d]=b;byB[b]=d}d=addD(d,1)}
   CAL={porData:m,porBloco:byB}}
 const blocoFeito=b=>Object.values(S.ses).some(s=>s.tipo==='bloco'&&s.b===b&&s.fim);
 const sesBloco=b=>S.ses['b_'+b];
@@ -258,11 +266,12 @@ function nav(){$('#tabs').innerHTML=TABS.map(([k,n])=>'<button data-tab="'+k+'" 
 const tagT=t=>'<span class="tag" style="background:'+TEMAS[t].c+'">'+esc(TEMAS[t].n)+'</span>';
 
 function render(){
+  if(S.bloq){$('#tabs').innerHTML='';return telaAcesso()}
   nav();const a=$('#app');
   if(!S.banco){a.innerHTML='<p class="sub">Carregando o banco de questões…</p>';return}
   memo={};a.classList?.toggle('larga',S.tab==='hoje');
   const f={hoje:vInicio,plano:vHoje,quest:vQuest,rev:vRev,prat:vPrat,des:vDes,q:vQ,res:vRes,cfg:vCfg,caso:vCaso,est:vEst,fc:vFc,fcs:vFcs}[S.tab]||vHoje;
-  a.innerHTML=(S.offline?'<div class="warn">'+(S.uid?'Sem conexão agora. Suas respostas ficam guardadas neste aparelho e sobem quando a internet voltar.':'Seu progresso não está sendo salvo porque você não entrou com o Google.')+'</div>':'')+f()+(S.tab==='cfg'&&S.email?'<div class="card"><h3>Conta</h3><p class="sub">Entrou como '+esc(S.email)+'. Seu progresso fica salvo nessa conta do Google.</p><button class="btn" id="sair">Sair</button></div>':'');
+  a.innerHTML=(S.offline?'<div class="warn">'+(S.uid?'Sem conexão agora. Suas respostas ficam guardadas neste aparelho e sobem quando a internet voltar.':'Seu progresso não está sendo salvo porque você não entrou com o Google.')+'</div>':'')+f()+(S.tab==='cfg'?cardAcessos():'')+(S.tab==='cfg'&&S.email?'<div class="card"><h3>Conta</h3><p class="sub">Entrou como '+esc(S.email)+'. Seu progresso fica salvo nessa conta do Google.</p><button class="btn" id="sair">Sair</button></div>':'');
   hotSnap()}
 
 function revsDoDia(d){return Object.values(S.revs).filter(r=>r.st==='pend'&&r.data===d)}
@@ -271,7 +280,7 @@ function blocoDeHoje(){
   const t=hoje();let b=CAL.porData[t];
   if(!b&&t<INICIO){b=S.banco.blocos.map(x=>x.id).find(id=>!blocoFeito(id))}
   return b}
-function atrasados(){const t=hoje();return Object.entries(CAL.porData).filter(([d,b])=>d<t&&!blocoFeito(b)&&GB(b).pronto).map(([d,b])=>({d,b}))}
+function atrasados(){const t=hoje();if(!S.dono&&!S.cfg.plano)return [];return Object.entries(CAL.porData).filter(([d,b])=>d<t&&!blocoFeito(b)&&GB(b).pronto).map(([d,b])=>({d,b}))}
 
 function vHoje(){
   const t=hoje(),tema=temaDoDia(t)||(t<INICIO&&wd(t)!==4?DIA_TEMA[wd(t)]:null);
@@ -323,7 +332,7 @@ function anosDia(tema,d){
 const FC_INI='2027-01-16',FC_FIM='2027-04-03';
 const fcCards=()=>S.banco&&S.banco.fc?S.banco.fc.cards:[];
 const fcOrdem=()=>MEMO('fcord',()=>fcCards().map((c,i)=>[c,i]).sort((a,b)=>a[0].p-b[0].p||a[1]-b[1]).map(x=>x[0]));
-const fcDiaEstudo=d=>d>=FC_INI&&d<=FC_FIM&&!(S.dono&&wd(d)===4);
+const fcDiaEstudo=d=>d>=FC_INI&&d<=FC_FIM&&!(S.dono&&wd(d)===4)&&!(!S.dono&&S.cfg.plano&&!S.cfg.plano.dias.includes(wd(d)));
 function fcDiasEntre(a,b){let n=0,d=a;while(d<=b){if(fcDiaEstudo(d))n++;d=addD(d,1)}return n}
 const fcBase=()=>Math.ceil(fcCards().length/Math.max(1,fcDiasEntre(FC_INI,FC_FIM)));
 function fcCumFixo(d){const m=MEMO('fccum',()=>{let f=fcCards().length,left=fcDiasEntre(FC_INI,FC_FIM),c=0,x=FC_INI;const o={};while(x<=FC_FIM){if(fcDiaEstudo(x)){const q=Math.min(f,Math.ceil(f/Math.max(1,left)));c+=q;f-=q;left--}o[x]=c;x=addD(x,1)}return o});return d<FC_INI?0:d>FC_FIM?fcCards().length:m[d]}
@@ -344,12 +353,16 @@ function fcTarefa(d){
   const nv=fcPlano()[d]||0,rv=fcVencemEm(d);if(!nv&&!rv)return null;
   return {k:'fc',tema:null,st:'pend',lab:'Flashcards ('+(nv+rv)+') · exame físico',txt:'Flashcards de exame físico',sub:nv+' novos e '+rv+' para revisar',go:''}}
 /* ---------- prova prática: agenda ---------- */
-function pratAgenda(){return MEMO('pag',()=>{const p=S.banco.pratica,out={};if(!p)return out;let ie=0,ic=0;
+function pratAgenda(){return MEMO('pag',()=>{const p=S.banco.pratica,out={};if(!p)return out;let ie=0,ic=0;if(!S.dono&&!S.cfg.plano)return out;
   const add=(d,x)=>(out[d]=out[d]||[]).push(x);
   const est=d=>{const c=p.estacoes[ie%p.estacoes.length];add(d,{tipo:'est',id:c.id,n:ie%p.estacoes.length+1,rep:ie>=p.estacoes.length,c});ie++};
   const cas=d=>{const c=p.casos[ic%p.casos.length];add(d,{tipo:'caso',id:c.id,n:ic%p.casos.length+1,rep:ic>=p.casos.length,c});ic++};
-  let d='2027-01-04';while(d<='2027-03-28'){const w=wd(d);if(d<='2027-01-31'){if(w===1)est(d);if(w===0)cas(d)}else{if(w===1||w===6)est(d);if(w===6||w===0)cas(d)}d=addD(d,1)}
-  add('2027-04-03',{tipo:'sim',id:'sim1'});return out})}
+  if(S.dono){let d='2027-01-04';while(d<='2027-03-28'){const w=wd(d);if(d<='2027-01-31'){if(w===1)est(d);if(w===0)cas(d)}else{if(w===1||w===6)est(d);if(w===6||w===0)cas(d)}d=addD(d,1)}
+    add('2027-04-03',{tipo:'sim',id:'sim1'});return out}
+  const pl=S.cfg.plano,ds=pl.dias.slice().sort((a,b)=>((a+6)%7)-((b+6)%7));if(!ds.length)return out;
+  const ult=ds[ds.length-1],pri=ds[0];let d=pl.ini;
+  while(d<=addD(PROVA,-9)){const w=wd(d);const dobra=pd(d)-pd(pl.ini)>42*864e5;if(w===ult||(dobra&&w===pri&&ds.length>1)){let x=d,k=0;while(mapaPlano()[x]&&mapaPlano()[x].sim&&k++<6){x=addD(x,-1);while(!pl.dias.includes(wd(x)))x=addD(x,-1)}if(x>=pl.ini){est(x);cas(x)}}d=addD(d,1)}
+  let s=addD(PROVA,-8);while(!pl.dias.includes(wd(s))&&s<PROVA)s=addD(s,1);if(s<PROVA)add(s,{tipo:'sim',id:'sim1'});return out})}
 function pratTarefas(d){const t=hoje();return (pratAgenda()[d]||[]).map(x=>{
   if(x.tipo==='sim'){const f=!!S.cfg.sim1;return {k:'sim',tema:null,st:stDe(f,d),lab:'Simulado prático completo',txt:'Simulado prático: 5 estações e 3 casos, com tempo de prova',sub:f?'Marcado como feito':'Faça em Prática, cronometrando',go:'data-tab="prat"',simok:!f}}
   const r=S.prat[x.id],f=!!(r&&r.fim&&(!x.rep||(r.dFim&&r.dFim>=addD(d,-6))));
@@ -357,21 +370,26 @@ function pratTarefas(d){const t=hoje();return (pratAgenda()[d]||[]).map(x=>{
   return {k:'caso',tema:x.c.tema,st:stDe(f,d),lab:'Caso discursivo nº '+x.n+' · '+CURTO[x.c.tema]+(x.rep?' (refazer)':''),txt:x.c.titulo+(x.rep?' (refazer)':''),sub:f&&r.nota!=null?'Nota '+r.nota+' de '+x.c.max:'Caso clínico discursivo',go:'data-caso="'+x.id+'"'}})}
 function tarefasDia(d){
   const t=hoje(),out=[],usadas={};
-  if(S.dono){
+  const IP=iniPlano();
+  if(!S.dono&&IP){const x=mapaPlano()[d];
+    if(x&&x.sim){const s=S.ses['ano_'+x.sim];out.push({k:'sim',tema:null,st:stDe(s&&s.fim&&s.dFim>=addD(d,-6),d),lab:'Simulado · prova SBR '+x.sim+' completa',txt:'Simulado: prova SBR '+x.sim+' inteira, com tempo',sub:s&&s.fim?s.pct+'% de acerto':'100 questões em 4 horas',go:'data-go="ano" data-y="'+x.sim+'"'})}
+    if(d>FIM_PLANO&&d<PROVA&&S.cfg.plano.dias.includes(wd(d)))out.push({k:'final',tema:null,st:d<t?'ok':'pend',lab:'Revisão final · erros',txt:'Revisão final: só as que errei',sub:'Lista de erros e flashcards, sem matéria nova',go:'data-go="erros"'})}
+  if(S.dono||IP){
     let tema=null;
-    if(d>=INICIO&&d<PROVA)tema=temaDoDia(d);
-    else if(d===t&&d<INICIO&&wd(d)!==4)tema=DIA_TEMA[wd(d)];
+    if(d>=IP&&d<PROVA)tema=temaDoDia(d);
+    else if(S.dono&&d===t&&d<INICIO&&wd(d)!==4)tema=DIA_TEMA[wd(d)];
     if(tema){const sid='b_'+idDia(tema,d),se=S.ses[sid];usadas[sid]=1;
       out.push({k:'dia',tema,st:stDe(se&&se.fim,d),lab:'Questões · '+CURTO[tema]+(anosDia(tema,d)?' · '+anosDia(tema,d):''),txt:'Questões do dia: '+TEMAS[tema].n+(anosDia(tema,d)?' ('+anosDia(tema,d)+')':''),sub:se&&se.fim?se.pct+'% de acerto':(se?'Em andamento':S.cfg.diaN+' questões'),go:d===t?'data-go="dia" data-t="'+tema+'"':''})}
-    const b=d>=INICIO?CAL.porData[d]:null;
-    if(b&&GB(b)&&GB(b).pronto){const sb=sesBloco(b),f=blocoFeito(b);usadas['b_'+b]=1;
+    const b=d>=IP?CAL.porData[d]:null;
+    if(b&&GB(b)&&GB(b).pronto&&(S.dono||(S.cfg.plano&&S.cfg.plano.min>=120))){const sb=sesBloco(b),f=blocoFeito(b);usadas['b_'+b]=1;
       out.push({k:'bloco',tema:GB(b).tema,st:stDe(f,d),lab:'Questões · '+CURTO[GB(b).tema]+' · inéditas',txt:'Inéditas: '+GB(b).titulo,sub:f&&sb?sb.pct+'% de acerto':'Inéditas comentadas',go:'data-go="'+(f?'refazer':'bloco')+'" data-b="'+b+'"'})}}
   Object.values(S.revs).filter(r=>r.data===d&&r.st!=='rem').forEach(r=>{const g=GB(r.b);if(!g)return;usadas['r_'+r.id]=1;
     out.push({k:'rev',tema:g.tema,st:stDe(r.st==='feita',d),lab:'Revisão #'+r.n+' · '+CURTO[g.tema],txt:'Revisão #'+r.n+': '+g.titulo,sub:r.st==='feita'?r.pct+'% de acerto':'Etapa '+r.etapa+' de 4',go:r.st==='pend'?'data-go="rev" data-r="'+r.id+'"':'',rid:r.id})});
   Object.values(S.ses).filter(x=>x.fim&&x.dFim===d&&!usadas[x.id]&&x.tipo!=='rev').forEach(x=>{
     const g=x.b&&GB(x.b),tm=g?g.tema:null;const lab=x.tipo==='erros'?'Erros':String(x.id).startsWith('ano_')?'Prova '+String(x.id).split('_')[1]:g?'Questões · '+CURTO[tm]+(g.virt?'':' · inéditas'):'Questões';
     out.push({k:'livre',tema:tm,st:'ok',lab,txt:'Feito: '+(x.tipo==='erros'?'treino da lista de erros':String(x.id).startsWith('ano_')?'Prova SBR '+String(x.id).split('_')[1]:g?g.titulo:'sessão de questões'),sub:x.pct+'% de acerto',go:''})});
-  if(S.dono)pratTarefas(d).forEach(x=>out.push(x));
+  if(S.dono||IP)pratTarefas(d).forEach(x=>out.push(x));
+  Object.values(S.livre).filter(x=>x.d===d).forEach(x=>out.push({k:'livre2',tema:x.tema||null,st:'ok',lab:x.tipo+(x.tema?' · '+CURTO[x.tema]:'')+(x.min?' · '+x.min+' min':''),txt:'Estudo livre: '+x.tipo+(x.tema?', '+TEMAS[x.tema].n:''),sub:(x.min?x.min+' min':'')+(x.txt?(x.min?' · ':'')+x.txt:''),go:'',lid:x.id}));
   const fc=fcTarefa(d);if(fc)out.push(fc);
   return out}
 function saudacao(){const hr=new Date().getHours();return hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite'}
@@ -380,11 +398,11 @@ function painel(){
   let hoj=tarefasDia(t);
   const atr=[];
   Object.values(S.revs).filter(r=>r.st==='pend'&&r.data<t).sort((a,b)=>a.data<b.data?-1:1).forEach(r=>{const g=GB(r.b);if(g)atr.push({st:'late',tema:g.tema,txt:'Revisão #'+r.n+': '+g.titulo,sub:'Era para '+fmtc(r.data),go:'data-go="rev" data-r="'+r.id+'"'})});
-  if(S.dono){atrasados().forEach(({d,b})=>atr.push({st:'late',tema:GB(b).tema,txt:'Bônus: '+GB(b).titulo,sub:'Era para '+fmtc(d),go:'data-go="bloco" data-b="'+b+'"'}));
-    let nd=0,d0=INICIO;while(d0<t&&d0<PROVA){const tm=temaDoDia(d0);if(tm){const se=S.ses['b_'+idDia(tm,d0)];if(!(se&&se.fim))nd++}d0=addD(d0,1)}
+  if(S.dono||S.cfg.plano){atrasados().forEach(({d,b})=>atr.push({st:'late',tema:GB(b).tema,txt:'Inéditas: '+GB(b).titulo,sub:'Era para '+fmtc(d),go:'data-go="bloco" data-b="'+b+'"'}));
+    let nd=0,d0=iniPlano();while(d0<t&&d0<PROVA){const tm=temaDoDia(d0);if(tm){const se=S.ses['b_'+idDia(tm,d0)];if(!(se&&se.fim))nd++}d0=addD(d0,1)}
     if(nd)atr.push({st:'late',tema:null,txt:nd+(nd>1?' dias':' dia')+' de questões do tema sem fazer',sub:'Recupere pelo grande tema, em Questões',go:'data-tab="quest"'})}
   {const ft=fcTarefa(addD(t,-1));if(ft&&ft.st==='late'&&!fcTarefa(t))atr.push({st:'late',tema:null,txt:'Flashcards de exame físico',sub:'Há cartões do plano para recuperar',go:'data-go="fc"'})}
-  if(S.dono){Object.keys(pratAgenda()).filter(d=>d<t).forEach(d=>pratTarefas(d).filter(x=>x.st==='late'&&x.k!=='sim').forEach(x=>atr.push({...x,sub:'Era para '+fmtc(d)})))}
+  if(S.dono||S.cfg.plano){Object.keys(pratAgenda()).filter(d=>d<t).forEach(d=>pratTarefas(d).filter(x=>x.st==='late'&&x.k!=='sim').forEach(x=>atr.push({...x,sub:'Era para '+fmtc(d)})))}
   const nome=S.nome?', '+esc(S.nome):'';
   const pend=hoj.filter(x=>x.st!=='ok').length+atr.length;
   let h='<section class="hero"><p>'+esc(fmt(t))+'</p><h2>'+saudacao()+nome+'!</h2><p>'+(pend?'Essas são as tarefas que você precisa fazer hoje.':(hoj.length?'Você já fez todas as tarefas de hoje.':'Nada marcado para hoje. Escolha abaixo o que estudar.'))+'</p></section>';
@@ -407,11 +425,37 @@ function planner(){
   else{
     if(!semPainel)semPainel=addD(t,-wd(t));
     let rows='';for(let i=0;i<7;i++){const s=addD(semPainel,i),tk=tarefasDia(s);
-      rows+='<button class="dl'+(s===t?' td':'')+'" data-dia="'+s+'"><span class="dd">'+DS[wd(s)]+' '+fmtc(s)+'</span><span class="grow">'+(tk.length?tk.map(chip).join(''):'<span class="sub">'+(S.dono&&wd(s)===4?'Descanso':'Nada marcado')+'</span>')+'</span></button>'}
+      rows+='<button class="dl'+(s===t?' td':'')+'" data-dia="'+s+'"><span class="dd">'+DS[wd(s)]+' '+fmtc(s)+'</span><span class="grow">'+(tk.length?tk.map(chip).join(''):'<span class="sub">'+(S.dono&&wd(s)===4?'Descanso':S.cfg.plano&&!S.cfg.plano.dias.includes(wd(s))?'Folga':'Nada marcado')+'</span>')+'</span></button>'}
     h+='<div class="row" style="justify-content:space-between;margin-top:10px"><button class="ic" data-semp="-7" aria-label="Semana anterior">‹</button><h3 style="margin:0">'+fmtc(semPainel)+' a '+fmtc(addD(semPainel,6))+'</h3><button class="ic" data-semp="7" aria-label="Próxima semana">›</button></div><div class="sem">'+rows+'</div>'}
   h+='<div class="leg"><span><i class="st-ok"></i>Feita</span><span><i class="st-pend"></i>Aguardando</span><span><i class="st-late"></i>Atrasada</span><span>A faixa à esquerda tem a cor do tema</span></div>'+
-    '<p class="note">'+(S.dono?'Tudo do seu plano num lugar só: questões do tema do dia (provas antigas, com os anos), inéditas, revisões, flashcards, estações de exame físico e casos discursivos.':'Aparecem as revisões, os flashcards e o que você já estudou em cada dia.')+' Toque num dia para abrir.</p></div>';
+    '<p class="note">'+(S.dono||S.cfg.plano?'Tudo do seu plano num lugar só: questões do tema do dia (provas antigas, com os anos), inéditas, revisões, flashcards, estações de exame físico e casos discursivos.':'Aparecem as revisões, os flashcards e o que você já estudou em cada dia.')+' Toque num dia para abrir.</p></div>';
   return h}
+function visaoGeralUser(){const pl=S.cfg.plano,apr=fcAprend(),tot=fcCards().length;const nm=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+  let h='<div class="card"><h3>Visão geral do seu planejamento</h3><p class="sub">Começou em '+fmtc(pl.ini)+', estudando '+pl.dias.slice().sort((a,b)=>((a+6)%7)-((b+6)%7)).map(w=>nm[w]).join(', ')+', cerca de '+pl.min+' minutos por dia, até a prova em 11/4.</p>';
+  h+='<p class="sec">Como o plano foi montado</p><p class="sub" style="margin:4px 0"><b>Temas intercalados:</b> cada dia de estudo traz um tema diferente, com mais dias para o que mais cai (colagenoses e não imune).</p><p class="sub" style="margin:4px 0"><b>Questões primeiro:</b> provas antigas das mais recentes para as mais antigas, com inéditas de bônus e comentário de cada alternativa.</p><p class="sub" style="margin:4px 0"><b>Revisões espaçadas:</b> 1, 3, 6 e 11 semanas depois, mais cedo se o acerto for baixo.</p><p class="sub" style="margin:4px 0"><b>Simulado:</b> uma prova completa a cada 10 dias de estudo, com tempo.</p><p class="sub" style="margin:4px 0"><b>Prova prática:</b> uma estação e um caso por semana (duas de cada depois da 6ª semana).</p><p class="sub" style="margin:4px 0"><b>Última semana:</b> só a lista de erros e os flashcards.</p>';
+  h+='<p class="sec">Flashcards de exame físico</p><p class="sub">'+apr+' de '+tot+' aprendidos.</p>';
+  h+='<div class="row" style="margin-top:10px"><button class="btn ghost" data-plano="abrir">Refazer planejamento</button><button class="btn ghost" data-tab="rev">Todas as revisões</button></div></div>';
+  return h}
+function convitePlano(){if(S.dono||S.cfg.plano||S.cfg.planoNao)return '';const dias=Math.ceil((pd(PROVA)-pd(hoje()))/864e5);
+  return '<div class="card" style="border:2px solid var(--pri)"><h3>Quer que eu monte um planejamento até a prova?</h3><p class="sub">Faltam '+dias+' dias para a prova teórica (11/4). Você escolhe os dias da semana e quanto tempo tem, e eu monto um planner com questões por tema, revisões, simulados, flashcards e prática.</p><div class="row" style="margin-top:10px"><button class="btn pri" data-plano="abrir">Montar meu planejamento</button><button class="btn ghost" data-plano="nao">Agora não</button></div></div>'}
+let fp=null;
+function modalPlano(){if(!fp){const pl=S.cfg.plano;fp={dias:pl?pl.dias.slice():[1,2,3,5,6],min:pl?pl.min:120,ini:hoje()}}
+  const nm=['dom','seg','ter','qua','qui','sex','sáb'];
+  let h='<h3>Seu planejamento até a prova</h3><p class="sec">Dias da semana em que você estuda</p><div class="row" style="flex-wrap:wrap;gap:6px">'+[1,2,3,4,5,6,0].map(w=>'<button class="btn'+(fp.dias.includes(w)?' pri':'')+'" data-pdia="'+w+'">'+nm[w]+'</button>').join('')+'</div>';
+  h+='<p class="sec">Tempo por dia de estudo</p><div class="row" style="flex-wrap:wrap;gap:6px">'+[[45,'até 45 min'],[90,'cerca de 1h30'],[120,'2 horas'],[180,'3 horas ou mais']].map(([v,n])=>'<button class="btn'+(fp.min===v?' pri':'')+'" data-pmin="'+v+'">'+n+'</button>').join('')+'</div>';
+  h+='<p class="sec">Começar em</p><input type="date" id="pini" value="'+fp.ini+'" min="'+hoje()+'" max="'+addD(PROVA,-30)+'">';
+  h+='<p class="note">Questões de prova por dia: '+({45:10,90:15,120:20,180:25}[fp.min])+'. Inéditas de bônus a partir de 2 horas. Você pode refazer quando quiser; o que já estudou continua salvo.</p>';
+  h+='<div class="row" style="margin-top:14px"><button class="btn pri" data-plano="criar"'+(fp.dias.length?'':' disabled')+'>Criar planejamento</button>'+(S.cfg.plano?'<button class="btn ghost" data-plano="apagar">Apagar planejamento</button>':'')+'<button class="btn" data-fecha="1">Cancelar</button></div>';
+  $('#mod').innerHTML='<div class="modal" data-fecha="1"><div>'+h+'</div></div>'}
+let fl=null;const TIPOS_LIVRE=['Estudo teórico','Questões','Revisão','Flashcards','Exame físico (prática)','Caso clínico','Aula ou vídeo','Outro'];
+function modalLivre(){if(!fl)fl={tipo:null,tema:'',min:'',txt:'',d:hoje()};
+  let h='<h3>Registrar estudo livre</h3><p class="sec">O que você estudou</p><div class="row" style="flex-wrap:wrap;gap:6px">'+TIPOS_LIVRE.map(x=>'<button class="btn'+(fl.tipo===x?' pri':'')+'" data-ltipo="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>';
+  h+='<p class="sec">Tema (opcional)</p><div class="row" style="flex-wrap:wrap;gap:6px">'+[['','Geral']].concat(Object.keys(TEMAS).map(k=>[k,CURTO[k]])).map(([k,n])=>'<button class="btn'+(fl.tema===k?' pri':'')+'" data-ltema="'+k+'">'+esc(n)+'</button>').join('')+'</div>';
+  h+='<div class="row" style="gap:10px;margin-top:10px"><div class="grow"><p class="sec">Minutos</p><input type="number" id="lmin" min="5" max="600" step="5" value="'+esc(fl.min)+'"></div><div class="grow"><p class="sec">Dia</p><input type="date" id="ldia" value="'+fl.d+'" max="'+hoje()+'"></div></div>';
+  h+='<p class="sec">Anotação (opcional)</p><textarea id="ltxt" style="min-height:70px" placeholder="Ex.: capítulo de vasculites de grandes vasos">'+esc(fl.txt)+'</textarea>';
+  h+='<div class="row" style="margin-top:14px"><button class="btn pri" data-lsalvar="1"'+(fl.tipo?'':' disabled')+'>Salvar no planner</button><button class="btn" data-fecha="1">Cancelar</button></div>';
+  $('#mod').innerHTML='<div class="modal" data-fecha="1"><div>'+h+'</div></div>'}
+const cardLivre=()=>'<div class="card"><div class="li" style="border:0"><div class="grow"><h3>Estudo livre</h3><p class="sub">Estudou algo fora do plano? Registre aqui e ele entra no planner como atividade do dia.</p></div><button class="btn" data-livre="1">Registrar</button></div></div>';
 function visaoGeral(){
   const p=S.banco.pratica,apr=fcAprend(),tot=fcCards().length;
   let h='<div class="card"><h3>Visão geral do plano</h3>';
@@ -425,7 +469,7 @@ function visaoGeral(){
   return h}
 
 function vInicio(){
-  const t=hoje();let h=painel()+(S.dono?visaoGeral():'')+'<h2 style="margin-top:18px">O que você quer estudar agora?</h2><p class="sub">As questões das provas anteriores vêm primeiro, das mais recentes para as mais antigas. As inéditas ficam como bônus.</p>';
+  const t=hoje();let h=convitePlano()+painel()+cardLivre()+(S.dono?visaoGeral():S.cfg.plano?visaoGeralUser():'')+'<h2 style="margin-top:18px">O que você quer estudar agora?</h2><p class="sub">As questões das provas anteriores vêm primeiro, das mais recentes para as mais antigas. As inéditas ficam como bônus.</p>';
   h+=contadorGeral();
   const ab=S.abre;
   h+='<div class="card"><div class="li" style="border:0"><div class="grow"><h3>Grande tema</h3><p class="sub">20 questões de prova do tema que você ainda não fez.</p></div><button class="btn" data-abre="g">'+(ab==='g'?'Fechar':'Escolher')+'</button></div>';
@@ -471,7 +515,7 @@ function modalDia(s){
   const tk=tarefasDia(s);let h='<h3>'+esc(fmt(s))+'</h3>';
   const nm={ok:'Feita',pend:'Aguardando',late:'Atrasada'};
   tk.forEach(x=>{h+='<div class="tk"><span class="sw st-'+x.st+'"></span><div class="grow">'+(x.tema?'<span class="tag" style="background:'+TEMAS[x.tema].c+';margin-right:6px">'+esc(CURTO[x.tema])+'</span>':'')+'<b>'+esc(x.txt)+'</b><div class="sub">'+nm[x.st]+' · '+esc(x.sub)+'</div></div></div>'+
-    ((x.go&&x.st!=='ok')||x.rid||x.simok?'<div class="row">'+(x.go&&x.st!=='ok'?'<button class="btn pri" '+x.go+'>Fazer agora</button>':'')+(x.rid&&x.st!=='ok'?'<button class="btn ghost" data-rem="'+x.rid+'">Remover</button>':'')+(x.simok?'<button class="btn ghost" data-simok="1">Marcar como feito</button>':'')+'</div>':'')});
+    ((x.go&&x.st!=='ok')||x.rid||x.simok||x.lid?'<div class="row">'+(x.go&&x.st!=='ok'?'<button class="btn pri" '+x.go+'>Fazer agora</button>':'')+(x.rid&&x.st!=='ok'?'<button class="btn ghost" data-rem="'+x.rid+'">Remover</button>':'')+(x.simok?'<button class="btn ghost" data-simok="1">Marcar como feito</button>':'')+(x.lid?'<button class="btn ghost" data-dlivre="'+x.lid+'">Apagar registro</button>':'')+'</div>':'')});
   if(!tk.length)h+='<p class="sub">Nada marcado neste dia.</p>';
   $('#mod').innerHTML='<div class="modal" data-fecha="1"><div>'+h+'<div class="row" style="margin-top:14px"><button class="btn" data-fecha="1">Fechar</button></div></div></div>'}
 
@@ -583,6 +627,11 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('button,[data-flip],[data-fecha],input');if(!el)return;
   if(el.id==='entrar'){entrarGoogle();return}
   if(el.id==='sair'){firebase.auth().signOut().then(()=>location.reload());return}
+  if(el.id==='pedir'){pedirAcesso();return}
+  if(el.id==='usarcod'){usarCodigo();return}
+  if(el.dataset.gcod){gerarCodigo(el.dataset.gcod);return}
+  if(el.id==='gcodnovo'){gerarCodigo(($('#novoem')||{}).value);return}
+  if(el.dataset.rlib){tirarAcesso(el.dataset.rlib);return}
   if(el.dataset.fecha&&e.target===el){$('#mod').innerHTML='';return}
   if(el.dataset.tab){S.tab=el.dataset.tab;$('#mod').innerHTML='';render();scrollTo(0,0);return}
   if(el.id==='gear'){S.tab='cfg';render();setTimeout(()=>{const s=$('#cq');if(s){s.value=S.cfg.quinta}},0);return}
@@ -592,6 +641,19 @@ document.addEventListener('click',e=>{
   if(el.dataset.mes){const[y,m]=mesVisto.split('-').map(Number);const d=new Date(y,m-1+Number(el.dataset.mes),1);mesVisto=ymd(d).slice(0,7);render();return}
   if(el.dataset.dia){modalDia(el.dataset.dia);return}
   if(el.dataset.vpl){vistaPl=el.dataset.vpl;render();return}
+  if(el.dataset.livre){fl=null;modalLivre();return}
+  if(el.dataset.ltipo){guardaLivre();fl.tipo=el.dataset.ltipo;modalLivre();return}
+  if(el.dataset.ltema!=null){guardaLivre();fl.tema=el.dataset.ltema;modalLivre();return}
+  if(el.dataset.lsalvar){guardaLivre();if(!fl.tipo)return;const o={id:'l'+Date.now(),d:fl.d||hoje(),tipo:fl.tipo,tema:fl.tema||'',min:Number(fl.min)||0,txt:String(fl.txt||'').slice(0,300)};salvaLivre(o);fl=null;$('#mod').innerHTML='';render();return}
+  if(el.dataset.dlivre){const o=S.livre[el.dataset.dlivre];if(o)salvaLivre(o,true);$('#mod').innerHTML='';render();return}
+  if(el.dataset.plano){const a=el.dataset.plano;
+    if(a==='abrir'){fp=null;modalPlano();return}
+    if(a==='nao'){S.cfg={...S.cfg,planoNao:true};salvaCfg();render();return}
+    if(a==='apagar'){const c={...S.cfg};delete c.plano;S.cfg=c;salvaCfg();calBlocos();$('#mod').innerHTML='';render();return}
+    if(a==='criar'){const v=$('#pini')&&$('#pini').value;fp.ini=v&&v>=hoje()?v:hoje();if(!fp.dias.length)return;
+      S.cfg={...S.cfg,plano:{ini:fp.ini,dias:fp.dias.slice(),min:fp.min,criado:hoje()},diaN:{45:10,90:15,120:20,180:25}[fp.min]||20};salvaCfg();memo={};calBlocos();$('#mod').innerHTML='';mesPainel=null;render();scrollTo(0,0);return}}
+  if(el.dataset.pdia!=null){const w=Number(el.dataset.pdia);const v=$('#pini');if(v)fp.ini=v.value||fp.ini;fp.dias=fp.dias.includes(w)?fp.dias.filter(x=>x!==w):fp.dias.concat(w);modalPlano();return}
+  if(el.dataset.pmin){const v=$('#pini');if(v)fp.ini=v.value||fp.ini;fp.min=Number(el.dataset.pmin);modalPlano();return}
   if(el.dataset.semp){semPainel=addD(semPainel,Number(el.dataset.semp));render();return}
   if(el.dataset.simok){S.cfg.sim1=true;salvaCfg();$('#mod').innerHTML='';render();return}
   if(el.dataset.fcv){S.fcs.aberto=true;render();return}
@@ -644,6 +706,7 @@ async function resumoIA(){
   catch(x){out.innerHTML='<p class="note">'+(x&&x.code==='rate_limited'?'Muitos pedidos agora. Tente daqui a pouco.':'Não consegui gerar o resumo agora.')+'</p>';btn.disabled=false}}
 
 
+function guardaLivre(){if(!fl)return;const a=$('#lmin'),b=$('#ldia'),c=$('#ltxt');if(a)fl.min=a.value;if(b&&b.value)fl.d=b.value;if(c)fl.txt=c.value}
 /* ---------- flashcards: telas ---------- */
 function fcProx(st,g){let n=st&&st.n||0,ef=st&&st.ef||2.5,iv=st&&st.iv||0;
   if(g===0)return {n:0,ef:Math.max(1.3,ef-0.2),iv:0};
@@ -707,6 +770,34 @@ async function entrarGoogle(){const p=new firebase.auth.GoogleAuthProvider();p.s
   catch(e){if(e&&['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code)){await firebase.auth().signInWithRedirect(p);return}
     const m=e&&e.code==='auth/unauthorized-domain'?'Este endereço ainda não foi autorizado no Firebase (Authentication, Configurações, Domínios autorizados).':e&&e.code==='auth/popup-closed-by-user'?'A janela do Google foi fechada antes de terminar.':'Não consegui entrar agora ('+esc(e&&e.code||'erro')+').';
     const el=$('#lerr');if(el)el.textContent=m}}
+/* ---------- acesso por código ---------- */
+function telaAcesso(){S.offline=false;const dono=String(window.DONO_EMAIL||'').trim();
+  $('#app').innerHTML='<div class="card" style="padding:22px 18px"><h2>Acesso com código</h2><p class="sub" style="margin:8px 0 14px">Você entrou como '+esc(S.email)+'. Este app só abre para quem recebeu um código de acesso da responsável. O código vale só para este e-mail.</p>'+
+  '<p class="sec">1. Peça o código</p><p class="sub">O botão abre seu e-mail com o pedido pronto para '+esc(dono)+' e deixa seu pedido registrado no app.</p><button class="btn pri" id="pedir">Pedir código de acesso</button><p class="note" id="pmsg"></p>'+
+  '<p class="sec" style="margin-top:16px">2. Já recebeu o código?</p><input id="codigo" placeholder="Código de 6 letras e números" style="font:inherit;font-size:18px;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);text-transform:uppercase;letter-spacing:.15em"><div class="row" style="margin-top:10px"><button class="btn pri" id="usarcod">Entrar com o código</button><button class="btn ghost" id="sair">Sair</button></div><p class="note" id="cmsg"></p></div>'}
+async function pedirAcesso(){const u=firebase.auth().currentUser;if(!u)return;const dono=String(window.DONO_EMAIL||'').trim();
+  try{await firebase.firestore().doc('pedidos/'+u.uid).set({email:u.email,nome:u.displayName||'',quando:new Date().toISOString()});const m=$('#pmsg');if(m)m.textContent='Pedido registrado. Se o e-mail não abrir, mande uma mensagem para '+dono+' com o seu endereço de login.'}catch(e){console.warn(e)}
+  location.href='mailto:'+dono+'?subject='+encodeURIComponent('Pedido de código de acesso ao app de questões')+'&body='+encodeURIComponent('Olá! Quero acesso ao app de questões da prova de título.\nMeu e-mail de login: '+u.email+'\nNome: '+(u.displayName||''))}
+async function usarCodigo(){const u=firebase.auth().currentUser;const c=String(($('#codigo')||{}).value||'').trim().toUpperCase();const m=$('#cmsg');if(!u||!c)return;
+  try{await firebase.firestore().doc('liberados/'+u.email).set({code:c,uid:u.uid,quando:new Date().toISOString()});location.reload()}
+  catch(e){console.warn(e);if(m)m.textContent='Código não aceito. Confira se digitou certo e se ele foi gerado para '+u.email+'.'}}
+/* ---------- painel de acessos (dono) ---------- */
+let ACS=null;
+async function carregaAcessos(){const db=firebase.firestore();try{const[p,l,c]=await Promise.all([db.collection('pedidos').get(),db.collection('liberados').get(),db.collection('codigos').get()]);
+  ACS={ped:p.docs.map(d=>({uid:d.id,...d.data()})),lib:l.docs.map(d=>({email:d.id,...d.data()})),cod:c.docs.map(d=>({code:d.id,...d.data()}))}}catch(e){console.warn(e);ACS={erro:true}}if(S.tab==='cfg')render()}
+function cardAcessos(){if(!S.dono||!window.firebase||!S.uid)return '';if(!ACS){carregaAcessos();return '<div class="card"><h3>Acessos</h3><p class="sub">Carregando…</p></div>'}
+  if(ACS.erro)return '<div class="card"><h3>Acessos</h3><p class="sub">Não consegui ler os pedidos. Confira se as regras novas do Firestore foram publicadas.</p></div>';
+  const lib=new Set(ACS.lib.map(x=>x.email));const cod={};ACS.cod.forEach(x=>{cod[x.email]=x.code});
+  let h='<div class="card"><h3>Acessos</h3><p class="sub">Quem pede acesso aparece aqui. Gere o código e mande para a pessoa: ele só funciona com o e-mail dela, então não adianta repassar.</p>';
+  const pend=ACS.ped.filter(x=>!lib.has(x.email));
+  const mail=x=>'mailto:'+x.email+'?subject='+encodeURIComponent('Seu código de acesso ao app de questões')+'&body='+encodeURIComponent('Seu código de acesso é: '+cod[x.email]+'\nEntre no app com '+x.email+' e digite o código.\n'+location.origin+location.pathname);
+  h+='<p class="sec">Pedidos</p>'+(pend.length?pend.map(x=>'<div class="li"><div class="grow"><b>'+esc(x.email)+'</b><div class="sub">'+esc(x.nome||'')+(cod[x.email]?' · código: <b style="letter-spacing:.1em">'+esc(cod[x.email])+'</b>':'')+'</div></div>'+(cod[x.email]?'<a class="btn" href="'+esc(mail(x))+'">Enviar por e-mail</a>':'<button class="btn pri" data-gcod="'+esc(x.email)+'">Gerar código</button>')+'</div>').join(''):'<p class="sub">Nenhum pedido pendente.</p>');
+  h+='<p class="sec">Liberados</p>'+(ACS.lib.length?ACS.lib.map(x=>'<div class="li"><div class="grow">'+esc(x.email)+'</div><button class="btn ghost" data-rlib="'+esc(x.email)+'">Tirar acesso</button></div>').join(''):'<p class="sub">Ninguém além de você.</p>');
+  h+='<p class="sec">Liberar um e-mail sem pedido</p><div class="row" style="gap:8px"><input id="novoem" type="email" placeholder="email@gmail.com" style="flex:1;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink)"><button class="btn" id="gcodnovo">Gerar código</button></div></div>';
+  return h}
+async function gerarCodigo(email){email=String(email||'').trim();if(!/^[^@\s]+@[^@\s]+$/.test(email))return;const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const r=crypto.getRandomValues(new Uint32Array(6));const code=[...r].map(x=>A[x%A.length]).join('');
+  try{await firebase.firestore().doc('codigos/'+code).set({email,criado:new Date().toISOString()});if(!ACS.ped.find(x=>x.email===email))ACS.ped.push({uid:'manual_'+code,email,nome:'(liberado por você)'});ACS.cod.push({code,email});render()}catch(e){aviso('Não consegui gerar o código. Confira as regras do Firestore.')}}
+async function tirarAcesso(email){try{await firebase.firestore().doc('liberados/'+email).delete();ACS.lib=ACS.lib.filter(x=>x.email!==email);render()}catch(e){aviso('Não consegui tirar o acesso.')}}
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
@@ -722,13 +813,15 @@ async function boot(d){
   if(!fu){clearTimeout(timer);telaLogin();return}
   const uid=fu.uid;S.email=fu.email||'';S.nome=String(fu.displayName||'').trim().split(' ')[0]||'';
   const dono=String(window.DONO_EMAIL||'').trim().toLowerCase();S.dono=!!dono&&!/cole/.test(dono)&&S.email.toLowerCase()===dono;
+  if(!S.dono){let ok=false;try{const l=await fdb.doc('liberados/'+S.email).get();ok=l.exists}catch(x){console.warn(x)}
+    if(!ok){clearTimeout(timer);S.bloq=true;render();return}}
   calBlocos();const db=fdb;
   S.db=db;S.uid=uid;S.offline=false;
-  const root=db.doc('usuarios/'+uid);let n=0;const pronto=()=>{if(++n>=7){S.loaded=true;clearTimeout(timer);S.offline=false;calBlocos();render()}};
+  const root=db.doc('usuarios/'+uid);let n=0;const pronto=()=>{if(++n>=8){S.loaded=true;clearTimeout(timer);S.offline=false;calBlocos();render()}};
   const once=f=>{let d=false;return x=>{f(x);if(!d&&!x.metadata?.fromCache){d=true;pronto()}else if(S.loaded&&!['q','caso','est','fcs'].includes(S.tab))render()}};
   const err=x=>{console.warn(x);pronto()};
   root.onSnapshot(once(s=>{if(s.exists)S.cfg={...S.cfg,...s.data()}}),err);
-  for(const[c,k]of[['ses','ses'],['revs','revs'],['erros','erros'],['prat','prat'],['fc','fc'],['fclog','fclog']])
+  for(const[c,k]of[['ses','ses'],['revs','revs'],['erros','erros'],['prat','prat'],['fc','fc'],['fclog','fclog'],['livre','livre']])
     root.collection(c).onSnapshot(once(q=>{const m={};q.docs.forEach(x=>m[x.id]={...x.data()});if(k==='ses'&&S.cur){const cur=S.ses[S.cur.sid];if(cur&&m[cur.id]&&Object.keys(m[cur.id].resp||{}).length<Object.keys(cur.resp||{}).length)m[cur.id]=cur}S[k]=m}),err)}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
