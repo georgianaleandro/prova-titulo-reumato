@@ -130,6 +130,7 @@ nav.tabs{box-shadow:0 -6px 20px rgba(10,30,80,.06);border-top:0}
 nav.tabs button.on{color:var(--brand)}
 nav.tabs button.on svg{background:color-mix(in srgb,var(--brand) 14%,transparent);border-radius:99px;padding:3px 14px;width:52px;height:30px}
 .rod{opacity:.85}
+.fig{margin:12px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}.fig img{display:block;max-width:100%;margin:0 auto;border-radius:8px}.fig figcaption{font-size:12px;color:#4a5568;margin-top:8px;line-height:1.4}
 a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .vid{position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;margin-top:12px;background:#000}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .li>.btn,.tk>.btn{margin-left:auto;flex:none}.tk>.grow{flex:1}
@@ -207,7 +208,7 @@ function salvaPrat(id,o){S.prat[id]=o;grava(base()+'/prat/'+id,o)}
 function salvaFc(id,o){S.fc[id]=o;grava(base()+'/fc/'+id,o)}
 function logFc(d,k){const o={novos:0,revs:0,...(S.fclog[d]||{})};o[k]++;S.fclog[d]=o;grava(base()+'/fclog/'+d,o)}
 function salvaLivre(o,del){if(del){delete S.livre[o.id];grava(base()+'/livre/'+o.id,null,true)}else{S.livre[o.id]=o;grava(base()+'/livre/'+o.id,o)}}
-function salvaCfg(){grava('data/users/'+S.uid+'/u',S.cfg)}
+function salvaCfg(){grava('usuarios/'+S.uid,S.cfg)}
 function aviso(t){const m=$('#mod');m.innerHTML='<div class="modal"><div><p>'+esc(t)+'</p><button class="btn pri" id="mok">Ok</button></div></div>';$('#mok').onclick=()=>m.innerHTML=''}
 
 /* ---------- calendário de blocos ---------- */
@@ -304,7 +305,7 @@ function render(){
   if(!S.banco){a.innerHTML='<p class="sub">Carregando o banco de questões…</p>';return}
   memo={};a.classList?.toggle('larga',S.tab==='hoje');
   const f={hoje:vInicio,plano:vHoje,quest:vQuest,rev:vRev,prat:vPrat,des:vDes,q:vQ,res:vRes,cfg:vCfg,caso:vCaso,est:vEst,fc:vFc,fcs:vFcs}[S.tab]||vHoje;
-  a.innerHTML=(S.offline?'<div class="warn">'+(S.uid?'Sem conexão agora. Suas respostas ficam guardadas neste aparelho e sobem quando a internet voltar.':'Seu progresso não está sendo salvo porque você não entrou com o Google.')+'</div>':'')+f()+(S.tab==='cfg'?cardAcessos():'')+(S.tab==='cfg'&&S.email?'<div class="card"><h3>Conta</h3><p class="sub">Entrou como '+esc(S.email)+'. Seu progresso fica salvo nessa conta do Google.</p><button class="btn" id="sair">Sair</button></div>':'');
+  a.innerHTML=(S.offline?'<div class="warn">'+(S.uid?'Sem conexão agora. Suas respostas ficam guardadas neste aparelho e sobem quando a internet voltar.':'Seu progresso não está sendo salvo porque você não entrou com o Google.')+'</div>':'')+f()+(S.tab==='cfg'?cardFiguras()+cardAcessos():'')+(S.tab==='cfg'&&S.email?'<div class="card"><h3>Conta</h3><p class="sub">Entrou como '+esc(S.email)+'. Seu progresso fica salvo nessa conta do Google.</p><button class="btn" id="sair">Sair</button></div>':'');
   hotSnap()}
 
 function revsDoDia(d){return Object.values(S.revs).filter(r=>r.st==='pend'&&r.data===d)}
@@ -665,6 +666,7 @@ document.addEventListener('click',e=>{
   if(el.dataset.gcod){gerarCodigo(el.dataset.gcod);return}
   if(el.id==='gcodnovo'){gerarCodigo(($('#novoem')||{}).value);return}
   if(el.dataset.rlib){tirarAcesso(el.dataset.rlib);return}
+  if(el.id==='figsave'){figSalvar();return}
   if(el.dataset.fecha&&e.target===el){$('#mod').innerHTML='';return}
   if(el.dataset.tab){S.tab=el.dataset.tab;$('#mod').innerHTML='';render();scrollTo(0,0);return}
   if(el.id==='gear'){S.tab='cfg';render();setTimeout(()=>{const s=$('#cq');if(s){s.value=S.cfg.quinta}},0);return}
@@ -758,7 +760,7 @@ function fcNota(g){const z=S.fcs;if(!z)return;const id=z.fila[z.i],t=hoje(),st=S
   salvaFc(id,{...nx,due,ini:st&&st.ini||t,last:t,lap:(st&&st.lap||0)+(g===0?1:0)});logFc(t,novo?'novos':'revs');
   z.res[g]++;if(g===0)z.fila.push(id);z.i++;z.aberto=false;render();scrollTo(0,0)}
 const ytUrl=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
-const NOSITE=!window.FIREBASE_CONFIG;const ptUrl=id=>'https://www.youtube.com/watch?v='+id;const ptBusca=q=>'https://www.youtube.com/@physiotutors/search?query='+encodeURIComponent(q);const fcRefs=c=>{let h='';if(c.pt){h+=NOSITE?'':'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(c.pt)+'?rel=0" title="'+esc(c.ptn)+'" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';h+='<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" target="_blank" rel="noopener" href="'+esc(ptUrl(c.pt))+'">Abrir vídeo no YouTube</a></div><p class="note">Vídeo do canal Physiotutors: '+esc(c.ptn)+(c.ptx?'. '+esc(c.ptx):'')+(NOSITE?' Dentro do Claude o vídeo não abre no cartão; no site ele aparece aqui mesmo.':'')+'</p>'}else if(c.yt){h+='<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" target="_blank" rel="noopener" href="'+esc(ptBusca(c.yt))+'">Buscar no canal Physiotutors</a><a class="btn ghost" target="_blank" rel="noopener" href="'+esc(c.pt?ptUrl(c.pt):ptBusca(c.yt))+'">Buscar em todo o YouTube</a></div><p class="note">O Physiotutors não tem vídeo próprio deste teste; a busca mostra o que houver.</p>'}if(c.bk)h+='<p class="note">Figura no livro: '+esc(c.bk)+'</p>';return h};
+const NOSITE=!window.FIREBASE_CONFIG;const ptUrl=id=>'https://www.youtube.com/watch?v='+id;const ptBusca=q=>'https://www.youtube.com/@physiotutors/search?query='+encodeURIComponent(q);let FIGS=null;const figSrc=n=>NOSITE?'fig/'+n+'.jpg':(FIGS&&FIGS[n]?'data:image/jpeg;base64,'+FIGS[n]:null);const refBF=(n,c)=>{const m=/p\. (\d+)/.exec(c.bk||'');return 'Reprodução de livro. Barros Filho TEP, Lech O. Exame físico em ortopedia. 3. ed. Cristante AF, coordenador. São Paulo: Sarvier; 2017. Figura '+n+(m?'; p. '+m[1]:'')+'.'};const fcFigs=c=>{if(!c.fig||!(NOSITE||S.dono))return '';if(!NOSITE&&!FIGS&&window.figCarrega)figCarrega();return c.fig.map(n=>{const src=figSrc(n);return src?'<figure class="fig"><img src="'+src+'" alt="Figura '+esc(n)+' do livro Exame Físico em Ortopedia" loading="lazy"><figcaption>'+esc(refBF(n,c))+'</figcaption></figure>':''}).join('')};const fcRefs=c=>{let h='';h+=fcFigs(c);if(c.pt){h+=NOSITE?'':'<div class="vid"><iframe src="https://www.youtube-nocookie.com/embed/'+esc(c.pt)+'?rel=0" title="'+esc(c.ptn)+'" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>';h+='<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" target="_blank" rel="noopener" href="'+esc(ptUrl(c.pt))+'">Abrir vídeo no YouTube</a></div><p class="note">Vídeo do canal Physiotutors: '+esc(c.ptn)+(c.ptx?'. '+esc(c.ptx):'')+(NOSITE?' Dentro do Claude o vídeo não abre no cartão; no site ele aparece aqui mesmo.':'')+'</p>'}else if(c.yt){h+='<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:8px"><a class="btn" target="_blank" rel="noopener" href="'+esc(ptBusca(c.yt))+'">Buscar no canal Physiotutors</a><a class="btn ghost" target="_blank" rel="noopener" href="'+esc(c.pt?ptUrl(c.pt):ptBusca(c.yt))+'">Buscar em todo o YouTube</a></div><p class="note">O Physiotutors não tem vídeo próprio deste teste; a busca mostra o que houver.</p>'}if(c.bk&&!(c.fig&&(NOSITE||(S.dono&&FIGS))))h+='<p class="note">Figura no livro: '+esc(c.bk)+'</p>';return h};
 const EST_FC={e1:['omb_jobe','omb_infra_t','omb_patte','omb_lagRE'],e2:['mao_phalen','mao_carpo'],e3:['lom_fabere','lom_sacro','lom_schober'],e4:['joe_derrame','joe_mcmurray'],e5:['cnt_palp','mao_squeeze'],e6:['ent_sitios','ent_forca'],e7:['cer_spurling','cer_bakody','cer_c6'],e8:['pe_tibpost','pe_ponta'],e9:['cot_cozen','cot_mill','cot_maudsley'],e10:['qua_logroll','lom_fabere'],e11:['mao_finkel','mao_grind'],e12:['ger_mrc','ger_mmt8'],e13:['joe_lachman','joe_gavetas'],e14:['lom_lasegue','lom_raizes']};
 function estRefs(id){const cs=(EST_FC[id]||[]).map(k=>fcCards().find(c=>c.id===k)).filter(Boolean);if(!cs.length)return '';return '<div class="card"><h3>Veja as manobras</h3>'+cs.map(c=>'<div class="li"><div class="grow"><b>'+esc(c.f.split(':')[0])+'</b>'+(c.bk?'<div class="sub">Figura no livro: '+esc(c.bk)+'</div>':'')+'</div><a class="btn" target="_blank" rel="noopener" href="'+esc(ytUrl(c.yt))+'">Vídeo</a></div>').join('')+'<p class="note">O botão abre a busca do YouTube com o nome da manobra. Prefira vídeos de serviços de ortopedia ou reumatologia.</p></div>'}
 const fcVerso=c=>c.v.map(l=>{const m=l.match(/^(Execução|Positivo|Avalia):\s*(.*)$/);return '<p>'+(m?'<b>'+m[1]+':</b> '+esc(m[2]):esc(l))+'</p>'}).join('');
@@ -835,6 +837,21 @@ function cardAcessos(){if(!S.dono||!window.firebase||!S.uid)return '';if(!ACS){c
 async function gerarCodigo(email){email=String(email||'').trim();if(!/^[^@\s]+@[^@\s]+$/.test(email))return;const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';const r=crypto.getRandomValues(new Uint32Array(6));const code=[...r].map(x=>A[x%A.length]).join('');
   try{await firebase.firestore().doc('codigos/'+code).set({email,criado:new Date().toISOString()});if(!ACS.ped.find(x=>x.email===email))ACS.ped.push({uid:'manual_'+code,email,nome:'(liberado por você)'});ACS.cod.push({code,email});render()}catch(e){aviso('Não consegui gerar o código. Confira as regras do Firestore.')}}
 async function tirarAcesso(email){try{await firebase.firestore().doc('liberados/'+email).delete();ACS.lib=ACS.lib.filter(x=>x.email!==email);render()}catch(e){aviso('Não consegui tirar o acesso.')}}
+
+/* ---------- figuras do livro (só para a dona, arquivo cifrado) ---------- */
+function b64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function figCarrega(){if(!S.dono||!S.cfg||!S.cfg.figKey||figCarrega.busy||FIGS)return;figCarrega.busy=true;
+  try{const buf=new Uint8Array(await (await fetch('figs.bin',{cache:'force-cache'})).arrayBuffer());
+    const k=await crypto.subtle.importKey('raw',b64u(S.cfg.figKey.trim()),'AES-GCM',false,['decrypt']);
+    const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},k,buf.slice(12));
+    FIGS=JSON.parse(new TextDecoder().decode(pt));S.figErr=false;render()}
+  catch(x){console.warn(x);S.figErr=true;figCarrega.busy=false;if(S.tab==='cfg')render()}}
+window.figCarrega=figCarrega;
+function cardFiguras(){if(!S.dono)return '';const ok=!!FIGS,tem=!!(S.cfg&&S.cfg.figKey);
+  return '<div class="card"><h3>Figuras do livro nos flashcards</h3><p class="sub">Só aparecem no seu login. O arquivo das figuras fica cifrado no site e só abre com a chave que te mandei no Claude.</p>'+
+  (ok?'<p>Figuras carregadas: '+Object.keys(FIGS).length+'.</p>':(tem&&S.figErr?'<p class="note">A chave salva não abriu o arquivo. Confira e salve de novo.</p>':''))+
+  '<div class="row" style="gap:8px"><input id="figkey" type="password" autocomplete="off" placeholder="Cole a chave aqui" style="flex:1;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink)"><button class="btn pri" id="figsave">Salvar chave</button></div></div>'}
+function figSalvar(){const v=(($('#figkey')||{}).value||'').trim();if(!v)return;S.cfg={...S.cfg,figKey:v};salvaCfg();FIGS=null;figCarrega.busy=false;S.figErr=false;figCarrega();render()}
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
