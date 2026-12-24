@@ -68,6 +68,16 @@ nav.tabs svg{width:22px;height:22px}
 .cal button.td{outline:2px solid var(--acc)}
 .cal button.out{opacity:.35}
 .cal .pip{width:100%;height:6px;border-radius:3px}
+.pl{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:8px}
+.pl .h{font-size:11px;color:var(--mut);text-align:center;text-transform:uppercase;letter-spacing:.03em}
+.pl button{background:var(--card2);border:1px solid var(--line);border-radius:8px;min-height:64px;padding:3px;display:flex;flex-direction:column;align-items:stretch;gap:2px;font-size:11px;text-align:left}
+.pl button.td{outline:2px solid var(--pri)}
+.pl button b{font-size:11px;text-align:right;color:var(--mut)}
+.pl .ch{display:block;border-radius:4px;padding:1px 3px;font-size:10px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff;font-weight:600}
+.st-ok{background:var(--ok)}.st-pend{background:#8a92a6}.st-late{background:#f08a24}
+.tk{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.tk:first-of-type{border-top:0}.tk .sw{width:12px;height:12px;border-radius:50%;flex:none}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:8px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
 .modal{position:fixed;inset:0;background:#0009;display:grid;place-items:end center;z-index:9}
 .modal>div{background:var(--card);width:min(560px,100%);border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
 textarea,select,input[type=number]{font:inherit;font-size:16px;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink)}
@@ -279,8 +289,54 @@ function contadorGeral(){const g=contaProvas(null);let h='<div class="card"><div
   h+=Object.keys(TEMAS).map(k=>{const c=contaProvas(k),pp=c.tot?Math.round(100*c.feitas/c.tot):0;return '<div class="li"><div class="grow"><div class="row" style="justify-content:space-between"><span>'+esc(TEMAS[k].n)+'</span><span class="sub"><b>'+c.feitas+'</b> de '+c.tot+'</span></div><div class="bar"><i style="width:'+pp+'%;background:'+TEMAS[k].c+'"></i></div></div></div>'}).join('');
   return h+'</div>'}
 
+/* ---------- painel: tarefas do dia e planner do mês ---------- */
+const CURTO={AR:'AR',VAS:'Vasculites',SPA:'EpA',NI:'Não imune',OST:'Osteomet.',COL:'Colagenoses'};
+let mesPainel=null;
+function stDe(feito,d){return feito?'ok':(d<hoje()?'late':'pend')}
+function tarefasDia(d){
+  const t=hoje(),out=[],usadas={};
+  if(S.dono){
+    let tema=null;
+    if(d>=INICIO&&d<PROVA)tema=temaDoDia(d);
+    else if(d===t&&d<INICIO&&wd(d)!==4)tema=DIA_TEMA[wd(d)];
+    if(tema){const sid='b_'+idDia(tema,d),se=S.ses[sid];usadas[sid]=1;
+      out.push({k:'dia',tema,st:stDe(se&&se.fim,d),lab:'Questões · '+CURTO[tema],txt:'Questões de prova do dia: '+TEMAS[tema].n,sub:se&&se.fim?se.pct+'% de acerto':(se?'Em andamento':S.cfg.diaN+' questões'),go:d===t?'data-go="dia" data-t="'+tema+'"':''})}
+    const b=d>=INICIO?CAL.porData[d]:null;
+    if(b&&GB(b)&&GB(b).pronto){const sb=sesBloco(b),f=blocoFeito(b);usadas['b_'+b]=1;
+      out.push({k:'bloco',tema:GB(b).tema,st:stDe(f,d),lab:'Bônus · '+CURTO[GB(b).tema],txt:'Bônus: '+GB(b).titulo,sub:f&&sb?sb.pct+'% de acerto':'Inéditas comentadas',go:'data-go="'+(f?'refazer':'bloco')+'" data-b="'+b+'"'})}}
+  Object.values(S.revs).filter(r=>r.data===d&&r.st!=='rem').forEach(r=>{const g=GB(r.b);if(!g)return;usadas['r_'+r.id]=1;
+    out.push({k:'rev',tema:g.tema,st:stDe(r.st==='feita',d),lab:'Rev #'+r.n+' · '+CURTO[g.tema],txt:'Revisão #'+r.n+': '+g.titulo,sub:r.st==='feita'?r.pct+'% de acerto':'Etapa '+r.etapa+' de 4',go:r.st==='pend'?'data-go="rev" data-r="'+r.id+'"':'',rid:r.id})});
+  Object.values(S.ses).filter(x=>x.fim&&x.dFim===d&&!usadas[x.id]&&x.tipo!=='rev').forEach(x=>{
+    const g=x.b&&GB(x.b),tm=g?g.tema:null;const lab=x.tipo==='erros'?'Erros':String(x.id).startsWith('ano_')?'Prova '+String(x.id).split('_')[1]:g?(g.virt?'Questões':'Bônus')+' · '+CURTO[tm]:'Questões';
+    out.push({k:'livre',tema:tm,st:'ok',lab,txt:'Feito: '+(x.tipo==='erros'?'treino da lista de erros':String(x.id).startsWith('ano_')?'Prova SBR '+String(x.id).split('_')[1]:g?g.titulo:'sessão de questões'),sub:x.pct+'% de acerto',go:''})});
+  return out}
+function saudacao(){const hr=new Date().getHours();return hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite'}
+function painel(){
+  const t=hoje();
+  let hoj=tarefasDia(t);
+  const atr=[];
+  Object.values(S.revs).filter(r=>r.st==='pend'&&r.data<t).sort((a,b)=>a.data<b.data?-1:1).forEach(r=>{const g=GB(r.b);if(g)atr.push({st:'late',tema:g.tema,txt:'Revisão #'+r.n+': '+g.titulo,sub:'Era para '+fmtc(r.data),go:'data-go="rev" data-r="'+r.id+'"'})});
+  if(S.dono){atrasados().forEach(({d,b})=>atr.push({st:'late',tema:GB(b).tema,txt:'Bônus: '+GB(b).titulo,sub:'Era para '+fmtc(d),go:'data-go="bloco" data-b="'+b+'"'}));
+    let nd=0,d0=INICIO;while(d0<t&&d0<PROVA){const tm=temaDoDia(d0);if(tm){const se=S.ses['b_'+idDia(tm,d0)];if(!(se&&se.fim))nd++}d0=addD(d0,1)}
+    if(nd)atr.push({st:'late',tema:null,txt:nd+(nd>1?' dias':' dia')+' de questões do tema sem fazer',sub:'Recupere pelo grande tema, em Questões',go:'data-tab="quest"'})}
+  const nome=S.nome?', '+esc(S.nome):'';
+  const pend=hoj.filter(x=>x.st!=='ok').length+atr.length;
+  let h='<section class="hero"><p>'+esc(fmt(t))+'</p><h2>'+saudacao()+nome+'!</h2><p>'+(pend?'Essas são as tarefas que você precisa fazer hoje.':(hoj.length?'Você já fez todas as tarefas de hoje.':'Nada marcado para hoje. Escolha abaixo o que estudar.'))+'</p></section>';
+  const li=x=>'<div class="tk"><span class="sw st-'+x.st+'"></span><div class="grow">'+(x.tema?'<span class="tag" style="background:'+TEMAS[x.tema].c+';margin-right:6px">'+esc(CURTO[x.tema])+'</span>':'')+'<b>'+esc(x.txt)+'</b><div class="sub">'+esc(x.sub)+'</div></div>'+(x.go&&x.st!=='ok'?'<button class="btn'+(x.st==='late'?'':' pri')+'" '+x.go+'>Fazer</button>':x.st==='ok'?'<span style="color:var(--ok);font-weight:800">Feita</span>':'')+'</div>';
+  if(hoj.length||atr.length){const MX=5;h+='<div class="card">'+(hoj.length?'<h3>Tarefas de hoje</h3>'+hoj.map(li).join(''):'')+(atr.length?'<p class="sec" style="margin-top:'+(hoj.length?10:0)+'px">Atrasadas</p>'+atr.slice(0,MX).map(li).join('')+(atr.length>MX?'<p class="sub">E mais '+(atr.length-MX)+' atrasadas. Toque nos dias em laranja do planner para ver.</p>':''):'')+'</div>'}
+  if(!mesPainel)mesPainel=t.slice(0,7);
+  const[y,m]=mesPainel.split('-').map(Number),first=new Date(y,m-1,1),dias=new Date(y,m,0).getDate();
+  let cells='';for(let i=0;i<first.getDay();i++)cells+='<span></span>';
+  for(let d=1;d<=dias;d++){const s=ymd(new Date(y,m-1,d)),tk=tarefasDia(s);
+    cells+='<button data-dia="'+s+'" class="'+(s===t?'td':'')+'"><b>'+d+'</b>'+tk.slice(0,4).map(x=>'<span class="ch st-'+x.st+'">'+esc(x.lab)+'</span>').join('')+(tk.length>4?'<span class="sub" style="font-size:10px">+'+(tk.length-4)+'</span>':'')+'</button>'}
+  h+='<div class="card"><div class="row" style="justify-content:space-between"><button class="ic" data-mesp="-1" aria-label="Mês anterior">‹</button><h3 style="margin:0;text-transform:capitalize">'+MS[m-1]+' '+y+'</h3><button class="ic" data-mesp="1" aria-label="Próximo mês">›</button></div>'+
+    '<div class="pl">'+DS.map(x=>'<span class="h">'+x+'</span>').join('')+cells+'</div>'+
+    '<div class="leg"><span><i class="st-ok"></i>Feita</span><span><i class="st-pend"></i>Aguardando</span><span><i class="st-late"></i>Atrasada</span></div>'+
+    '<p class="note">'+(S.dono?'Aparecem as questões do tema do dia, os blocos bônus e as revisões do seu plano.':'Aparecem as revisões marcadas e o que você já estudou em cada dia.')+' Toque num dia para ver.</p></div>';
+  return h}
+
 function vInicio(){
-  const t=hoje();let h='<section class="hero"><p>'+esc(fmt(t))+'</p><h2>O que você quer estudar agora?</h2><p>As questões das provas anteriores vêm primeiro, das mais recentes para as mais antigas. As inéditas ficam como bônus.</p></section>';
+  const t=hoje();let h=painel()+'<h2 style="margin-top:18px">O que você quer estudar agora?</h2><p class="sub">As questões das provas anteriores vêm primeiro, das mais recentes para as mais antigas. As inéditas ficam como bônus.</p>';
   if(S.dono){const tema=temaDoDia(t)||(t<INICIO&&wd(t)!==4?DIA_TEMA[wd(t)]:null);const rv=revsDoDia(t).length+vencidas().length;
     h+='<div class="card"><div class="li" style="border:0"><div class="grow"><h3>Meu planejamento</h3><p class="sub">'+(tema?'Hoje: '+esc(TEMAS[tema].n):'Hoje é quinta de descanso')+(rv?' · '+rv+(rv>1?' revisões':' revisão')+' para fazer':'')+'</p></div><button class="btn pri" data-tab="plano">Abrir</button></div></div>'}
   h+=contadorGeral();
@@ -292,8 +348,6 @@ function vInicio(){
   h+='</div><div class="card"><div class="li" style="border:0"><div class="grow"><h3>Questões inéditas (bônus)</h3><p class="sub">Escritas a partir do livro e das diretrizes, por assunto.</p></div><button class="btn" data-abre="e">'+(ab==='e'?'Fechar':'Escolher')+'</button></div>';
   if(ab==='e')Object.keys(TEMAS).forEach(k=>{h+='<p class="sec">'+esc(TEMAS[k].n)+'</p>'+S.banco.blocos.filter(b=>b.tema===k).map(b=>{const s=sesBloco(b.id);return '<div class="li"><span class="tag" style="background:'+TEMAS[k].c+'">'+(s&&s.fim?s.pct+'%':'cap')+'</span><div class="grow">'+esc(b.titulo)+'<div class="sub">cap. '+esc(b.caps.join(', '))+'</div></div>'+(b.pronto?'<button class="btn" data-go="'+(s&&s.fim?'refazer':'bloco')+'" data-b="'+b.id+'">'+(s&&s.fim?'Refazer':s?'Continuar':'Estudar')+'</button>':'<span class="sub">em preparo</span>')+'</div>'}).join('')});
   h+='</div>';
-  const ve=vencidas().concat(revsDoDia(t));
-  if(ve.length)h+='<div class="card"><h3>Revisões de hoje</h3>'+ve.map(liRev).join('')+'</div>';
   const ne=Object.keys(S.erros).length;
   h+='<div class="card"><div class="li" style="border:0"><div class="grow"><h3>Só as que errei</h3><p class="sub">Sai da lista com 2 acertos sem chute, em dias diferentes.</p></div><span class="big" style="color:var(--acc)">'+ne+'</span></div>'+(ne?'<button class="btn" data-go="erros">Treinar 10 da lista</button>':'')+'</div>';
   const cs=casoDaSemana();
@@ -329,11 +383,11 @@ function vRev(){
   h+='<div class="card"><h3>Como as revisões são marcadas</h3><p class="sub">'+(S.dono?'A revisão cai sempre no dia da semana do próprio tema, nunca na quinta. ':'')+'Base: 1, 3, 6 e 11 semanas depois do bloco. Abaixo de 50% repete na semana seguinte; 50 a 59% antecipa; 80% ou mais adia; 100% pula a próxima. Nada é marcado depois de 10 de abril.</p></div>';
   return h}
 function modalDia(s){
-  const rv=Object.values(S.revs).filter(r=>r.data===s&&r.st!=='rem'),bl=S.dono?CAL.porData[s]:null;
-  let h='<h3>'+esc(fmt(s))+'</h3>';
-  const tm=S.dono?temaDoDia(s):null;if(tm)h+='<div class="li"><span class="tag" style="background:'+TEMAS[tm].c+'">tema</span><div class="grow">'+esc(TEMAS[tm].n)+'<div class="sub">Questões de prova'+(bl?' · bônus: '+esc(GB(bl).titulo):'')+'</div></div></div>';
-  rv.forEach(r=>{h+='<div class="li"><span class="tag" style="background:'+TEMAS[GB(r.b).tema].c+'">#'+r.n+'</span><div class="grow"><b>Revisão #'+r.n+' · '+esc(GB(r.b).titulo)+'</b><div class="sub">'+(r.st==='feita'?'Feita, '+r.pct+'%':'Etapa '+r.etapa+' de 4')+'</div></div></div>'+(r.st==='pend'?'<div class="row"><button class="btn pri" data-go="rev" data-r="'+r.id+'">Fazer agora</button><button class="btn ghost" data-rem="'+r.id+'">Remover</button></div>':'')});
-  if(!tm&&!rv.length)h+='<p class="sub">Nada marcado neste dia.</p>';
+  const tk=tarefasDia(s);let h='<h3>'+esc(fmt(s))+'</h3>';
+  const nm={ok:'Feita',pend:'Aguardando',late:'Atrasada'};
+  tk.forEach(x=>{h+='<div class="tk"><span class="sw st-'+x.st+'"></span><div class="grow">'+(x.tema?'<span class="tag" style="background:'+TEMAS[x.tema].c+';margin-right:6px">'+esc(CURTO[x.tema])+'</span>':'')+'<b>'+esc(x.txt)+'</b><div class="sub">'+nm[x.st]+' · '+esc(x.sub)+'</div></div></div>'+
+    ((x.go&&x.st!=='ok')||x.rid?'<div class="row">'+(x.go&&x.st!=='ok'?'<button class="btn pri" '+x.go+'>Fazer agora</button>':'')+(x.rid&&x.st!=='ok'?'<button class="btn ghost" data-rem="'+x.rid+'">Remover</button>':'')+'</div>':'')});
+  if(!tk.length)h+='<p class="sub">Nada marcado neste dia.</p>';
   $('#mod').innerHTML='<div class="modal" data-fecha="1"><div>'+h+'<div class="row" style="margin-top:14px"><button class="btn" data-fecha="1">Fechar</button></div></div></div>'}
 
 function vQ(){
@@ -449,6 +503,7 @@ document.addEventListener('click',e=>{
   if(el.id==='gear'){S.tab='cfg';render();setTimeout(()=>{const s=$('#cq');if(s){s.value=S.cfg.quinta}},0);return}
   if(el.dataset.flip){el.classList.toggle('open');return}
   if(el.dataset.abre){S.abre=S.abre===el.dataset.abre?null:el.dataset.abre;render();return}
+  if(el.dataset.mesp){const[y,m]=mesPainel.split('-').map(Number);const d=new Date(y,m-1+Number(el.dataset.mesp),1);mesPainel=ymd(d).slice(0,7);render();return}
   if(el.dataset.mes){const[y,m]=mesVisto.split('-').map(Number);const d=new Date(y,m-1+Number(el.dataset.mes),1);mesVisto=ymd(d).slice(0,7);render();return}
   if(el.dataset.dia){modalDia(el.dataset.dia);return}
   if(el.dataset.rem){const r=S.revs[el.dataset.rem];salvaRev({...r,st:'rem'});$('#mod').innerHTML='';render();return}
@@ -520,7 +575,7 @@ async function boot(d){
   const auth=firebase.auth();try{await auth.getRedirectResult()}catch(x){console.warn(x)}
   const fu=await new Promise(r=>{const off=auth.onAuthStateChanged(u=>{off();r(u)})});
   if(!fu){clearTimeout(timer);telaLogin();return}
-  const uid=fu.uid;S.email=fu.email||'';
+  const uid=fu.uid;S.email=fu.email||'';S.nome=String(fu.displayName||'').trim().split(' ')[0]||'';
   const dono=String(window.DONO_EMAIL||'').trim().toLowerCase();S.dono=!!dono&&!/cole/.test(dono)&&S.email.toLowerCase()===dono;
   calBlocos();const db=fdb;
   S.db=db;S.uid=uid;S.offline=false;
