@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Banco de questões · Título de Reumatologia</title>
+<link rel="icon" href="img/logo-64.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f4f6fb,#0e1424);--card:light-dark(#ffffff,#18213a);--card2:light-dark(#e9eef8,#212c4b);
 --ink:light-dark(#121a33,#eef2ff);--mut:light-dark(#5a6482,#a3add0);--line:light-dark(#d7deec,#2d3a5f);
---pri:light-dark(#23305e,#9db4ff);--onpri:light-dark(#fff,#0e1424);--acc:#ff6b4a;--ok:light-dark(#0f8a5f,#38d39f);--bad:light-dark(#d4381c,#ff7a5c);--warn:light-dark(#b7791f,#f6c453);
+--pri:light-dark(#0048a8,#9db4ff);--onpri:light-dark(#fff,#0e1424);--acc:#ff6b4a;--ok:light-dark(#0f8a5f,#38d39f);--bad:light-dark(#d4381c,#ff7a5c);--warn:light-dark(#b7791f,#f6c453);
 --AR:#e5484d;--VAS:#f97316;--SPA:#65a30d;--NI:#d4a10a;--OST:#2563eb;--COL:#7c3aed}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -19,7 +20,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 h1,h2,h3{line-height:1.15;margin:0}
 .wrap{max-width:760px;margin:0 auto;padding:12px 16px 110px}
 header.top{display:flex;align-items:center;gap:10px;padding:10px 16px;max-width:760px;margin:0 auto}
-header.top h1{font-size:18px;font-weight:800;flex:1}
+header.top h1{font-size:18px;font-weight:800;flex:1;color:var(--pri)}header.top .logo{width:40px;height:40px;flex:none;border-radius:50%;background:#fff}.rod{font-size:12px;color:var(--mut);text-align:center;margin:18px 0 0}
 .ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
 nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
 nav.tabs button{background:none;border:0;padding:6px 2px;display:grid;justify-items:center;gap:2px;font-size:12px;color:var(--mut);min-height:52px}
@@ -110,7 +111,7 @@ textarea{min-height:110px}
 </style>
 </head>
 <body>
-<header class="top"><h1 id="ttl">Título de Reumatologia</h1><button class="ic" id="gear" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
+<header class="top"><img class="logo" src="img/logo.png" alt="Logo da Disciplina de Reumatologia" width="40" height="40"><h1 id="ttl">Título de Reumatologia</h1><button class="ic" id="gear" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
 <main class="wrap" id="app"><p class="sub">Carregando o banco de questões…</p></main>
 <nav class="tabs" id="tabs"></nav>
 <div id="mod"></div>
@@ -582,7 +583,7 @@ function vCfg(){
   '<div class="card"><h3>Meta de acerto</h3><input type="number" id="cm" min="40" max="90" step="5" value="'+S.cfg.meta+'"></div>'+
   '<div class="card"><h3>Questões de prova por dia</h3><p class="sub">Tamanho da sessão do planejamento.</p><input type="number" id="cd" min="5" max="50" step="5" value="'+S.cfg.diaN+'"></div>'+
   '<div class="card"><h3>Questões por revisão</h3><input type="number" id="cr" min="5" max="20" value="'+S.cfg.revN+'"></div>'+
-  '<div class="card"><h3>Banco</h3><p>'+np+' questões de provas ('+anos().join(', ')+') · '+nq+' inéditas em '+pr+' blocos · atualizado em '+esc(S.banco.atualizado)+'</p><p class="sub">Questões de prova com gabarito oficial e comentário de cada alternativa. Quando a prova tinha imagem ou tabela que não veio no arquivo, isso aparece avisado na questão. Questões inéditas escritas a partir do Livro da SBR (3ª ed., 2023), das diretrizes vigentes e do estilo das provas SBR enviadas. Cada pessoa que entra com a própria conta do Google tem progresso e revisões separados.</p></div><div class="row" style="margin-top:14px"><button class="btn" data-tab="hoje">Voltar</button></div>'}
+  '<div class="card"><h3>Banco</h3><p>'+np+' questões de provas ('+anos().join(', ')+') · '+nq+' inéditas em '+pr+' blocos · atualizado em '+esc(S.banco.atualizado)+'</p><p class="sub">Questões de prova com gabarito oficial e comentário de cada alternativa. Quando a prova tinha imagem ou tabela que não veio no arquivo, isso aparece avisado na questão. Questões inéditas escritas a partir do Livro da SBR (3ª ed., 2023), das diretrizes vigentes e do estilo das provas SBR enviadas. Cada pessoa que entra com a própria conta do Google tem progresso e revisões separados.</p></div><div class="row" style="margin-top:14px"><button class="btn" data-tab="hoje">Voltar</button></div><p class="rod">Projeto pessoal de estudo para a prova de título. Não é material oficial da UNIFESP nem da SBR.</p>'}
 
 /* ---------- prova prática ---------- */
 function casoDaSemana(){const p=S.banco.pratica;if(!p||!S.dono)return null;const t=hoje();const sem=p.semanas.find(x=>t>=x.ini&&t<=x.fim)||(t<p.semanas[0].ini?p.semanas[0]:null);return sem?sem.txt:null}
@@ -768,7 +769,7 @@ function vFc(){const t=hoje(),cs=fcCards();if(!cs.length)return '<p class="sub">
 function hotSnap(){window.claude?.hot?.snapshot?.(()=>({tab:['q','res'].includes(S.tab)?'hoje':S.tab==='fcs'?'fc':S.tab,pAtual,mesVisto}))}
 
 /* ---------- login com Google ---------- */
-function telaLogin(){S.offline=false;$('#app').innerHTML='<div class="card" style="text-align:center;padding:28px 18px"><h2>Banco de questões da prova de título</h2><p class="sub" style="margin:10px 0 18px">Entre com sua conta do Google para salvar seu progresso, suas revisões e seus erros, dia a dia, em qualquer aparelho.</p><button class="btn pri" id="entrar">Entrar com o Google</button><p class="note" id="lerr"></p></div>'}
+function telaLogin(){S.offline=false;$('#app').innerHTML='<div class="card" style="text-align:center;padding:28px 18px"><img src="img/logo-512.png" alt="Logo da Disciplina de Reumatologia" style="width:150px;height:150px;border-radius:50%;background:#fff;margin:0 auto 14px;display:block"><h2>Banco de questões da prova de título</h2><p class="sub" style="margin:10px 0 18px">Entre com sua conta do Google para salvar seu progresso, suas revisões e seus erros, dia a dia, em qualquer aparelho.</p><button class="btn pri" id="entrar">Entrar com o Google</button><p class="note" id="lerr"></p><p class="rod">Projeto pessoal de estudo para a prova de título. Não é material oficial da UNIFESP nem da SBR.</p></div>'}
 async function entrarGoogle(){const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
   try{await firebase.auth().signInWithPopup(p);location.reload()}
   catch(e){if(e&&['auth/popup-blocked','auth/operation-not-supported-in-this-environment','auth/cancelled-popup-request'].includes(e.code)){await firebase.auth().signInWithRedirect(p);return}
