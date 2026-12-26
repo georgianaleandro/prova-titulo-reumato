@@ -141,7 +141,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .marca p.sub{color:rgba(255,255,255,.85);max-width:440px;margin:14px auto 20px}
 .marca .btn.pri{background:#fff;color:var(--brand);box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .marca .rod{color:rgba(255,255,255,.75)}
-.mkbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mkb{border:1px solid #cfd6e0;background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}.mkb.on{border-color:#0048a8;box-shadow:0 0 0 2px #0048a833;font-weight:700}.mkb-g{background:linear-gradient(transparent 55%,#fff36b 55%)}.mkb-s{text-decoration:underline;text-decoration-color:#d9442f;text-decoration-thickness:2px}.mkb-c{border-color:#d9442f}.q-txt [data-w]{cursor:text}.mk-g{background:#fff36b;border-radius:3px;box-shadow:0 0 0 2px #fff36b}.mk-s{text-decoration:underline;text-decoration-color:#d9442f;text-decoration-thickness:2px;text-underline-offset:3px}.mk-c{outline:2px solid #d9442f;outline-offset:2px;border-radius:999px}.fav{font-size:22px;line-height:1;color:#b7791f;background:none;border:0;cursor:pointer;margin-left:auto}.fav.on{color:#d69e2e}.nota textarea{width:100%;box-sizing:border-box;border:1px solid #cfd6e0;border-radius:10px;padding:8px;font:inherit}.ref{margin-top:8px;font-size:14px;color:#0048a8}.nt{margin:4px 0 0;padding:6px 8px;background:#f5f7fb;border-radius:8px;font-size:14px;white-space:pre-wrap}.ilx{margin:10px 0}.ilx>summary{cursor:pointer;display:inline-block;padding:8px 14px;border-radius:999px;background:#eaf1fb;color:#0048a8;font-weight:600;font-size:14px;list-style:none}.ilx>summary::-webkit-details-marker{display:none}.ilx[open]>summary{margin-bottom:8px}.ilsp{width:100%;aspect-ratio:3/2;background-size:400% 400%;background-repeat:no-repeat;border-radius:8px}</style>
+#pendbar{display:none;position:fixed;left:10px;right:10px;bottom:74px;z-index:50;padding:10px 12px;border-radius:12px;font-size:14px;box-shadow:0 4px 14px #0002}#pendbar.on{display:block}#pendbar.warn{background:#fff4e0;color:#7a4a00;border:1px solid #f0c27a}#pendbar.ok{background:#e7f6ec;color:#1f6b3a;border:1px solid #9fd5b0}.mkbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mkb{border:1px solid #cfd6e0;background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}.mkb.on{border-color:#0048a8;box-shadow:0 0 0 2px #0048a833;font-weight:700}.mkb-g{background:linear-gradient(transparent 55%,#fff36b 55%)}.mkb-s{text-decoration:underline;text-decoration-color:#d9442f;text-decoration-thickness:2px}.mkb-c{border-color:#d9442f}.q-txt [data-w]{cursor:text}.mk-g{background:#fff36b;border-radius:3px;box-shadow:0 0 0 2px #fff36b}.mk-s{text-decoration:underline;text-decoration-color:#d9442f;text-decoration-thickness:2px;text-underline-offset:3px}.mk-c{outline:2px solid #d9442f;outline-offset:2px;border-radius:999px}.fav{font-size:22px;line-height:1;color:#b7791f;background:none;border:0;cursor:pointer;margin-left:auto}.fav.on{color:#d69e2e}.nota textarea{width:100%;box-sizing:border-box;border:1px solid #cfd6e0;border-radius:10px;padding:8px;font:inherit}.ref{margin-top:8px;font-size:14px;color:#0048a8}.nt{margin:4px 0 0;padding:6px 8px;background:#f5f7fb;border-radius:8px;font-size:14px;white-space:pre-wrap}.ilx{margin:10px 0}.ilx>summary{cursor:pointer;display:inline-block;padding:8px 14px;border-radius:999px;background:#eaf1fb;color:#0048a8;font-weight:600;font-size:14px;list-style:none}.ilx>summary::-webkit-details-marker{display:none}.ilx[open]>summary{margin-bottom:8px}.ilsp{width:100%;aspect-ratio:3/2;background-size:400% 400%;background-repeat:no-repeat;border-radius:8px}</style>
 </head>
 <body>
 <header class="top"><div class="in"><img class="logo" src="img/logo.png" alt="Logo da Disciplina de Reumatologia" width="56" height="56"><div class="tt"><h1 id="ttl">Prova de Título · Reumatologia</h1><span class="st">Disciplina de Reumatologia · UNIFESP-EPM</span></div><button class="ic" id="gear" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
@@ -220,10 +220,25 @@ const S={banco:null,Q:{},B:{},db:null,uid:null,cfg:{quinta:'alternar',meta:60,re
 
 /* ---------- gravação (uma escrita por documento por vez) ---------- */
 const fila={};
+let pend=0,pendViu=false;
+function online(){return typeof navigator==='undefined'||navigator.onLine!==false}
+function faixaPend(){if(pend===0)S.offOk=false;if(typeof document==='undefined'||!document.createElement)return;let b=document.getElementById('pendbar');
+  if(!b){if(!document.body)return;b=document.createElement('div');b.id='pendbar';document.body.appendChild(b)}
+  if(pend>0&&(!online()||pendViu)){b.className='on warn';b.textContent=(pend===1?'1 resposta':pend+' respostas')+' guardada'+(pend>1?'s':'')+' neste aparelho. Vou enviar para a sua conta assim que a internet voltar.'}
+  if(pend===0&&pendViu){pendViu=false;b.className='on ok';b.textContent='Tudo salvo na sua conta.';setTimeout(()=>{if(pend===0)b.className=''},2500)}
+  else if(pend===0)b.className=''}
+if(typeof addEventListener==='function'){addEventListener('beforeunload',e=>{if(pend>0){e.preventDefault();e.returnValue=''}});addEventListener('online',faixaPend);addEventListener('offline',()=>{if(pend>0)pendViu=true;faixaPend()})}
 function grava(path,data,del){
   if(!S.db){return}
-  const p=(fila[path]||Promise.resolve()).then(()=>del?S.db.doc(path).delete():S.db.doc(path).set(data)).catch(e=>{console.warn(e);if(e&&e.code==='quota_exceeded')aviso('O espaço de dados do Firebase acabou.')});
+  pend++;faixaPend();
+  const p=(fila[path]||Promise.resolve()).then(()=>del?S.db.doc(path).delete():S.db.doc(path).set(data)).catch(e=>{console.warn(e);if(e&&e.code==='quota_exceeded')aviso('O espaço de dados do Firebase acabou.')}).finally(()=>{pend=Math.max(0,pend-1);faixaPend()});
   fila[path]=p;return p}
+function esperaEnvio(cb){if(pend===0||S.offOk){cb();return}
+  const bt=document.getElementById&&document.getElementById('prox');if(bt){bt.disabled=true;bt.textContent='Salvando na sua conta…'}
+  const t0=Date.now();const tk=setInterval(()=>{
+    if(pend===0){clearInterval(tk);cb();return}
+    const dt=Date.now()-t0;if((!online()&&dt>600)||dt>6000){clearInterval(tk);pendViu=true;faixaPend();S.offCb=cb;
+      $('#mod').innerHTML='<div class="modal"><div><h3>'+(online()?'A conexão está lenta':'Você está sem internet')+'</h3><p>Sua resposta ficou guardada neste aparelho e vai para a sua conta Google assim que a internet estabilizar. O app continua tentando sozinho.</p><p>Quer continuar fazendo as questões?</p><div class="row" style="margin-top:10px"><button class="btn pri" data-offok="1">Continuar</button><button class="btn" data-offsair="1">Parar por agora</button></div><p class="note">Se der, mantenha esta página aberta até a faixa avisar que tudo foi salvo.</p></div></div>'}},200)}
 const base=()=>'usuarios/'+S.uid;
 function salvaSes(s){S.ses[s.id]=s;grava(base()+'/ses/'+s.id,s)}
 function salvaRev(r){S.revs[r.id]=r;grava(base()+'/revs/'+r.id,r)}
@@ -773,7 +788,9 @@ document.addEventListener('click',e=>{
     if(e.detail===2){c.cut[k]=!c.cut[k];if(c.sel===k)c.sel=null}else{if(!c.cut[k])c.sel=k}render();return}
   if(el.id==='chute'){S.cur.ch=el.checked;return}
   if(el.id==='conf'){responder();return}
-  if(el.id==='prox'){avanca();return}
+  if(el.id==='prox'){esperaEnvio(avanca);return}
+  if(el.dataset.offok){$('#mod').innerHTML='';S.offOk=true;const f=S.offCb;S.offCb=null;if(f)f();return}
+  if(el.dataset.offsair){$('#mod').innerHTML='';S.offCb=null;S.tab='hoje';render();scrollTo(0,0);return}
   if(el.id==='iab'){resumoIA();return}
   if(el.dataset.caso){$('#mod').innerHTML='';pAtual=el.dataset.caso;S.tab='caso';render();scrollTo(0,0);return}
   if(el.dataset.est){$('#mod').innerHTML='';pAtual=el.dataset.est;S.tab='est';render();scrollTo(0,0);return}
