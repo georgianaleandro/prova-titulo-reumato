@@ -141,7 +141,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .marca p.sub{color:rgba(255,255,255,.85);max-width:440px;margin:14px auto 20px}
 .marca .btn.pri{background:#fff;color:var(--brand);box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .marca .rod{color:rgba(255,255,255,.75)}
-.ilx{margin:10px 0}.ilx>summary{cursor:pointer;display:inline-block;padding:8px 14px;border-radius:999px;background:#eaf1fb;color:#0048a8;font-weight:600;font-size:14px;list-style:none}.ilx>summary::-webkit-details-marker{display:none}.ilx[open]>summary{margin-bottom:8px}.ilsp{width:100%;aspect-ratio:3/2;background-size:400% 400%;background-repeat:no-repeat;border-radius:8px}</style>
+.fav{font-size:22px;line-height:1;color:#b7791f;background:none;border:0;cursor:pointer;margin-left:auto}.fav.on{color:#d69e2e}.nota textarea{width:100%;box-sizing:border-box;border:1px solid #cfd6e0;border-radius:10px;padding:8px;font:inherit}.ref{margin-top:8px;font-size:14px;color:#0048a8}.nt{margin:4px 0 0;padding:6px 8px;background:#f5f7fb;border-radius:8px;font-size:14px;white-space:pre-wrap}.ilx{margin:10px 0}.ilx>summary{cursor:pointer;display:inline-block;padding:8px 14px;border-radius:999px;background:#eaf1fb;color:#0048a8;font-weight:600;font-size:14px;list-style:none}.ilx>summary::-webkit-details-marker{display:none}.ilx[open]>summary{margin-bottom:8px}.ilsp{width:100%;aspect-ratio:3/2;background-size:400% 400%;background-repeat:no-repeat;border-radius:8px}</style>
 </head>
 <body>
 <header class="top"><div class="in"><img class="logo" src="img/logo.png" alt="Logo da Disciplina de Reumatologia" width="56" height="56"><div class="tt"><h1 id="ttl">Prova de Título · Reumatologia</h1><span class="st">Disciplina de Reumatologia · UNIFESP-EPM</span></div><button class="ic" id="gear" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
@@ -216,7 +216,7 @@ function cardAjuste(t){
   return h+'</div>'}
 function idDia(t,d){return 'PV_'+t+'_'+d}
 
-const S={banco:null,Q:{},B:{},db:null,uid:null,cfg:{quinta:'alternar',meta:60,revN:8,diaN:20},ses:{},revs:{},erros:{},prat:{},fc:{},fclog:{},livre:{},fcs:null,tab:'hoje',cur:null,loaded:false,offline:false,dono:false,abre:null};
+const S={banco:null,Q:{},B:{},db:null,uid:null,cfg:{quinta:'alternar',meta:60,revN:8,diaN:20},ses:{},revs:{},erros:{},prat:{},fc:{},fclog:{},livre:{},notas:{},fcs:null,tab:'hoje',cur:null,loaded:false,offline:false,dono:false,abre:null};
 
 /* ---------- gravação (uma escrita por documento por vez) ---------- */
 const fila={};
@@ -228,6 +228,7 @@ const base=()=>'usuarios/'+S.uid;
 function salvaSes(s){S.ses[s.id]=s;grava(base()+'/ses/'+s.id,s)}
 function salvaRev(r){S.revs[r.id]=r;grava(base()+'/revs/'+r.id,r)}
 function salvaErro(qid,o){if(o){S.erros[qid]=o;grava(base()+'/erros/'+qid,o)}else{delete S.erros[qid];grava(base()+'/erros/'+qid,null,true)}}
+function salvaNota(qid,o){if(o&&(o.fav||o.txt)){S.notas[qid]=o;grava(base()+'/notas/'+qid,o)}else{delete S.notas[qid];grava(base()+'/notas/'+qid,null,true)}}
 function salvaPrat(id,o){S.prat[id]=o;grava(base()+'/prat/'+id,o)}
 function salvaFc(id,o){S.fc[id]=o;grava(base()+'/fc/'+id,o)}
 function logFc(d,k){const o={novos:0,revs:0,...(S.fclog[d]||{})};o[k]++;S.fclog[d]=o;grava(base()+'/fclog/'+d,o)}
@@ -315,7 +316,7 @@ function fechar(s){
   if(s.tipo==='rev'&&S.revs[s.rid]){const rv={...S.revs[s.rid],st:'feita',pct:s.pct,dFeita:hoje()};salvaRev(rv);agendar(s.b,rv.etapa,s.pct,hoje())}}
 function avanca(){const c=S.cur,s=S.ses[c.sid];
   if(s.fim||(c.lim&&c.feitas>=c.lim)){S.tab='res';render();return}
-  Object.assign(c,{sel:null,ch:false,cut:{},mostra:false});render();scrollTo(0,0)}
+  Object.assign(c,{sel:null,ch:false,cut:{},mostra:false,ntx:null,nok:false});render();scrollTo(0,0)}
 
 /* ---------- telas ---------- */
 const ICON={hoje:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',quest:'<path d="M4 5h16M4 12h16M4 19h10"/>',rev:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',prat:'<path d="M9 3h6v4H9zM6 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1M8 13h8M8 17h5"/>',des:'<path d="M5 20V10M12 20V4M19 20v-7"/>',fc:'<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/>'};
@@ -546,8 +547,15 @@ function vInicio(){
 
 function liRev(r){const b=GB(r.b);return '<div class="li"><span class="tag" style="background:'+TEMAS[b.tema].c+'">#'+r.n+'</span><div class="grow"><b>'+esc(b.titulo)+'</b><div class="sub">'+(r.data<hoje()?'Venceu em '+fmtc(r.data):fmt(r.data))+' · etapa '+r.etapa+' de 4</div></div><button class="btn" data-go="rev" data-r="'+r.id+'">Fazer</button></div>'}
 
+function cardMarcas(){const ns=Object.entries(S.notas).filter(([q])=>S.Q[q]);const fav=ns.filter(([,n])=>n.fav),com=ns.filter(([,n])=>n.txt);const fl=S.filtroQ||'';
+  let h='<div class="card"><h3>Minhas questões marcadas</h3><div class="row" style="flex-wrap:wrap;gap:6px"><button class="btn'+(fl==='fav'?' pri':'')+'" data-filtro="fav">★ Favoritas ('+fav.length+')</button><button class="btn'+(fl==='com'?' pri':'')+'" data-filtro="com">Com comentário ('+com.length+')</button></div>';
+  if(fl){const lst=(fl==='fav'?fav:com).sort((a,b)=>(b[1].d||'')<(a[1].d||'')?-1:1);
+    if(!lst.length)h+='<p class="sub">'+(fl==='fav'?'Nenhuma favorita ainda. Toque na estrela no alto de uma questão.':'Nenhum comentário ainda. Ele fica embaixo da correção de cada questão.')+'</p>';
+    else{h+='<button class="btn pri" style="margin-top:8px" data-go="marcadas" data-f="'+fl+'">Fazer estas '+lst.length+' questões</button>';
+      h+=lst.slice(0,40).map(([qid,n])=>{const q=S.Q[qid];const cab=q.prova?q.prova+' · questão '+q.n:'Inédita';return '<div class="li"><div class="grow">'+tagT(temaQ(q))+' <b>'+esc(cab)+'</b> '+(n.fav?'★':'')+'<div class="sub">'+esc(q.t||'')+'</div>'+(n.txt?'<p class="nt">'+esc(n.txt)+'</p>':'')+'</div><button class="btn" data-go="uma" data-q="'+qid+'">Abrir</button></div>'}).join('')+(lst.length>40?'<p class="sub">E mais '+(lst.length-40)+'.</p>':'')}}
+  return h+'</div>'}
 function vQuest(){
-  let h='<h2 style="margin-top:8px">Provas anteriores</h2>'+contadorGeral()+'<div class="card"><h3>Estudar por grande tema</h3>'+Object.keys(TEMAS).map(k=>{const c=contaProvas(k);return '<div class="li"><span class="tag" style="background:'+TEMAS[k].c+'">'+(c.tot-c.feitas)+'</span><div class="grow">'+esc(TEMAS[k].n)+'</div><button class="btn" data-go="grande" data-t="'+k+'">20 questões</button></div>'}).join('')+'</div>';
+  let h='<h2 style="margin-top:8px">Provas anteriores</h2>'+cardMarcas()+contadorGeral()+'<div class="card"><h3>Estudar por grande tema</h3>'+Object.keys(TEMAS).map(k=>{const c=contaProvas(k);return '<div class="li"><span class="tag" style="background:'+TEMAS[k].c+'">'+(c.tot-c.feitas)+'</span><div class="grow">'+esc(TEMAS[k].n)+'</div><button class="btn" data-go="grande" data-t="'+k+'">20 questões</button></div>'}).join('')+'</div>';
   h+='<h2 style="margin-top:18px">Bônus: inéditas por tema</h2><p class="sub">'+(S.dono?'Um tema por dia: seg não imune, ter osteometabolismo e cristais, qua colagenoses e SAF, sex AR, sáb vasculites, dom espondiloartrites. Quinta é descanso, exceto os blocos extras de janeiro.':'Escolha um assunto. Ao terminar um bloco, a primeira revisão é marcada para a semana seguinte.')+'</p>';
   Object.keys(TEMAS).forEach(t=>{
     const bs=S.banco.blocos.filter(b=>b.tema===t);
@@ -578,23 +586,27 @@ function modalDia(s){
   if(!tk.length)h+='<p class="sub">Nada marcado neste dia.</p>';
   $('#mod').innerHTML='<div class="modal" data-fecha="1"><div>'+h+'<div class="row" style="margin-top:14px"><button class="btn" data-fecha="1">Fechar</button></div></div></div>'}
 
+const LIVRO={sbr:'Livro da SBR (3ª ed., 2023)',ost:'livro Osteoporose e Outras Doenças Osteometabólicas (SBR, 2024)'};
+function refLivro(q){const g=q.pg;if(!g)return '';return '<p class="ref">Se quiser ler sobre isso, consulte a página '+g[1]+' do '+LIVRO[g[0]]+(g[2]?', cap. '+esc(g[2])+(g[3]?' ('+esc(g[3])+')':''):'')+'.</p>'}
+function blocoNota(qid){const n=S.notas[qid]||{},c=S.cur,v=c&&c.ntx!=null?c.ntx:(n.txt||'');return '<div class="card nota"><h3>Meu comentário</h3><p class="sub">Anote uma dúvida ou algo para rever depois. Só você vê.</p><textarea id="ntx" rows="3" maxlength="2000" placeholder="Ex.: dúvida, rever na teoria...">'+esc(v)+'</textarea><div class="row" style="margin-top:6px"><button class="btn" data-nsave="'+qid+'">Salvar comentário</button>'+(n.txt?'<button class="btn ghost" data-ndel="'+qid+'">Apagar</button>':'')+(c&&c.nok?'<span class="sub" style="align-self:center">Salvo.</span>':'')+'</div></div>'}
+const estrela=qid=>{const f=S.notas[qid]?.fav;return '<button class="ic fav'+(f?' on':'')+'" data-fav="'+qid+'" aria-label="'+(f?'Tirar dos favoritos':'Favoritar')+'" title="'+(f?'Tirar dos favoritos':'Favoritar')+'">'+(f?'★':'☆')+'</button>'};
 function vQ(){
   const c=S.cur,s=S.ses[c.sid];
   const qid=c.mostra?c.ultimo:proximaQ(s);const q=S.Q[qid];if(!q){S.tab='res';return vRes()}
   const tot=c.lim||s.qids.length,i=c.lim?Math.min(c.feitas+(c.mostra?0:1),tot):Object.keys(s.resp).length+(c.mostra?0:1);
   const tm=temaQ(q),orig=q.prova?'Prova SBR':'Inédita · '+GB(q.b).titulo,cab=q.prova?'('+q.prova+' - questão '+q.n+(q.an?' - anulada':'')+')':'(inédita)';
   const sesT=s.tipo==='rev'?'Revisão #'+(S.revs[s.rid]?.n||'')+' · ':s.tipo==='erros'?'Só as que errei · ':'';
-  let h='<div class="q-head"><button class="btn ghost" data-tab="hoje">Sair</button><span class="sub">'+i+' de '+tot+'</span></div><p class="sub" style="margin:10px 0 0">'+tagT(tm)+' '+esc(sesT+orig)+(q.cap?' · cap. '+esc(q.cap):'')+'</p><p class="cab">'+esc(cab)+'</p><div class="q-txt">'+esc(q.e)+'</div>';
+  let h='<div class="q-head"><button class="btn ghost" data-tab="hoje">Sair</button><span class="sub">'+i+' de '+tot+'</span>'+estrela(qid)+'</div><p class="sub" style="margin:10px 0 0">'+tagT(tm)+' '+esc(sesT+orig)+(q.cap?' · cap. '+esc(q.cap):'')+'</p><p class="cab">'+esc(cab)+'</p><div class="q-txt">'+esc(q.e)+'</div>';
   if(q.img&&q.img.length)h+=q.img.map(u=>'<img class="qimg" src="'+esc(u)+'" alt="Imagem da questão" loading="lazy">').join('');
   if(q.nota)h+='<p class="note">'+esc(q.nota)+'</p>';
   q.o.forEach((o,k)=>{let cl='alt';if(c.mostra){if(q.an){if(k===s.resp[qid].a)cl+=' sel'}else if(k===q.g)cl+=' cert';else if(k===s.resp[qid].a)cl+=' err'}else{if(c.sel===k)cl+=' sel';if(c.cut[k])cl+=' cut'}
     h+='<button class="'+cl+'" data-alt="'+k+'" '+(c.mostra?'disabled':'')+'><b>'+L[k]+'</b><span>'+esc(o)+'</span></button>'});
   if(!c.mostra){h+='<label class="chk"><input type="checkbox" id="chute" '+(c.ch?'checked':'')+'> Chutei</label><p class="note">Toque duas vezes numa alternativa para riscar.</p><div class="row" style="margin-top:8px"><button class="btn pri" id="conf" '+(c.sel==null?'disabled':'')+'>Confirmar</button></div>'}
-  else if(q.an){const r=s.resp[qid];h+='<div class="fb" style="border-color:var(--warn,#b7791f)"><p><b>Questão anulada pela banca. Ela não conta no seu acerto.</b></p><p><span class="pg">Por que foi anulada:</span> '+esc(q.an)+'</p>'+q.o.map((o,k)=>'<div class="oc'+(q.ocs[k]==='Errada'?'':' ok')+(k===r.a?' sua':'')+'"><b>'+L[k]+' · '+esc(q.ocs[k])+(k===r.a?' (sua resposta)':'')+'</b><p>'+esc(q.oc[k])+'</p></div>').join('')+'<p><span class="k">Conceito-chave:</span> '+esc(q.k)+'</p>'+(q.p?'<p><span class="pg">Pegadinha:</span> '+esc(q.p)+'</p>':'')+'<p class="sub">Fonte: '+esc(q.f)+'</p></div><div class="row" style="margin-top:12px"><button class="btn pri" id="prox">'+(s.fim||(c.lim&&c.feitas>=c.lim)?'Ver resumo':'Próxima')+'</button></div>'}
+  else if(q.an){const r=s.resp[qid];h+='<div class="fb" style="border-color:var(--warn,#b7791f)"><p><b>Questão anulada pela banca. Ela não conta no seu acerto.</b></p><p><span class="pg">Por que foi anulada:</span> '+esc(q.an)+'</p>'+q.o.map((o,k)=>'<div class="oc'+(q.ocs[k]==='Errada'?'':' ok')+(k===r.a?' sua':'')+'"><b>'+L[k]+' · '+esc(q.ocs[k])+(k===r.a?' (sua resposta)':'')+'</b><p>'+esc(q.oc[k])+'</p></div>').join('')+'<p><span class="k">Conceito-chave:</span> '+esc(q.k)+'</p>'+(q.p?'<p><span class="pg">Pegadinha:</span> '+esc(q.p)+'</p>':'')+'<p class="sub">Fonte: '+esc(q.f)+'</p>'+refLivro(q)+'</div>'+blocoNota(qid)+'<div class="row" style="margin-top:12px"><button class="btn pri" id="prox">'+(s.fim||(c.lim&&c.feitas>=c.lim)?'Ver resumo':'Próxima')+'</button></div>'}
   else{const r=s.resp[qid];h+='<div class="fb" style="border-color:'+(r.c?'var(--ok)':'var(--bad)')+'"><p><b>'+(r.c?'Acertou.':'Errou.')+' Gabarito: '+L[q.g]+'</b></p>';
     if(q.oc&&q.oc.length)h+=q.o.map((o,k)=>'<div class="oc'+(k===q.g?' ok':'')+(k===r.a&&k!==q.g?' sua':'')+'"><b>'+L[k]+' · '+(k===q.g?'Certa':'Errada')+(k===r.a?' (sua resposta)':'')+'</b><p>'+esc(q.oc[k])+'</p></div>').join('');
     else h+='<p>'+esc(q.x)+'</p>';
-    h+='<p><span class="k">Conceito-chave:</span> '+esc(q.k)+'</p>'+(q.p?'<p><span class="pg">Pegadinha:</span> '+esc(q.p)+'</p>':'')+'<p class="sub">Fonte: '+esc(q.f)+'</p></div><div class="row" style="margin-top:12px"><button class="btn pri" id="prox">'+(s.fim||(c.lim&&c.feitas>=c.lim)?'Ver resumo':'Próxima')+'</button></div>'}
+    h+='<p><span class="k">Conceito-chave:</span> '+esc(q.k)+'</p>'+(q.p?'<p><span class="pg">Pegadinha:</span> '+esc(q.p)+'</p>':'')+'<p class="sub">Fonte: '+esc(q.f)+'</p>'+refLivro(q)+'</div>'+blocoNota(qid)+'<div class="row" style="margin-top:12px"><button class="btn pri" id="prox">'+(s.fim||(c.lim&&c.feitas>=c.lim)?'Ver resumo':'Próxima')+'</button></div>'}
   return h}
 
 function vRes(){
@@ -700,6 +712,10 @@ document.addEventListener('click',e=>{
   if(el.dataset.abre){S.abre=S.abre===el.dataset.abre?null:el.dataset.abre;render();return}
   if(el.dataset.mesp){const[y,m]=mesPainel.split('-').map(Number);const d=new Date(y,m-1+Number(el.dataset.mesp),1);mesPainel=ymd(d).slice(0,7);render();return}
   if(el.dataset.mes){const[y,m]=mesVisto.split('-').map(Number);const d=new Date(y,m-1+Number(el.dataset.mes),1);mesVisto=ymd(d).slice(0,7);render();return}
+  if(el.dataset.fav){const id=el.dataset.fav,ta=$('#ntx');if(ta&&S.cur)S.cur.ntx=ta.value;const n={...(S.notas[id]||{})};n.fav=!n.fav;n.d=hoje();salvaNota(id,n);render();return}
+  if(el.dataset.nsave){const id=el.dataset.nsave,ta=$('#ntx');const n={...(S.notas[id]||{})};n.txt=(ta?ta.value:'').trim().slice(0,2000);n.d=hoje();salvaNota(id,n);if(S.cur){S.cur.ntx=null;S.cur.nok=true}render();return}
+  if(el.dataset.ndel){const id=el.dataset.ndel;const n={...(S.notas[id]||{})};delete n.txt;salvaNota(id,n);if(S.cur){S.cur.ntx=null;S.cur.nok=false}render();return}
+  if(el.dataset.filtro){S.filtroQ=S.filtroQ===el.dataset.filtro?'':el.dataset.filtro;render();return}
   if(el.dataset.dia){modalDia(el.dataset.dia);return}
   if(el.dataset.vpl){vistaPl=el.dataset.vpl;render();return}
   if(el.dataset.livre){fl=null;modalLivre();return}
@@ -726,6 +742,8 @@ document.addEventListener('click',e=>{
     if(go==='bloco'||go==='plantao'){const ids=S.banco.q.filter(q=>q.b===b&&!q.r).map(q=>q.id);iniciar({id:'b_'+b,tipo:'bloco',b,ids,lim:go==='plantao'?5:null})}
     if(go==='grande'){const t=el.dataset.t;let ids=poolTema(t,20);if(!ids.length)ids=provasDe(t).map(q=>q.id).sort(()=>Math.random()-.5).slice(0,20);iniciar({id:'g_'+t+'_'+Date.now(),tipo:'livre',ids})}
     if(go==='dia'){const t=el.dataset.t,b=idDia(t,hoje());const s=sesBloco(b);const ids=s?.qids||poolTema(t,nDia(t));iniciar({id:'b_'+b,tipo:'bloco',b,ids,lim:el.dataset.lim?5:null})}
+    if(go==='marcadas'){const f=el.dataset.f;const ids=Object.entries(S.notas).filter(([q,n])=>S.Q[q]&&(f==='fav'?n.fav:n.txt)).map(([q])=>q);if(ids.length)iniciar({id:'m_'+f+'_'+Date.now(),tipo:'livre',ids})}
+    if(go==='uma'){const q=el.dataset.q;if(S.Q[q])iniciar({id:'u_'+q+'_'+Date.now(),tipo:'livre',ids:[q]})}
     if(go==='ref'){const t=el.dataset.t,n=Number(el.dataset.n)||10;const err=Object.keys(S.erros).filter(q=>S.Q[q]&&temaQ(S.Q[q])===t);const ids=[...new Set(err.concat(poolTema(t,n)))].slice(0,n);if(ids.length)iniciar({id:'RF_'+t+'_'+hoje()+'_'+Date.now(),tipo:'ref',ids})}
     if(go==='ano'){const y=Number(el.dataset.y),sid='ano_'+y,s=S.ses[sid];const ids=S.banco.q.filter(q=>q.prova===y).sort(ordP).map(q=>q.id);if(s&&s.fim){iniciar({id:'ano_'+y+'_'+Date.now(),tipo:'livre',ids})}else iniciar({id:sid,tipo:'livre',ids})}
     if(go==='refazer'){const ids=S.banco.q.filter(q=>q.b===b&&!q.r).map(q=>q.id);iniciar({id:'l_'+b+'_'+Date.now(),tipo:'livre',b,ids})}
@@ -902,7 +920,7 @@ async function boot(d){
   const once=f=>{let d=false;return x=>{f(x);if(!d&&!x.metadata?.fromCache){d=true;pronto()}else if(S.loaded&&!['q','caso','est','fcs'].includes(S.tab))render()}};
   const err=x=>{console.warn(x);pronto()};
   root.onSnapshot(once(s=>{if(s.exists)S.cfg={...S.cfg,...s.data()}}),err);
-  for(const[c,k]of[['ses','ses'],['revs','revs'],['erros','erros'],['prat','prat'],['fc','fc'],['fclog','fclog'],['livre','livre']])
+  for(const[c,k]of[['ses','ses'],['revs','revs'],['erros','erros'],['prat','prat'],['fc','fc'],['fclog','fclog'],['livre','livre'],['notas','notas']])
     root.collection(c).onSnapshot(once(q=>{const m={};q.docs.forEach(x=>m[x.id]={...x.data()});if(k==='ses'&&S.cur){const cur=S.ses[S.cur.sid];if(cur&&m[cur.id]&&Object.keys(m[cur.id].resp||{}).length<Object.keys(cur.resp||{}).length)m[cur.id]=cur}S[k]=m}),err)}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
