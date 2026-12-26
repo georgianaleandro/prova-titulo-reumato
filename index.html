@@ -141,7 +141,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .marca p.sub{color:rgba(255,255,255,.85);max-width:440px;margin:14px auto 20px}
 .marca .btn.pri{background:#fff;color:var(--brand);box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .marca .rod{color:rgba(255,255,255,.75)}
-.fav{font-size:22px;line-height:1;color:#b7791f;background:none;border:0;cursor:pointer;margin-left:auto}.fav.on{color:#d69e2e}.nota textarea{width:100%;box-sizing:border-box;border:1px solid #cfd6e0;border-radius:10px;padding:8px;font:inherit}.ref{margin-top:8px;font-size:14px;color:#0048a8}.nt{margin:4px 0 0;padding:6px 8px;background:#f5f7fb;border-radius:8px;font-size:14px;white-space:pre-wrap}.ilx{margin:10px 0}.ilx>summary{cursor:pointer;display:inline-block;padding:8px 14px;border-radius:999px;background:#eaf1fb;color:#0048a8;font-weight:600;font-size:14px;list-style:none}.ilx>summary::-webkit-details-marker{display:none}.ilx[open]>summary{margin-bottom:8px}.ilsp{width:100%;aspect-ratio:3/2;background-size:400% 400%;background-repeat:no-repeat;border-radius:8px}</style>
+.mkbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.mkb{border:1px solid #cfd6e0;background:#fff;border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}.mkb.on{border-color:#0048a8;box-shadow:0 0 0 2px #0048a833;font-weight:700}.mkb-g{background:linear-gradient(transparent 55%,#fff36b 55%)}.mkb-s{text-decoration:underline;text-decoration-color:#d9442f;text-decoration-thickness:2px}.mkb-c{border-color:#d9442f}.q-txt [data-w]{cursor:text}.mk-g{background:#fff36b;border-radius:3px;box-shadow:0 0 0 2px #fff36b}.mk-s{text-decoration:underline;text-decoration-color:#d9442f;text-decoration-thickness:2px;text-underline-offset:3px}.mk-c{outline:2px solid #d9442f;outline-offset:2px;border-radius:999px}.fav{font-size:22px;line-height:1;color:#b7791f;background:none;border:0;cursor:pointer;margin-left:auto}.fav.on{color:#d69e2e}.nota textarea{width:100%;box-sizing:border-box;border:1px solid #cfd6e0;border-radius:10px;padding:8px;font:inherit}.ref{margin-top:8px;font-size:14px;color:#0048a8}.nt{margin:4px 0 0;padding:6px 8px;background:#f5f7fb;border-radius:8px;font-size:14px;white-space:pre-wrap}.ilx{margin:10px 0}.ilx>summary{cursor:pointer;display:inline-block;padding:8px 14px;border-radius:999px;background:#eaf1fb;color:#0048a8;font-weight:600;font-size:14px;list-style:none}.ilx>summary::-webkit-details-marker{display:none}.ilx[open]>summary{margin-bottom:8px}.ilsp{width:100%;aspect-ratio:3/2;background-size:400% 400%;background-repeat:no-repeat;border-radius:8px}</style>
 </head>
 <body>
 <header class="top"><div class="in"><img class="logo" src="img/logo.png" alt="Logo da Disciplina de Reumatologia" width="56" height="56"><div class="tt"><h1 id="ttl">Prova de Título · Reumatologia</h1><span class="st">Disciplina de Reumatologia · UNIFESP-EPM</span></div><button class="ic" id="gear" aria-label="Ajustes"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div></header>
@@ -228,7 +228,7 @@ const base=()=>'usuarios/'+S.uid;
 function salvaSes(s){S.ses[s.id]=s;grava(base()+'/ses/'+s.id,s)}
 function salvaRev(r){S.revs[r.id]=r;grava(base()+'/revs/'+r.id,r)}
 function salvaErro(qid,o){if(o){S.erros[qid]=o;grava(base()+'/erros/'+qid,o)}else{delete S.erros[qid];grava(base()+'/erros/'+qid,null,true)}}
-function salvaNota(qid,o){if(o&&(o.fav||o.txt)){S.notas[qid]=o;grava(base()+'/notas/'+qid,o)}else{delete S.notas[qid];grava(base()+'/notas/'+qid,null,true)}}
+function salvaNota(qid,o){if(o&&o.mk&&!Object.keys(o.mk).length)delete o.mk;if(o&&(o.fav||o.txt||o.mk)){S.notas[qid]=o;grava(base()+'/notas/'+qid,o)}else{delete S.notas[qid];grava(base()+'/notas/'+qid,null,true)}}
 function salvaPrat(id,o){S.prat[id]=o;grava(base()+'/prat/'+id,o)}
 function salvaFc(id,o){S.fc[id]=o;grava(base()+'/fc/'+id,o)}
 function logFc(d,k){const o={novos:0,revs:0,...(S.fclog[d]||{})};o[k]++;S.fclog[d]=o;grava(base()+'/fclog/'+d,o)}
@@ -590,13 +590,16 @@ const LIVRO={sbr:'Livro da SBR (3ª ed., 2023)',ost:'livro Osteoporose e Outras 
 function refLivro(q){const g=q.pg;if(!g)return '';return '<p class="ref">Se quiser ler sobre isso, consulte a página '+g[1]+' do '+LIVRO[g[0]]+(g[2]?', cap. '+esc(g[2])+(g[3]?' ('+esc(g[3])+')':''):'')+'.</p>'}
 function blocoNota(qid){const n=S.notas[qid]||{},c=S.cur,v=c&&c.ntx!=null?c.ntx:(n.txt||'');return '<div class="card nota"><h3>Meu comentário</h3><p class="sub">Anote uma dúvida ou algo para rever depois. Só você vê.</p><textarea id="ntx" rows="3" maxlength="2000" placeholder="Ex.: dúvida, rever na teoria...">'+esc(v)+'</textarea><div class="row" style="margin-top:6px"><button class="btn" data-nsave="'+qid+'">Salvar comentário</button>'+(n.txt?'<button class="btn ghost" data-ndel="'+qid+'">Apagar</button>':'')+(c&&c.nok?'<span class="sub" style="align-self:center">Salvo.</span>':'')+'</div></div>'}
 const estrela=qid=>{const f=S.notas[qid]?.fav;return '<button class="ic fav'+(f?' on':'')+'" data-fav="'+qid+'" aria-label="'+(f?'Tirar dos favoritos':'Favoritar')+'" title="'+(f?'Tirar dos favoritos':'Favoritar')+'">'+(f?'★':'☆')+'</button>'};
+const MKT=[['g','Grifo'],['s','Sublinhar'],['c','Circular'],['x','Borracha']];
+function txtMarcado(qid,e){const mk=(S.notas[qid]&&S.notas[qid].mk)||{};let i=-1;return String(e).split(/(\s+)/).map(tk=>{if(!tk)return '';if(/^\s+$/.test(tk))return esc(tk);i++;const m=mk[i];return '<span data-w="'+i+'"'+(m?' class="mk-'+m+'"':'')+'>'+esc(tk)+'</span>'}).join('')}
+function barraMk(qid){const a=S.mkt||'';const tem=S.notas[qid]&&S.notas[qid].mk;return '<div class="mkbar">'+MKT.map(([k,n])=>'<button class="mkb mkb-'+k+(a===k?' on':'')+'" data-mkt="'+k+'">'+n+'</button>').join('')+(tem?'<button class="mkb" data-mkclr="'+qid+'">Limpar</button>':'')+'</div>'+(a?'<p class="note" style="margin:4px 0 0">Toque numa palavra para marcar; dois toques marcam o trecho até a vírgula ou o ponto. Também dá para selecionar um trecho com o dedo e tocar na ferramenta.</p>':'')}
 function vQ(){
   const c=S.cur,s=S.ses[c.sid];
   const qid=c.mostra?c.ultimo:proximaQ(s);const q=S.Q[qid];if(!q){S.tab='res';return vRes()}
   const tot=c.lim||s.qids.length,i=c.lim?Math.min(c.feitas+(c.mostra?0:1),tot):Object.keys(s.resp).length+(c.mostra?0:1);
   const tm=temaQ(q),orig=q.prova?'Prova SBR':'Inédita · '+GB(q.b).titulo,cab=q.prova?'('+q.prova+' - questão '+q.n+(q.an?' - anulada':'')+')':'(inédita)';
   const sesT=s.tipo==='rev'?'Revisão #'+(S.revs[s.rid]?.n||'')+' · ':s.tipo==='erros'?'Só as que errei · ':'';
-  let h='<div class="q-head"><button class="btn ghost" data-tab="hoje">Sair</button><span class="sub">'+i+' de '+tot+'</span>'+estrela(qid)+'</div><p class="sub" style="margin:10px 0 0">'+tagT(tm)+' '+esc(sesT+orig)+(q.cap?' · cap. '+esc(q.cap):'')+'</p><p class="cab">'+esc(cab)+'</p><div class="q-txt">'+esc(q.e)+'</div>';
+  let h='<div class="q-head"><button class="btn ghost" data-tab="hoje">Sair</button><span class="sub">'+i+' de '+tot+'</span>'+estrela(qid)+'</div><p class="sub" style="margin:10px 0 0">'+tagT(tm)+' '+esc(sesT+orig)+(q.cap?' · cap. '+esc(q.cap):'')+'</p><p class="cab">'+esc(cab)+'</p>'+barraMk(qid)+'<div class="q-txt" data-qtx="'+qid+'">'+txtMarcado(qid,q.e)+'</div>';
   if(q.img&&q.img.length)h+=q.img.map(u=>'<img class="qimg" src="'+esc(u)+'" alt="Imagem da questão" loading="lazy">').join('');
   if(q.nota)h+='<p class="note">'+esc(q.nota)+'</p>';
   q.o.forEach((o,k)=>{let cl='alt';if(c.mostra){if(q.an){if(k===s.resp[qid].a)cl+=' sel'}else if(k===q.g)cl+=' cert';else if(k===s.resp[qid].a)cl+=' err'}else{if(c.sel===k)cl+=' sel';if(c.cut[k])cl+=' cut'}
@@ -695,7 +698,18 @@ function guardaTexto(el){
 function notaCaso(c,r){let p=0;c.lam.forEach((l,li)=>l.pq.forEach((q,qi)=>q.esp.forEach((e,ei)=>{if(r.chk[li+'_'+qi+'_'+ei])p+=e.pts})));return Math.round(p*100)/100}
 
 /* ---------- eventos ---------- */
+function aplicaMk(qid,idx,tool){const n={...(S.notas[qid]||{})};const mk={...(n.mk||{})};
+  const todos=idx.every(i=>mk[i]===tool);idx.forEach(i=>{if(tool==='x'||todos)delete mk[i];else mk[i]=tool});n.mk=mk;n.d=hoje();salvaNota(qid,n);
+  const box=document.querySelector('[data-qtx="'+qid+'"]');if(box){const q=S.Q[qid];box.innerHTML=txtMarcado(qid,q.e)}
+  const bar=document.querySelector('.mkbar');if(bar)bar.outerHTML=barraMk(qid).split('</div>')[0]+'</div>'}
+function trecho(box,i){const ws=[...box.querySelectorAll('[data-w]')];const fim=w=>/[.;:!?,]$/.test(w.textContent);let a=i,b=i;while(a>0&&!fim(ws[a-1]))a--;while(b<ws.length-1&&!fim(ws[b]))b++;const r=[];for(let k=a;k<=b;k++)r.push(k);return r}
+let mkTimer=null,mkUlt=null,mkSel=null;
+document.addEventListener('selectionchange',()=>{const s=window.getSelection&&getSelection();if(!s||s.isCollapsed)return;const box=document.querySelector('[data-qtx]');if(!box)return;const ws=[...box.querySelectorAll('[data-w]')].filter(w=>s.containsNode(w,true)).map(w=>Number(w.dataset.w));if(ws.length)mkSel={qid:box.dataset.qtx,ws,t:Date.now()}});
 document.addEventListener('click',e=>{
+  const w=e.target.closest&&e.target.closest('[data-w]');
+  if(w&&S.mkt){const box=w.closest('[data-qtx]');const s=getSelection&&getSelection();if(s&&!s.isCollapsed)return;const qid=box.dataset.qtx,i=Number(w.dataset.w);
+    if(mkTimer&&mkUlt===i){clearTimeout(mkTimer);mkTimer=null;aplicaMk(qid,trecho(box,i),S.mkt);return}
+    clearTimeout(mkTimer);mkUlt=i;const tool=S.mkt;mkTimer=setTimeout(()=>{mkTimer=null;aplicaMk(qid,[i],tool)},260);return}
   const el=e.target.closest('button,[data-flip],[data-fecha],input');if(!el)return;
   if(el.id==='entrar'){entrarGoogle();return}
   if(el.id==='sair'){firebase.auth().signOut().then(()=>location.reload());return}
@@ -712,6 +726,8 @@ document.addEventListener('click',e=>{
   if(el.dataset.abre){S.abre=S.abre===el.dataset.abre?null:el.dataset.abre;render();return}
   if(el.dataset.mesp){const[y,m]=mesPainel.split('-').map(Number);const d=new Date(y,m-1+Number(el.dataset.mesp),1);mesPainel=ymd(d).slice(0,7);render();return}
   if(el.dataset.mes){const[y,m]=mesVisto.split('-').map(Number);const d=new Date(y,m-1+Number(el.dataset.mes),1);mesVisto=ymd(d).slice(0,7);render();return}
+  if(el.dataset.mkt){const k=el.dataset.mkt;if(mkSel&&Date.now()-mkSel.t<8000){const sel=mkSel;mkSel=null;S.mkt=k;try{getSelection().removeAllRanges()}catch(_){};aplicaMk(sel.qid,sel.ws,k);render();return}S.mkt=S.mkt===k?'':k;render();return}
+  if(el.dataset.mkclr){const id=el.dataset.mkclr;const n={...(S.notas[id]||{})};delete n.mk;salvaNota(id,n);render();return}
   if(el.dataset.fav){const id=el.dataset.fav,ta=$('#ntx');if(ta&&S.cur)S.cur.ntx=ta.value;const n={...(S.notas[id]||{})};n.fav=!n.fav;n.d=hoje();salvaNota(id,n);render();return}
   if(el.dataset.nsave){const id=el.dataset.nsave,ta=$('#ntx');const n={...(S.notas[id]||{})};n.txt=(ta?ta.value:'').trim().slice(0,2000);n.d=hoje();salvaNota(id,n);if(S.cur){S.cur.ntx=null;S.cur.nok=true}render();return}
   if(el.dataset.ndel){const id=el.dataset.ndel;const n={...(S.notas[id]||{})};delete n.txt;salvaNota(id,n);if(S.cur){S.cur.ntx=null;S.cur.nok=false}render();return}
