@@ -157,7 +157,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 {
 const TEMAS={AR:{n:'Artrite reumatoide',c:'var(--AR)',d:5},VAS:{n:'Vasculites',c:'var(--VAS)',d:6},SPA:{n:'Espondiloartrites',c:'var(--SPA)',d:0},NI:{n:'Não imune e osteomuscular',c:'var(--NI)',d:1},OST:{n:'Osteometabolismo e cristais',c:'var(--OST)',d:2},COL:{n:'Colagenoses e SAF',c:'var(--COL)',d:3}};
 const DIA_TEMA={0:'SPA',1:'NI',2:'OST',3:'COL',5:'AR',6:'VAS'};
-const PROVA='2027-04-11',INICIO='2027-01-01',FIM_JAN='2027-01-31';
+const PROVA='2027-04-11',INICIO='2027-01-01',FIM_JAN='2027-01-31';const META_INI=60,META_FIM=85,META_DATA='2027-03-01';
 const GAP={1:1,2:2,3:3,4:5};
 const DS=['dom','seg','ter','qua','qui','sex','sáb'],MS=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const $=s=>document.querySelector(s);
@@ -170,7 +170,7 @@ const wd=s=>pd(s).getDay();
 const hoje=()=>ymd(new Date());
 const fmt=s=>{const d=pd(s);return DS[d.getDay()]+', '+d.getDate()+' de '+MS[d.getMonth()]};
 const fmtc=s=>{const d=pd(s);return d.getDate()+'/'+(d.getMonth()+1)};
-const pctCor=p=>p==null?'var(--mut)':p>=S.cfg.meta?'var(--ok)':p>=S.cfg.meta-5?'var(--warn)':'var(--bad)';
+const pctCor=p=>p==null?'var(--mut)':p>=metaHoje()?'var(--ok)':p>=metaHoje()-5?'var(--warn)':'var(--bad)';
 const L=['A','B','C','D','E'];
 const GB=id=>S.B[id]||(typeof id==='string'&&id.startsWith('PV_')?{id,tema:id.split('_')[1],titulo:'Provas anteriores: '+TEMAS[id.split('_')[1]].n,caps:[],pronto:true,virt:true}:null);
 const temaQ=q=>q.tema||GB(q.b).tema;
@@ -190,6 +190,30 @@ function poolTema(t,n){const vis=respondidas();const nI=Math.max(3,Math.round(n/
     const vistas=ined.filter(q=>vis[q.id]).map(q=>q.id).sort(()=>Math.random()-.5);
     ids=[...new Set(err.slice(0,Math.ceil(n/2)).concat(nov,vistas))]}
   return ids.slice(0,n)}
+/* ---------- meta progressiva e ajuste pelo desempenho ---------- */
+function diasEntre(a,b){return Math.round((pd(b)-pd(a))/864e5)}
+function respLista(){const a=[];Object.values(S.ses).forEach(s=>Object.entries(s.resp||{}).forEach(([q,r])=>{if(!r.an&&S.Q[q])a.push({q,c:r.c,d:r.d||''})}));return a}
+function metaIni(){let m=null;respLista().forEach(x=>{if(x.d&&(!m||x.d<m))m=x.d});return m}
+function metaHoje(d){d=d||hoje();const ini=metaIni()||d;if(d>=META_DATA||ini>=META_DATA)return META_FIM;const tot=Math.max(1,diasEntre(ini,META_DATA)),pas=Math.max(0,diasEntre(ini,d));return Math.round(META_INI+(META_FIM-META_INI)*Math.min(1,pas/tot))}
+function acertoRec(t){let a=respLista();if(t)a=a.filter(x=>temaQ(S.Q[x.q])===t);a.sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0);a=a.slice(0,t?30:60);if(a.length<(t?10:20))return null;return{p:Math.round(100*a.filter(x=>x.c).length/a.length),n:a.length,err:a.filter(x=>!x.c).map(x=>x.q)}}
+function ajuste(t){const m=metaHoje(),r=acertoRec(t);if(!r)return null;const gap=m-r.p,dias=diasEntre(hoje(),PROVA),nivel=gap>=10?2:gap>=5?1:0;
+  let extra=0,teoria=false;if(nivel){if(dias>60){extra=nivel===2?5:0;teoria=nivel===2}else if(dias>30){extra=nivel===2?10:5;teoria=nivel===2}else{extra=nivel===2?15:10}}
+  const cnt={};r.err.forEach(q=>{const Q=S.Q[q],k=Q.t||'';const o=cnt[k]=cnt[k]||{n:0,cap:{},tema:temaQ(Q)};o.n++;if(Q.cap)o.cap[Q.cap]=(o.cap[Q.cap]||0)+1});
+  const top=Object.entries(cnt).sort((a,b)=>b[1].n-a[1].n)[0];let tt=null;if(top){const c=Object.entries(top[1].cap).sort((a,b)=>b[1]-a[1])[0];tt={tag:top[0],tema:top[1].tema,cap:c?c[0]:null}}
+  return{m,p:r.p,n:r.n,gap,nivel,dias,extra,teoria:teoria?tt:null,top:tt}}
+function piorTema(){let w=null;Object.keys(TEMAS).forEach(t=>{const a=ajuste(t);if(a&&a.nivel&&(!w||a.gap>w.gap))w={...a,t}});return w}
+function nDia(t){const a=ajuste(t);return S.cfg.diaN+(a?a.extra:0)}
+function fraseTeoria(tt){return 'Leia a teoria de <b>'+esc(tt.tag||TEMAS[tt.tema].n)+'</b>'+(tt.cap?' (Livro da SBR, cap. '+esc(tt.cap)+')':'')+', o conceito que você mais errou.'}
+function cardAjuste(t){
+  const m=metaHoje(),g=acertoRec(null),w=t?(()=>{const a=ajuste(t);return a&&a.nivel?{...a,t}:null})():piorTema();
+  let h='<div class="card"><h3>Meta de acerto de hoje: '+m+'%</h3><p class="sub">A meta sobe aos poucos, de '+META_INI+'% no seu primeiro dia de questões até '+META_FIM+'% em 1º de março, e fica em '+META_FIM+'% até a prova.'+(g?' Seu acerto nas últimas '+g.n+' questões: <b style="color:'+pctCor(g.p)+'">'+g.p+'%</b>.':'')+'</p>';
+  if(w){h+='<p><span class="tag" style="background:'+TEMAS[w.t].c+';margin-right:6px">'+esc(CURTO[w.t])+'</span><b>'+w.p+'%</b> nas últimas '+w.n+' questões, '+w.gap+' pontos abaixo da meta.</p>';
+    if(w.teoria)h+='<p>'+fraseTeoria(w.teoria)+'</p>';else if(w.top&&w.extra)h+='<p>Foco: <b>'+esc(w.top.tag)+'</b>, o conceito que você mais errou. O reforço começa pelas questões que você errou.</p>';
+    if(w.extra)h+='<p>As sessões de '+esc(TEMAS[w.t].n)+' passam a ter <b>'+w.extra+' questões a mais</b>, até o acerto voltar para perto da meta.</p>';
+    if(w.dias<=60&&w.extra)h+='<button class="btn pri" data-go="ref" data-t="'+w.t+'" data-n="'+w.extra+'">Fazer reforço agora ('+w.extra+' questões)</button>';
+    if(w.dias>60&&!w.extra&&!w.teoria)h+='<p class="sub">Ainda há tempo: mantenha o plano e refaça a lista de erros deste tema.</p>'}
+  else if(g)h+='<p class="sub">Você está na meta ou perto dela em todos os temas com questões feitas.</p>';
+  return h+'</div>'}
 function idDia(t,d){return 'PV_'+t+'_'+d}
 
 const S={banco:null,Q:{},B:{},db:null,uid:null,cfg:{quinta:'alternar',meta:60,revN:8,diaN:20},ses:{},revs:{},erros:{},prat:{},fc:{},fclog:{},livre:{},fcs:null,tab:'hoje',cur:null,loaded:false,offline:false,dono:false,abre:null};
@@ -321,7 +345,7 @@ function vHoje(){
   let h='<div class="q-head"><button class="btn ghost" data-tab="hoje">Voltar</button><span class="sub">Meu planejamento</span></div>';
   if(!tema){h+='<section class="hero"><h2>Quinta de descanso</h2><p>Nada marcado hoje. Se quiser, adiante as revisões ou a lista de erros.</p></section>'}
   else{
-    const b=idDia(tema,t),s=sesBloco(b);let qids=s?.qids;if(!qids)qids=poolTema(tema,S.cfg.diaN);
+    const b=idDia(tema,t),s=sesBloco(b);let qids=s?.qids;if(!qids)qids=poolTema(tema,nDia(tema));
     const resp=s?.resp||{},falta=qids.filter(q=>!resp[q]).length,np=qids.filter(q=>S.Q[q]?.prova).length;
     h+='<section class="hero" style="background:'+TEMAS[tema].c+'"><p>'+esc(fmt(t))+' · '+esc(TEMAS[tema].n)+'</p>';
     if(!qids.length)h+='<h2>Tema concluído</h2><p>Você já fez todas as questões deste tema. Use as revisões e a lista de erros.</p></section>';
@@ -413,7 +437,7 @@ function tarefasDia(d){
     if(d>=IP&&d<PROVA)tema=temaDoDia(d);
     else if(S.dono&&d===t&&d<INICIO&&wd(d)!==4)tema=DIA_TEMA[wd(d)];
     if(tema){const sid='b_'+idDia(tema,d),se=S.ses[sid];usadas[sid]=1;
-      out.push({k:'dia',tema,st:stDe(se&&se.fim,d),lab:'Questões · '+CURTO[tema]+(anosDia(tema,d)?' · '+anosDia(tema,d):''),txt:'Questões do dia: '+TEMAS[tema].n+(anosDia(tema,d)?' ('+anosDia(tema,d)+')':''),sub:se&&se.fim?se.pct+'% de acerto':(se?'Em andamento':S.cfg.diaN+' questões'),go:d===t?'data-go="dia" data-t="'+tema+'"':''})}
+      out.push({k:'dia',tema,st:stDe(se&&se.fim,d),lab:'Questões · '+CURTO[tema]+(anosDia(tema,d)?' · '+anosDia(tema,d):''),txt:'Questões do dia: '+TEMAS[tema].n+(anosDia(tema,d)?' ('+anosDia(tema,d)+')':''),sub:se&&se.fim?se.pct+'% de acerto':(se?'Em andamento':nDia(tema)+' questões'),go:d===t?'data-go="dia" data-t="'+tema+'"':''})}
     const b=d>=IP?CAL.porData[d]:null;
     if(b&&GB(b)&&GB(b).pronto&&(S.dono||(S.cfg.plano&&S.cfg.plano.min>=120))){const sb=sesBloco(b),f=blocoFeito(b);usadas['b_'+b]=1;
       out.push({k:'bloco',tema:GB(b).tema,st:stDe(f,d),lab:'Questões · '+CURTO[GB(b).tema]+' · inéditas',txt:'Inéditas: '+GB(b).titulo,sub:f&&sb?sb.pct+'% de acerto':'Inéditas comentadas',go:'data-go="'+(f?'refazer':'bloco')+'" data-b="'+b+'"'})}}
@@ -442,6 +466,7 @@ function painel(){
   let h='<section class="hero"><p>'+esc(fmt(t))+'</p><h2>'+saudacao()+nome+'!</h2><p>'+(pend?'Essas são as tarefas que você precisa fazer hoje.':(hoj.length?'Você já fez todas as tarefas de hoje.':'Nada marcado para hoje. Escolha abaixo o que estudar.'))+'</p></section>';
   const li=x=>'<div class="tk"><span class="sw st-'+x.st+'"></span><div class="grow">'+(x.tema?'<span class="tag" style="background:'+TEMAS[x.tema].c+';margin-right:6px">'+esc(CURTO[x.tema])+'</span>':'')+'<b>'+esc(x.txt)+'</b><div class="sub">'+esc(x.sub)+'</div></div>'+(x.go&&x.st!=='ok'?'<button class="btn'+(x.st==='late'?'':' pri')+'" '+x.go+'>Fazer</button>':x.st==='ok'?'<span style="color:var(--ok);font-weight:800">Feita</span>':'')+'</div>';
   if(hoj.length||atr.length){const MX=5;h+='<div class="card">'+(hoj.length?'<h3>Tarefas de hoje</h3>'+hoj.map(li).join(''):'')+(atr.length?'<p class="sec" style="margin-top:'+(hoj.length?10:0)+'px">Atrasadas</p>'+atr.slice(0,MX).map(li).join('')+(atr.length>MX?'<p class="sub">E mais '+(atr.length-MX)+' atrasadas. Toque nos dias em laranja do planner para ver.</p>':''):'')+'</div>'}
+  if(acertoRec(null))h+=cardAjuste();
   h+=planner();
   return h}
 let vistaPl='mes',semPainel=null;
@@ -575,7 +600,8 @@ function vQ(){
 function vRes(){
   const c=S.cur;const s=c&&S.ses[c.sid];if(!s){S.tab='hoje';return vHoje()}
   const ids=Object.keys(s.resp).filter(i=>!s.resp[i].an),qs=ids.map(i=>S.Q[i]).filter(Boolean),err=qs.filter(q=>!s.resp[q.id].c),ac=qs.length-err.length,p=Math.round(100*ac/Math.max(1,qs.length));
-  let h='<div class="hero" style="background:'+pctCor(p)+'"><p>'+(s.fim?'Resumo do dia':'Resumo parcial')+'</p><h2>'+p+'% de acerto</h2><p>'+ac+' de '+qs.length+' questões. Meta: '+S.cfg.meta+'%.</p></div>';
+  let h='<div class="hero" style="background:'+pctCor(p)+'"><p>'+(s.fim?'Resumo do dia':'Resumo parcial')+'</p><h2>'+p+'% de acerto</h2><p>'+ac+' de '+qs.length+' questões. Meta de hoje: '+metaHoje()+'%.</p></div>';
+  if(s.fim){const tt=s.b?GB(s.b)?.tema:(qs[0]?temaQ(qs[0]):null);if(tt){const a=ajuste(tt);if(a&&a.nivel)h+=cardAjuste(tt)}}
   if(s.tipo==='bloco'&&s.fim){const r=Object.values(S.revs).filter(r=>r.b===s.b).sort((a,b)=>a.n-b.n)[0];if(r)h+='<div class="card"><h3>Revisão marcada</h3><p>Revisão #'+r.n+' em '+esc(fmt(r.data))+'.</p></div>'}
   if(s.tipo==='rev'&&s.fim){const r=Object.values(S.revs).filter(r=>r.b===s.b&&r.st==='pend').sort((a,b)=>a.n-b.n)[0];h+='<div class="card"><h3>Próxima revisão deste tema</h3><p>'+(r?'Revisão #'+r.n+' em '+esc(fmt(r.data))+'.':'Nenhuma: as quatro etapas terminaram ou a próxima cairia depois da prova.')+'</p></div>'}
   // esquema do que mais errou
@@ -601,7 +627,7 @@ function vDes(){
   const vis=respondidas();let tot=0,ac=0;const porT={},porTag={};
   Object.entries(vis).forEach(([qid,rs])=>{const q=S.Q[qid];if(!q)return;const t=temaQ(q);rs.forEach(r=>{tot++;if(r.c)ac++;(porT[t]=porT[t]||[0,0]);porT[t][1]++;if(r.c)porT[t][0]++;const k=(q.b||('PV_'+q.tema))+'|'+q.t;(porTag[k]=porTag[k]||[0,0]);porTag[k][1]++;if(r.c)porTag[k][0]++})});
   const p=tot?Math.round(100*ac/tot):null;const dias=new Set(Object.values(S.ses).flatMap(s=>Object.values(s.resp||{}).map(r=>r.d))).size;
-  let h='<div class="hero" style="background:'+pctCor(p)+'"><p>Acerto geral</p><h2>'+(p==null?'Sem dados':p+'%')+'</h2><p>'+tot+' respostas em '+dias+' dias de estudo · meta '+S.cfg.meta+'%</p></div>';
+  let h='<div class="hero" style="background:'+pctCor(p)+'"><p>Acerto geral</p><h2>'+(p==null?'Sem dados':p+'%')+'</h2><p>'+tot+' respostas em '+dias+' dias de estudo · meta de hoje '+metaHoje()+'% ('+META_FIM+'% em 1º de março)</p></div>';
   h+=contadorGeral();
   h+='<div class="card"><h3>Acerto por tema</h3>'+Object.keys(TEMAS).map(t=>{const v=porT[t];const pp=v?Math.round(100*v[0]/v[1]):null;return '<div class="li"><div class="grow"><div class="row" style="justify-content:space-between"><span>'+esc(TEMAS[t].n)+'</span><b style="color:'+pctCor(pp)+'">'+(pp==null?'–':pp+'%')+'</b></div><div class="bar"><i style="width:'+(pp||0)+'%;background:'+TEMAS[t].c+'"></i></div></div></div>'}).join('')+'<p class="note">Verde: na meta ou acima. Amarelo: até 5 pontos abaixo. Vermelho: mais que isso.</p></div>';
   const fr=Object.entries(porTag).filter(([,v])=>v[1]>=2).map(([k,v])=>[k,Math.round(100*v[0]/v[1]),v[1]]).sort((a,b)=>a[1]-b[1]).slice(0,8);
@@ -613,7 +639,7 @@ function vDes(){
 function vCfg(){
   const pr=S.banco.blocos.filter(b=>b.pronto).length,nq=S.banco.q.filter(q=>!q.prova).length,np=S.banco.q.filter(q=>q.prova).length;
   return '<h2 style="margin-top:8px">Ajustes</h2><div class="card"><h3>Quintas de janeiro</h3><p class="sub">Manhã de estudo nas quintas de janeiro. De fevereiro em diante, quinta volta a ser descanso.</p><select id="cq"><option value="alternar">Alternar colagenoses e não imune (padrão)</option><option value="COL">Só colagenoses</option><option value="NI">Só não imune</option><option value="descanso">Descanso (blocos extras vão para fevereiro)</option></select></div>'+
-  '<div class="card"><h3>Meta de acerto</h3><input type="number" id="cm" min="40" max="90" step="5" value="'+S.cfg.meta+'"></div>'+
+  '<div class="card"><h3>Meta de acerto</h3><p>Hoje: <b>'+metaHoje()+'%</b>. A meta sobe aos poucos, de '+META_INI+'% no seu primeiro dia de questões até '+META_FIM+'% em 1º de março, e fica assim até a prova. Quando você fica muito abaixo, o app aumenta as questões do tema e, se ainda houver tempo, sugere ler a teoria do que você mais errou.</p></div>'+
   '<div class="card"><h3>Questões de prova por dia</h3><p class="sub">Tamanho da sessão do planejamento.</p><input type="number" id="cd" min="5" max="50" step="5" value="'+S.cfg.diaN+'"></div>'+
   '<div class="card"><h3>Questões por revisão</h3><input type="number" id="cr" min="5" max="20" value="'+S.cfg.revN+'"></div>'+
   '<div class="card"><h3>Banco</h3><p>'+np+' questões de provas ('+anos().join(', ')+') · '+nq+' inéditas em '+pr+' blocos · atualizado em '+esc(S.banco.atualizado)+'</p><p class="sub">Questões de prova com gabarito oficial e comentário de cada alternativa. Quando a prova tinha imagem ou tabela que não veio no arquivo, isso aparece avisado na questão. Questões inéditas escritas a partir do Livro da SBR (3ª ed., 2023), das diretrizes vigentes e do estilo das provas SBR enviadas. Cada pessoa que entra com a própria conta do Google tem progresso e revisões separados.</p></div><div class="row" style="margin-top:14px"><button class="btn" data-tab="hoje">Voltar</button></div><p class="rod">Projeto pessoal de estudo para a prova de título. Não é material oficial da UNIFESP nem da SBR.</p>'}
@@ -699,7 +725,8 @@ document.addEventListener('click',e=>{
     const b=el.dataset.b;
     if(go==='bloco'||go==='plantao'){const ids=S.banco.q.filter(q=>q.b===b&&!q.r).map(q=>q.id);iniciar({id:'b_'+b,tipo:'bloco',b,ids,lim:go==='plantao'?5:null})}
     if(go==='grande'){const t=el.dataset.t;let ids=poolTema(t,20);if(!ids.length)ids=provasDe(t).map(q=>q.id).sort(()=>Math.random()-.5).slice(0,20);iniciar({id:'g_'+t+'_'+Date.now(),tipo:'livre',ids})}
-    if(go==='dia'){const t=el.dataset.t,b=idDia(t,hoje());const s=sesBloco(b);const ids=s?.qids||poolTema(t,S.cfg.diaN);iniciar({id:'b_'+b,tipo:'bloco',b,ids,lim:el.dataset.lim?5:null})}
+    if(go==='dia'){const t=el.dataset.t,b=idDia(t,hoje());const s=sesBloco(b);const ids=s?.qids||poolTema(t,nDia(t));iniciar({id:'b_'+b,tipo:'bloco',b,ids,lim:el.dataset.lim?5:null})}
+    if(go==='ref'){const t=el.dataset.t,n=Number(el.dataset.n)||10;const err=Object.keys(S.erros).filter(q=>S.Q[q]&&temaQ(S.Q[q])===t);const ids=[...new Set(err.concat(poolTema(t,n)))].slice(0,n);if(ids.length)iniciar({id:'RF_'+t+'_'+hoje()+'_'+Date.now(),tipo:'ref',ids})}
     if(go==='ano'){const y=Number(el.dataset.y),sid='ano_'+y,s=S.ses[sid];const ids=S.banco.q.filter(q=>q.prova===y).sort(ordP).map(q=>q.id);if(s&&s.fim){iniciar({id:'ano_'+y+'_'+Date.now(),tipo:'livre',ids})}else iniciar({id:sid,tipo:'livre',ids})}
     if(go==='refazer'){const ids=S.banco.q.filter(q=>q.b===b&&!q.r).map(q=>q.id);iniciar({id:'l_'+b+'_'+Date.now(),tipo:'livre',b,ids})}
     if(go==='rev'){const r=S.revs[el.dataset.r];const sid='r_'+r.id;let ids=S.ses[sid]?.qids;if(!ids){const x=questoesRev(r.b);ids=x.ids}iniciar({id:sid,tipo:'rev',b:r.b,etapa:r.etapa,rid:r.id,ids})}
