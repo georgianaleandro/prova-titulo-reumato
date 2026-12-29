@@ -91,6 +91,8 @@ nav.tabs svg{width:22px;height:22px}
 .tkw{position:relative;overflow:hidden}.tkdel{position:absolute;right:0;top:0;bottom:0;width:88px;background:#e53935;color:#fff;border:0;font-weight:800;font-size:14px}.tksw{position:relative;background:#fff;transition:transform .2s;touch-action:pan-y}.fdone{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.btn.sm{padding:4px 10px;font-size:13px;min-height:0}
 .nbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.nfb{min-width:40px;height:36px;border:1px solid var(--line);background:#fff;border-radius:8px;font-size:15px;padding:0 8px;cursor:pointer}.ned{min-height:84px;border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;font-size:16px;line-height:1.45;outline:none;overflow-wrap:anywhere}.ned:focus{border-color:var(--pri)}.ned:empty:before{content:attr(data-ph);color:#94a3b8}.ned ul,.ned ol{margin:4px 0;padding-left:22px}.ntxv ul{padding-left:22px}
 body{touch-action:manipulation}
+#print{display:none}
+@media print{body.imprimindo>*:not(#print){display:none!important}body.imprimindo #print{display:block;color:#000;font:11pt/1.4 Georgia,serif}#print h1{font-size:16pt;margin:0 0 2pt}#print h2{font-size:13pt;margin:12pt 0 4pt}.pq{break-inside:avoid;margin:0 0 10pt;padding-bottom:6pt;border-bottom:.5pt solid #bbb}.pq img{max-width:70%;max-height:200pt;display:block;margin:4pt 0}.palt{list-style:none;padding-left:8pt;margin:4pt 0}.pcom{margin-top:4pt;padding:4pt 6pt;background:#f3f4f6;font-size:10pt}.pcom p{margin:2pt 0}.pf{color:#555;font-size:9pt}.pbreak{break-before:page}.pmr{break-inside:avoid;margin:0 0 5pt}.pgab{line-height:1.8}}
 .tk{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}
 .tk:first-of-type{border-top:0}.tk .sw{width:12px;height:12px;border-radius:50%;flex:none}
 .leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin-top:8px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
@@ -353,6 +355,29 @@ function palavraEm(x,y,alvo){const s=getSelection&&getSelection();if(s&&!s.isCol
 document.addEventListener('click',e=>{if(S.mkt)return;const t=e.target;if(!t.closest||!t.closest('#app')||t.closest('button,a,input,textarea,select,label,[contenteditable],.tk,.qdots,summary,img,svg'))return;
   const now=Date.now();if(tapU&&now-tapU.t<380&&Math.abs(e.clientX-tapU.x)<30&&Math.abs(e.clientY-tapU.y)<30){tapU=null;const w=palavraEm(e.clientX,e.clientY,t);if(w&&w.replace(/[^\p{L}]/gu,'').length>=3){e.preventDefault();abreBusca(w)}return}
   tapU={t:now,x:e.clientX,y:e.clientY}});
+/* ---------- imprimir / PDF (só no login do dono) ---------- */
+const podeImp=()=>NOSITE||S.dono;
+function impBtn(spec,lab){return podeImp()?'<button class="btn ghost sm" data-impo="'+esc(spec)+'">'+(lab||'Imprimir / PDF')+'</button>':''}
+function impQs(spec){const[t,v]=spec.split(/:(.*)/);if(t==='ano')return {tit:'Prova SBR '+v,ids:S.banco.q.filter(q=>q.prova===Number(v)).sort(ordP).map(q=>q.id)};
+  if(t==='ses'){const s=S.ses[v];if(!s)return null;const g=s.b&&GB(s.b);return {tit:(g?g.titulo:'Sessão de questões')+(s.dFim?' · '+fmt(s.dFim):''),ids:s.qids.slice(),s}}return null}
+function impQ(q,i,com,s){const L='ABCDE';const cab=q.prova?'('+q.prova+' - questão '+q.n+(q.an?' - anulada':'')+')':'(inédita)';const r=s&&s.resp&&s.resp[q.id];
+  let h='<div class="pq"><p class="pqh"><b>'+(i+1)+'.</b> '+esc(cab)+'</p><p>'+esc(q.e).replace(/\n/g,'<br>')+'</p>'+(q.img||[]).map(u=>'<img src="'+esc(u)+'" alt="">').join('')+'<ol class="palt">'+q.o.map((o,k)=>'<li><b>'+L[k]+')</b> '+esc(o)+'</li>').join('')+'</ol>';
+  if(com){h+='<div class="pcom"><p><b>Gabarito: '+(q.an?'anulada':L[q.g])+'</b>'+(r&&r.a!=null?' · Sua resposta: '+L[r.a]+(r.c?' (certa)':' (errada)'):'')+'</p>'+q.o.map((o,k)=>q.oc&&q.oc[k]?'<p><b>'+L[k]+' · '+esc(q.ocs?q.ocs[k]:'')+':</b> '+esc(q.oc[k])+'</p>':'').join('')+(q.an?'<p><b>Por que foi anulada:</b> '+esc(q.an)+'</p>':'')+(q.k?'<p><b>Conceito-chave:</b> '+esc(q.k)+'</p>':'')+(q.p?'<p><b>Pegadinha:</b> '+esc(q.p)+'</p>':'')+(q.f?'<p class="pf">Fonte: '+esc(q.f)+'</p>':'')+'</div>'}
+  return h+'</div>'}
+function impMapa(cartoes){const M=S.banco.mapa||[];let h='<p class="pf">Cada remédio com o alvo, a via dentro da célula e o que isso muda na prática. Fonte principal: Livro SBR 3ª ed. (2023).</p>';
+  M.forEach(g=>{h+='<h2>'+esc(g.g)+'</h2>'+g.rows.map(r=>'<div class="pmr"><b>'+esc(r[0])+'</b>'+r.slice(1).map((x,i)=>x?'<div>'+esc(g.cols[i+1])+': '+esc(x)+'</div>':'').join('')+'</div>').join('')});
+  if(cartoes){const cs=(S.banco.fc?S.banco.fc.cards:[]).filter(c=>c.r==='Mecanismos de ação');h+='<h2 class="pbreak">Cartões de mecanismos de ação ('+cs.length+')</h2>'+cs.map((c,i)=>'<div class="pq"><p><b>'+(i+1)+'. '+esc(c.f)+'</b></p>'+(c.mol&&c.mol.onde?'<p>Onde age: '+esc(c.mol.onde)+'</p>':'')+(Array.isArray(c.v)?'<ul>'+c.v.map(x=>'<li>'+esc(String(x).replace(/^•\s*/,''))+'</li>').join('')+'</ul>':'<p>'+esc(c.v)+'</p>')+(c.fo?'<p class="pf">'+esc(c.fo)+'</p>':'')+'</div>').join('')}
+  return h}
+function imprimir(tit,corpo){let d=document.getElementById('print');if(!d){d=document.createElement('div');d.id='print';document.body.appendChild(d)}
+  d.innerHTML='<h1>'+esc(tit)+'</h1><p class="pf">Prova de Título · Reumatologia · '+esc(fmt(hoje()))+'</p>'+corpo;$('#mod').innerHTML='';document.body.classList.add('imprimindo');
+  const fim=()=>{document.body.classList.remove('imprimindo');removeEventListener('afterprint',fim)};addEventListener('afterprint',fim);
+  setTimeout(()=>{try{window.print()}catch(x){fim();alert('Não consegui abrir a impressão aqui. Use o site no navegador.')}},700)}
+function impOpcoes(spec){let ops;if(spec.startsWith('mapa'))ops=[['mapa:0','Só o mapa'],['mapa:1','Mapa e os 55 cartões']];else ops=[[spec+'|0','Só as questões, gabarito no fim'],[spec+'|1','Questões com gabarito e comentários']];
+  $('#mod').innerHTML='<div class="modal" data-fecha="1"><div><h3>Imprimir ou salvar em PDF</h3><p class="sub">Na janela de impressão, escolha "Salvar como PDF" para guardar o arquivo.</p><div class="row" style="flex-direction:column;gap:8px;align-items:stretch;margin-top:8px">'+ops.map(([v,l])=>'<button class="btn pri" data-imp="'+esc(v)+'">'+esc(l)+'</button>').join('')+'<button class="btn" data-fecha="1">Cancelar</button></div></div></div>'}
+function impFazer(v){if(v.startsWith('mapa:')){imprimir('Mecanismos de ação e fatores de transcrição',impMapa(v.endsWith('1')));return}
+  const[spec,m]=v.split('|'),x=impQs(spec);if(!x)return;const com=m==='1';const qs=x.ids.map(i=>S.Q[i]).filter(Boolean);const L='ABCDE';
+  let c=qs.map((q,i)=>impQ(q,i,com,x.s)).join('');if(!com)c+='<h2 class="pbreak">Gabarito</h2><p class="pgab">'+qs.map((q,i)=>(i+1)+'. '+(q.an?'anulada':L[q.g])).join(' · ')+'</p>';
+  imprimir(x.tit+' · '+qs.length+' questões',c)}
 function reverSes(sid,q){const s=S.ses[sid];if(!s)return;const ord=s.qids.filter(i=>s.resp[i]);S.cur={sid,lim:null,feitas:ord.length,sel:null,ch:false,cut:{},mostra:false,ord,ver:q||null,verRes:!!q,rever:true};S.tab=q?'q':'res';render();scrollTo(0,0)}
 function proximaQ(s){return s.qids.find(q=>!s.resp[q])}
 function responder(){
@@ -591,7 +616,7 @@ function vInicio(){
   h+='<div class="card"><div class="li" style="border:0"><div class="grow"><h3>Grande tema</h3><p class="sub">20 questões de prova do tema que você ainda não fez.</p></div><button class="btn" data-abre="g">'+(ab==='g'?'Fechar':'Escolher')+'</button></div>';
   if(ab==='g')h+=Object.keys(TEMAS).map(k=>{const c=contaProvas(k);return '<div class="li"><span class="tag" style="background:'+TEMAS[k].c+'">'+(c.tot-c.feitas)+'</span><div class="grow">'+esc(TEMAS[k].n)+'<div class="sub">'+(c.tot-c.feitas)+' de prova ainda não feitas</div></div><button class="btn" data-go="grande" data-t="'+k+'">Estudar</button></div>'}).join('');
   h+='</div><div class="card"><div class="li" style="border:0"><div class="grow"><h3>Prova por ano</h3><p class="sub">A prova inteira, na ordem original.</p></div><button class="btn" data-abre="a">'+(ab==='a'?'Fechar':'Escolher')+'</button></div>';
-  if(ab==='a'){const vis=respondidas();h+=anos().map(y=>{const qs=S.banco.q.filter(q=>q.prova===y),f=qs.filter(q=>vis[q.id]).length,s=S.ses['ano_'+y];return '<div class="li"><span class="tag" style="background:var(--pri)">'+y+'</span><div class="grow">Prova SBR '+y+'<div class="sub">'+f+' de '+qs.length+' feitas'+(s&&s.fim?' · '+s.pct+'%':'')+'</div></div><button class="btn" data-go="ano" data-y="'+y+'">'+(s&&!s.fim?'Continuar':s?'Refazer':'Fazer')+'</button></div>'}).join('')}
+  if(ab==='a'){const vis=respondidas();h+=anos().map(y=>{const qs=S.banco.q.filter(q=>q.prova===y),f=qs.filter(q=>vis[q.id]).length,s=S.ses['ano_'+y];return '<div class="li"><span class="tag" style="background:var(--pri)">'+y+'</span><div class="grow">Prova SBR '+y+'<div class="sub">'+f+' de '+qs.length+' feitas'+(s&&s.fim?' · '+s.pct+'%':'')+'</div></div><button class="btn" data-go="ano" data-y="'+y+'">'+(s&&!s.fim?'Continuar':s?'Refazer':'Fazer')+'</button>'+impBtn('ano:'+y,'PDF')+'</div>'}).join('')}
   h+='</div><div class="card"><div class="li" style="border:0"><div class="grow"><h3>Questões inéditas (bônus)</h3><p class="sub">Escritas a partir do livro e das diretrizes, por assunto.</p></div><button class="btn" data-abre="e">'+(ab==='e'?'Fechar':'Escolher')+'</button></div>';
   if(ab==='e')Object.keys(TEMAS).forEach(k=>{h+='<p class="sec">'+esc(TEMAS[k].n)+'</p>'+S.banco.blocos.filter(b=>b.tema===k).map(b=>{const s=sesBloco(b.id);return '<div class="li"><span class="tag" style="background:'+TEMAS[k].c+'">'+(s&&s.fim?s.pct+'%':'cap')+'</span><div class="grow">'+esc(b.titulo)+'<div class="sub">cap. '+esc(b.caps.join(', '))+'</div></div>'+(b.pronto?'<button class="btn" data-go="'+(s&&s.fim?'refazer':'bloco')+'" data-b="'+b.id+'">'+(s&&s.fim?'Refazer':s?'Continuar':'Estudar')+'</button>':'<span class="sub">em preparo</span>')+'</div>'}).join('')});
   h+='</div>';
@@ -610,7 +635,7 @@ function cardMarcas(){const ns=Object.entries(S.notas).filter(([q])=>S.Q[q]);con
     else{h+='<button class="btn pri" style="margin-top:8px" data-go="marcadas" data-f="'+fl+'">Fazer estas '+lst.length+' questões</button>';
       h+=lst.slice(0,40).map(([qid,n])=>{const q=S.Q[qid];const cab=q.prova?q.prova+' · questão '+q.n:'Inédita';return '<div class="li"><div class="grow">'+tagT(temaQ(q))+' <b>'+esc(cab)+'</b> '+(n.fav?'★':'')+'<div class="sub">'+esc(q.t||'')+'</div>'+(n.txt?'<p class="nt">'+esc(n.txt)+'</p>':'')+'</div><button class="btn" data-go="uma" data-q="'+qid+'">Abrir</button></div>'}).join('')+(lst.length>40?'<p class="sub">E mais '+(lst.length-40)+'.</p>':'')}}
   return h+'</div>'}
-function vMapa(){const M=S.banco.mapa||[];let h='<div class="q-head"><button class="btn ghost" data-tab="quest">Voltar</button><span class="sub">Mapa de revisão</span></div><h2 style="margin-top:8px">Mecanismos de ação e fatores de transcrição</h2><p class="sub">Cada remédio com o alvo, a via dentro da célula e o que isso muda na prática. Fonte principal: Livro SBR 3ª ed. (2023).</p>';
+function vMapa(){const M=S.banco.mapa||[];let h='<div class="q-head"><button class="btn ghost" data-tab="quest">Voltar</button><span class="sub">Mapa de revisão</span>'+impBtn('mapa')+'</div><h2 style="margin-top:8px">Mecanismos de ação e fatores de transcrição</h2><p class="sub">Cada remédio com o alvo, a via dentro da célula e o que isso muda na prática. Fonte principal: Livro SBR 3ª ed. (2023).</p>';
   M.forEach(g=>{h+='<div class="card mapa"><h3>'+esc(g.g)+'</h3>'+g.rows.map(r=>'<div class="mr"><b>'+esc(r[0])+'</b>'+r.slice(1).map((x,i)=>x?'<div><span class="ml">'+esc(g.cols[i+1])+':</span> '+esc(x)+'</div>':'').join('')+'</div>').join('')+'</div>'});
   return h}
 function cardMapa(){return S.banco.mapa?'<div class="card"><h3>Mecanismos de ação</h3><p class="sub">Mapa de uma página com o alvo de cada remédio (IL, receptor, célula, enzima) e os fatores de transcrição, mais duas sessões de casos clínicos.</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" data-tab="mapa">Abrir o mapa</button>'+['MEC1','MEC2'].filter(b=>GB(b)).map(b=>{const s=sesBloco(b);return '<button class="btn" data-go="'+(s?.fim?'refazer':'bloco')+'" data-b="'+b+'">'+(b==='MEC1'?'Sessão 1: biológicos e JAK':'Sessão 2: sintéticos e fatores')+(s?.fim?' ('+s.pct+'%)':'')+'</button>'}).join('')+'</div><p class="note">Os 55 cartões estão na aba Flashcards, região Mecanismos de ação, com animação e vídeo.</p></div>':''}
@@ -641,7 +666,7 @@ function vRev(){
 function modalDia(s){
   const tk=tarefasDia(s);let h='<h3>'+esc(fmt(s))+'</h3>';
   const nm={ok:'Feita',pend:'Aguardando',late:'Atrasada'};
-  tk.forEach(x=>{h+='<div class="tk"><span class="sw st-'+x.st+'"></span><div class="grow">'+(x.tema?'<span class="tag" style="background:'+TEMAS[x.tema].c+';margin-right:6px">'+esc(CURTO[x.tema])+'</span>':'')+'<b>'+esc(x.txt)+'</b><div class="sub">'+nm[x.st]+' · '+esc(x.sub)+'</div></div></div>'+
+  tk.forEach(x=>{h+='<div class="tk"><span class="sw st-'+x.st+'"></span><div class="grow">'+(x.tema?'<span class="tag" style="background:'+TEMAS[x.tema].c+';margin-right:6px">'+esc(CURTO[x.tema])+'</span>':'')+'<b>'+esc(x.txt)+'</b><div class="sub">'+nm[x.st]+' · '+esc(x.sub)+'</div></div>'+(x.sid&&S.ses[x.sid]?'<button class="btn sm" data-go="rever" data-s="'+esc(x.sid)+'">Rever</button>':'')+'</div>'+
     ((x.go&&x.st!=='ok')||x.rid||x.simok||x.lid?'<div class="row">'+(x.go&&x.st!=='ok'?'<button class="btn pri" '+x.go+'>Fazer agora</button>':'')+(x.rid&&x.st!=='ok'?'<button class="btn ghost" data-rem="'+x.rid+'">Remover</button>':'')+(x.simok?'<button class="btn ghost" data-simok="1">Marcar como feito</button>':'')+(x.lid?'<button class="btn ghost" data-dlivre="'+x.lid+'">Apagar registro</button>':'')+'</div>':'')});
   if(!tk.length)h+='<p class="sub">Nada marcado neste dia.</p>';
   $('#mod').innerHTML='<div class="modal" data-fecha="1"><div>'+h+'<div class="row" style="margin-top:14px"><button class="btn" data-fecha="1">Fechar</button></div></div></div>'}
@@ -728,7 +753,7 @@ function vRes(){
   const c=S.cur;const s=c&&S.ses[c.sid];if(!s){S.tab='hoje';return vHoje()}
   const ids=Object.keys(s.resp).filter(i=>!s.resp[i].an),qs=ids.map(i=>S.Q[i]).filter(Boolean),err=qs.filter(q=>!s.resp[q.id].c),ac=qs.length-err.length,p=Math.round(100*ac/Math.max(1,qs.length));
   let h='<div class="hero" style="background:'+pctCor(p)+'"><p>'+(s.fim?'Resumo do dia':'Resumo parcial')+'</p><h2>'+p+'% de acerto</h2><p>'+ac+' de '+qs.length+' questões. Meta de hoje: '+metaHoje()+'%.</p></div>';
-  {const dd=dots(s,null,true);if(dd)h+='<div class="card"><h3>Suas respostas</h3><p class="sub">Verde acertou, vermelho errou'+(Object.values(s.resp).some(r=>r.an)?', cinza anulada':'')+'. Toque numa bolinha para rever a questão.</p>'+dd+'</div>'}
+  {const dd=dots(s,null,true);if(dd)h+='<div class="card"><h3>Suas respostas</h3><p class="sub">Verde acertou, vermelho errou'+(Object.values(s.resp).some(r=>r.an)?', cinza anulada':'')+'. Toque numa bolinha para rever a questão.</p>'+dd+(podeImp()?'<div class="row" style="margin-top:8px">'+impBtn('ses:'+s.id,'Imprimir ou salvar esta sessão em PDF')+'</div>':'')+'</div>'}
   if(s.fim){const tt=s.b?GB(s.b)?.tema:(qs[0]?temaQ(qs[0]):null);if(tt){const a=ajuste(tt);if(a&&a.nivel)h+=cardAjuste(tt)}}
   if(s.tipo==='bloco'&&s.fim){const r=Object.values(S.revs).filter(r=>r.b===s.b).sort((a,b)=>a.n-b.n)[0];if(r)h+='<div class="card"><h3>Revisão marcada</h3><p>Revisão #'+r.n+' em '+esc(fmt(r.data))+'.</p></div>'}
   if(s.tipo==='rev'&&s.fim){const r=Object.values(S.revs).filter(r=>r.b===s.b&&r.st==='pend').sort((a,b)=>a.n-b.n)[0];h+='<div class="card"><h3>Próxima revisão deste tema</h3><p>'+(r?'Revisão #'+r.n+' em '+esc(fmt(r.data))+'.':'Nenhuma: as quatro etapas terminaram ou a próxima cairia depois da prova.')+'</p></div>'}
@@ -867,6 +892,8 @@ document.addEventListener('click',e=>{
   if(el.dataset.fcv){S.fcs.aberto=true;render();return}
   if(el.dataset.fcg!=null){fcNota(Number(el.dataset.fcg));return}
   if(el.dataset.rem){const r=S.revs[el.dataset.rem];salvaRev({...r,st:'rem'});$('#mod').innerHTML='';render();return}
+  if(el.dataset.impo){impOpcoes(el.dataset.impo);return}
+  if(el.dataset.imp){impFazer(el.dataset.imp);return}
   if(el.dataset.tkdel){const[tp,id]=el.dataset.tkdel.split(/:(.*)/);if(tp==='s'&&S.ses[id]){delete S.ses[id];grava(base()+'/ses/'+id,null,true)}if(tp==='l'&&S.livre[id])salvaLivre(S.livre[id],true);render();return}
   const go=el.dataset.go;
   if(go){$('#mod').innerHTML='';
@@ -1103,9 +1130,10 @@ function figSalvar(){const v=(($('#figkey')||{}).value||'').trim();if(!v)return;
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
-  try{const r=await fetch('banco.json?v=1798503169');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
+  try{const r=await fetch('banco.json?v=1798542759');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
   S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
-  const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},10000);
+  const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},15000);
+  if(typeof addEventListener==='function')addEventListener('online',()=>{if(S.offline&&S.loaded){S.offline=false;render()}});
   const cfgOk=window.FIREBASE_CONFIG&&window.FIREBASE_CONFIG.apiKey&&!/COLE/.test(window.FIREBASE_CONFIG.apiKey);
   if(!cfgOk||!window.firebase){clearTimeout(timer);S.offline=true;$('#app').innerHTML='<div class="card"><h3>Falta configurar o Firebase</h3><p class="sub">Abra o arquivo config.js desta pasta e cole o bloco de configuração do seu projeto Firebase.</p></div>';return}
   if(!firebase.apps.length)firebase.initializeApp(window.FIREBASE_CONFIG);
@@ -1120,11 +1148,13 @@ async function boot(d){
   calBlocos();const db=fdb;
   S.db=db;S.uid=uid;S.offline=false;
   const root=db.doc('usuarios/'+uid);let n=0;const pronto=()=>{if(++n>=8){S.loaded=true;clearTimeout(timer);S.offline=false;calBlocos();render()}};
-  const once=f=>{let d=false;return x=>{f(x);if(!d&&!x.metadata?.fromCache){d=true;pronto()}else if(S.loaded&&!['q','caso','est','fcs'].includes(S.tab))render()}};
+  // includeMetadataChanges: sem isso, quando o cache do aparelho já está igual ao servidor, o Firestore não avisa que confirmou com o servidor e o app achava que estava sem internet
+  const once=f=>{let d=false,first=true;return x=>{const meta=!first&&typeof x.docChanges==='function'&&x.docChanges().length===0;first=false;if(!meta)f(x);if(!d&&!x.metadata?.fromCache){d=true;pronto()}else if(!meta&&S.loaded&&!['q','caso','est','fcs'].includes(S.tab))render()}};
+  const ouvir=(ref,cb,e)=>NOSITE?ref.onSnapshot(cb,e):ref.onSnapshot({includeMetadataChanges:true},cb,e);
   const err=x=>{console.warn(x);pronto()};
-  root.onSnapshot(once(s=>{if(s.exists)S.cfg={...S.cfg,...s.data()}}),err);
+  ouvir(root,once(s=>{if(s.exists)S.cfg={...S.cfg,...s.data()}}),err);
   for(const[c,k]of[['ses','ses'],['revs','revs'],['erros','erros'],['prat','prat'],['fc','fc'],['fclog','fclog'],['livre','livre'],['notas','notas']])
-    root.collection(c).onSnapshot(once(q=>{const m={};q.docs.forEach(x=>m[x.id]={...x.data()});if(k==='ses'&&S.cur){const cur=S.ses[S.cur.sid];if(cur&&m[cur.id]&&Object.keys(m[cur.id].resp||{}).length<Object.keys(cur.resp||{}).length)m[cur.id]=cur}S[k]=m}),err)}
+    ouvir(root.collection(c),once(q=>{const m={};q.docs.forEach(x=>m[x.id]={...x.data()});if(k==='ses'&&S.cur){const cur=S.ses[S.cur.sid];if(cur&&m[cur.id]&&Object.keys(m[cur.id].resp||{}).length<Object.keys(cur.resp||{}).length)m[cur.id]=cur}S[k]=m}),err)}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
 </script>
