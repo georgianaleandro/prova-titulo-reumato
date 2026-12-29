@@ -137,6 +137,7 @@ nav.tabs button.on svg{background:color-mix(in srgb,var(--brand) 14%,transparent
 .rod{opacity:.85}
 .dmap{width:100%;height:auto;background:#fff;border-radius:10px;border:1px solid var(--line)}.dmap .dm{fill:#eef2f7;stroke:#94a3b8;stroke-width:.6}.dmap .dm.on{fill:#ef4444;fill-opacity:.75}.dmap .dml{font:600 8px system-ui;fill:#334155;text-anchor:middle}.nvt{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}.nvt td,.nvt th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left;vertical-align:top}.nvc{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:12px;background:#fff}.nvc h4{margin:0 0 6px;font-size:15px}.nvc p{margin:4px 0;font-size:13.5px}.tg{display:inline-block;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle}.tg.motor{background:#dbeafe;color:#1e40af}.tg.sensitivo{background:#fef3c7;color:#92400e}.tg.misto{background:#e9d5ff;color:#6b21a8}
 .drz{fill:#f97316;fill-opacity:.32;stroke:#ea580c;stroke-width:1;vector-effect:non-scaling-stroke}.drz.on{fill-opacity:.6;stroke-width:2.5}.drl{margin:6px 0 0;padding-left:18px;font-size:13.5px}.drl li{margin:3px 0}.drl li.on{color:#c2410c}
+.estb{margin:10px 0;padding:10px 12px;border-radius:12px;background:#eef6ff;border:1px solid #c7dcf5}.estb p{margin:5px 0;font-size:14px}.esth{font-weight:800;color:#1e40af}.esta{color:#92400e}
 .rxi{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}.rxi:first-of-type{border-top:0}.rxp{display:inline-block;font-size:11px;font-weight:800;background:#e0e7ff;color:#3730a3;border-radius:6px;padding:1px 6px}.rxb{margin-top:14px}.rxb summary{cursor:pointer;font-weight:700;color:var(--acc,#2b6cb0)}.rxw{position:relative;display:block;line-height:0}.rxw img{width:100%;height:auto;border-radius:8px}.rxw svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.rxw .ra{stroke:#e53935;stroke-width:3.5;fill:none;stroke-linecap:round;stroke-linejoin:round}.rxw .rah{stroke:#fff;stroke-width:6.5;fill:none;stroke-linecap:round;stroke-linejoin:round}.rxl{position:absolute;transform:translate(-50%,-50%);background:rgba(0,0,0,.72);color:#fff;font:700 11px/1.2 system-ui;padding:2px 5px;border-radius:4px;max-width:46%;width:max-content;text-align:center;pointer-events:none}.rxalvo{font-size:13px;margin:6px 0 0}.rxfalha{font-size:13px;color:#4a5568}
 .fig{margin:12px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}.fig img{display:block;max-width:100%;margin:0 auto;border-radius:8px}.fig figcaption{font-size:12px;color:#4a5568;margin-top:8px;line-height:1.4}
 a.btn{text-decoration:none;display:inline-flex;align-items:center}
@@ -694,6 +695,9 @@ function blocoDr(q){const D=S.banco&&S.banco.dr;if(!q.dr||!D)return '';const it=
 function blocoRx(q){const R=S.banco&&S.banco.rx;if(!q.rx||!R)return '';const it=q.rx.filter(x=>R[x[0]]);if(!it.length)return '';
   const h=it.map(([k,alvo,papel])=>{const e=R[k];const f=rxFigs(k,e);if(!f)return '';return '<div class="rxi"><p class="rxalvo">'+(papel?'<span class="rxp">'+esc(papel)+'</span> ':'')+'<b>'+esc(e.d)+'</b>'+(alvo?'<br>Nesta questão: '+esc(alvo)+'.':'')+'</p>'+f+'</div>'}).join('');if(!h)return '';
   return '<details class="rxb"><summary>'+(it.length>1?'Ver radiografias de exemplo ('+it.length+')':'Ver radiografia de exemplo')+'</summary>'+h+'</details>'}
+const REF_OST='Rocha-Loures MAA, Perez MO, Szejnfeld VL, Moreira C, Zerbini CAF, Domiciano DS, editores. Osteoporose e outras doenças osteometabólicas: diagnóstico e tratamento. Barueri: Manole; 2024.';
+function blocoEst(q){const E=S.banco&&S.banco.est;if(!q.est||!E)return '';const it=q.est.filter(k=>E[k]);if(!it.length&&!q.esta)return '';
+  return '<div class="estb"><p class="esth">O que o livro de osteoporose diz sobre o estudo</p>'+it.map(k=>{const e=E[k];return '<p><b>'+esc(e.n)+':</b> '+esc(e.r)+' <span class="sub">(p. '+e.pag.join(', ')+')</span></p>'}).join('')+(q.esta?'<p class="esta"><b>Atenção:</b> '+esc(q.esta)+'</p>':'')+'<p class="sub">'+esc(REF_OST)+'</p></div>'}
 function refLivro(q){const g=q.pg;if(!g)return '';return '<p class="ref">Se quiser ler sobre isso, consulte a página '+g[1]+' do '+LIVRO[g[0]]+(g[2]?', cap. '+esc(g[2])+(g[3]?' ('+esc(g[3])+')':''):'')+'.</p>'}
 const FMAX=4;S.fimg={};
 function fotoSrc(f){if(f.a)return '/_blob/'+f.a;if(f.f){if(S.fimg[f.f]!==undefined)return S.fimg[f.f];S.fimg[f.f]=null;try{const u=S.db.doc(base()+'/fotos/'+f.f).onSnapshot(s=>{if(s.exists){S.fimg[f.f]=s.data().img;document.querySelectorAll('img[data-fid="'+f.f+'"]').forEach(i=>i.src=S.fimg[f.f])}if(u&&!s.metadata?.fromCache)u()},()=>{})}catch(x){}return null}return null}
@@ -748,11 +752,11 @@ function vQ(){
   q.o.forEach((o,k)=>{let cl='alt';if(mostra){if(q.an){if(k===s.resp[qid].a)cl+=' sel'}else if(k===q.g)cl+=' cert';else if(k===s.resp[qid].a)cl+=' err'}else{if(c.sel===k)cl+=' sel';if(c.cut[k])cl+=' cut'}
     h+='<button class="'+cl+'" data-alt="'+k+'" '+(mostra?'disabled':'')+'><b>'+L[k]+'</b><span>'+esc(o)+'</span></button>'});
   if(!mostra){h+='<label class="chk"><input type="checkbox" id="chute" '+(c.ch?'checked':'')+'> Chutei</label><p class="note">Toque duas vezes numa alternativa para riscar.</p><div class="row" style="margin-top:8px"><button class="btn pri" id="conf" '+(c.sel==null?'disabled':'')+'>Confirmar</button></div>'}
-  else if(q.an){const r=s.resp[qid];h+='<div class="fb" style="border-color:var(--warn,#b7791f)"><p><b>Questão anulada pela banca. Ela não conta no seu acerto.</b></p><p><span class="pg">Por que foi anulada:</span> '+esc(q.an)+'</p>'+q.o.map((o,k)=>'<div class="oc'+(q.ocs[k]==='Errada'?'':' ok')+(k===r.a?' sua':'')+'"><b>'+L[k]+' · '+esc(q.ocs[k])+(k===r.a?' (sua resposta)':'')+'</b><p>'+esc(q.oc[k])+'</p></div>').join('')+'<p><span class="k">Conceito-chave:</span> '+esc(q.k)+'</p>'+(q.p?'<p><span class="pg">Pegadinha:</span> '+esc(q.p)+'</p>':'')+'<p class="sub">Fonte: '+esc(q.f)+'</p>'+refLivro(q)+blocoDr(q)+blocoRx(q)+blocoNv(q)+'</div>'+blocoNota(qid)+(rv?navRev(s,qid,c):'<div class="row" style="margin-top:12px"><button class="btn pri" id="prox">'+(s.fim||(c.lim&&c.feitas>=c.lim)?'Ver resumo':'Próxima')+'</button></div>')}
+  else if(q.an){const r=s.resp[qid];h+='<div class="fb" style="border-color:var(--warn,#b7791f)"><p><b>Questão anulada pela banca. Ela não conta no seu acerto.</b></p><p><span class="pg">Por que foi anulada:</span> '+esc(q.an)+'</p>'+q.o.map((o,k)=>'<div class="oc'+(q.ocs[k]==='Errada'?'':' ok')+(k===r.a?' sua':'')+'"><b>'+L[k]+' · '+esc(q.ocs[k])+(k===r.a?' (sua resposta)':'')+'</b><p>'+esc(q.oc[k])+'</p></div>').join('')+'<p><span class="k">Conceito-chave:</span> '+esc(q.k)+'</p>'+(q.p?'<p><span class="pg">Pegadinha:</span> '+esc(q.p)+'</p>':'')+blocoEst(q)+'<p class="sub">Fonte: '+esc(q.f)+'</p>'+refLivro(q)+blocoDr(q)+blocoRx(q)+blocoNv(q)+'</div>'+blocoNota(qid)+(rv?navRev(s,qid,c):'<div class="row" style="margin-top:12px"><button class="btn pri" id="prox">'+(s.fim||(c.lim&&c.feitas>=c.lim)?'Ver resumo':'Próxima')+'</button></div>')}
   else{const r=s.resp[qid];h+='<div class="fb" style="border-color:'+(r.c?'var(--ok)':'var(--bad)')+'"><p><b>'+(r.c?'Acertou.':'Errou.')+' Gabarito: '+L[q.g]+'</b></p>';
     if(q.oc&&q.oc.length)h+=q.o.map((o,k)=>'<div class="oc'+(k===q.g?' ok':'')+(k===r.a&&k!==q.g?' sua':'')+'"><b>'+L[k]+' · '+(k===q.g?'Certa':'Errada')+(k===r.a?' (sua resposta)':'')+'</b><p>'+esc(q.oc[k])+'</p></div>').join('');
     else h+='<p>'+esc(q.x)+'</p>';
-    h+='<p><span class="k">Conceito-chave:</span> '+esc(q.k)+'</p>'+(q.p?'<p><span class="pg">Pegadinha:</span> '+esc(q.p)+'</p>':'')+'<p class="sub">Fonte: '+esc(q.f)+'</p>'+refLivro(q)+blocoDr(q)+blocoRx(q)+blocoNv(q)+'</div>'+blocoNota(qid)+(rv?navRev(s,qid,c):'<div class="row" style="margin-top:12px"><button class="btn pri" id="prox">'+(s.fim||(c.lim&&c.feitas>=c.lim)?'Ver resumo':'Próxima')+'</button></div>')}
+    h+='<p><span class="k">Conceito-chave:</span> '+esc(q.k)+'</p>'+(q.p?'<p><span class="pg">Pegadinha:</span> '+esc(q.p)+'</p>':'')+blocoEst(q)+'<p class="sub">Fonte: '+esc(q.f)+'</p>'+refLivro(q)+blocoDr(q)+blocoRx(q)+blocoNv(q)+'</div>'+blocoNota(qid)+(rv?navRev(s,qid,c):'<div class="row" style="margin-top:12px"><button class="btn pri" id="prox">'+(s.fim||(c.lim&&c.feitas>=c.lim)?'Ver resumo':'Próxima')+'</button></div>')}
   return h}
 
 function vRes(){
@@ -1133,10 +1137,17 @@ function cardFiguras(){if(!S.dono)return '';const ok=!!FIGS,tem=!!(S.cfg&&S.cfg.
   (ok?'<p>Figuras carregadas: '+Object.keys(FIGS).length+'.</p>':(tem&&S.figErr?'<p class="note">A chave salva não abriu o arquivo. Confira e salve de novo.</p>':''))+
   '<div class="row" style="gap:8px"><input id="figkey" type="password" autocomplete="off" placeholder="Cole a chave aqui" style="flex:1;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink)"><button class="btn pri" id="figsave">Salvar chave</button></div></div>'}
 function figSalvar(){const v=(($('#figkey')||{}).value||'').trim();if(!v)return;S.cfg={...S.cfg,figKey:v};salvaCfg();FIGS=null;figCarrega.busy=false;S.figErr=false;figCarrega();render()}
+/* registro de acessos de outras contas (para o boletim diário da dona do site) */
+function regAcesso(db,uid,liberado){if(S.dono)return;try{const id=new Date().toISOString().replace(/[:.]/g,'-')+'_'+Math.random().toString(36).slice(2,6);const ref=db.doc('usuarios/'+uid+'/acessos/'+id);const ini=Date.now();let act=0,last=ini,vis=document.visibilityState!=='hidden';
+  const base={email:S.email,nome:S.nome||'',uid,ini:new Date(ini).toISOString(),dia:hoje(),liberado:!!liberado,disp:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'celular':'computador'};
+  const conta=()=>{const n=Date.now();if(vis)act+=n-last;last=n};
+  const up=()=>{conta();ref.set({...base,fim:new Date().toISOString(),min:Math.round(act/60000),seg:Math.round(act/1000)}).catch(()=>{})};
+  up();setInterval(()=>{if(vis)up()},60000);
+  document.addEventListener('visibilitychange',()=>{conta();vis=document.visibilityState!=='hidden';if(!vis)up()});addEventListener('pagehide',up)}catch(x){}}
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
-  try{const r=await fetch('banco.json?v=1798542885');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
+  try{const r=await fetch('banco.json?v=1798543608');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
   S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
   const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},15000);
   if(typeof addEventListener==='function')addEventListener('online',()=>{if(S.offline&&S.loaded){S.offline=false;render()}});
@@ -1150,7 +1161,7 @@ async function boot(d){
   const uid=fu.uid;S.email=fu.email||'';S.nome=String(fu.displayName||'').trim().split(' ')[0]||'';
   const dono=String(window.DONO_EMAIL||'').trim().toLowerCase();S.dono=!!dono&&!/cole/.test(dono)&&S.email.toLowerCase()===dono;
   if(!S.dono){let ok=false;try{const l=await fdb.doc('liberados/'+S.email).get();ok=l.exists}catch(x){console.warn(x)}
-    if(!ok){clearTimeout(timer);S.bloq=true;render();return}}
+    regAcesso(fdb,uid,ok);if(!ok){clearTimeout(timer);S.bloq=true;render();return}}
   calBlocos();const db=fdb;
   S.db=db;S.uid=uid;S.offline=false;
   const root=db.doc('usuarios/'+uid);let n=0;const pronto=()=>{if(++n>=8){S.loaded=true;clearTimeout(timer);S.offline=false;calBlocos();render()}};
