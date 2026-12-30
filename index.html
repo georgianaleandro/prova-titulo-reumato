@@ -744,8 +744,11 @@ document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.c
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='ntx'&&S.cur){S.cur.ntx=e.target.innerHTML;S.cur.nok=false}});
 const estrela=qid=>{const f=S.notas[qid]?.fav;return '<button class="ic fav'+(f?' on':'')+'" data-fav="'+qid+'" aria-label="'+(f?'Tirar dos favoritos':'Favoritar')+'" title="'+(f?'Tirar dos favoritos':'Favoritar')+'">'+(f?'★':'☆')+'</button>'};
 const MKT=[['g','Grifo'],['s','Sublinhar'],['c','Circular'],['x','Borracha']];
-const qtxOff=j=>j==null||j===''?0:100000*(Number(j)+1);
-const qtxTexto=(qid,j)=>{const q=S.Q[qid];return j==null||j===''?q.e:((q.qi&&q.qi[j]&&q.qi[j].x)||'')};
+// separa o enunciado na parte dos exames, para pôr a barra de grifo logo antes deles
+function splitLab(e){e=String(e);let m=/(^|\n)[^\n]*\|[^\n]*\|/.exec(e),p=-1;if(m)p=m.index+(m[1]?1:0);else{m=/(Exames( laboratoriais| complementares)?|Laboratório)\s*:/.exec(e);if(m)p=m.index}
+  if(p<40||e.length-p<30)return null;const a=e.slice(0,p),b=e.slice(p);return {a,b,n:a.split(/\s+/).filter(t=>t!=='').length}}
+const qtxOff=(j,qid)=>j==null||j===''?0:j==='e'?((splitLab(S.Q[qid].e)||{}).n||0):100000*(Number(j)+1);
+const qtxTexto=(qid,j)=>{const q=S.Q[qid];if(j==null||j===''){const s=splitLab(q.e);return s?s.a:q.e}if(j==='e'){const s=splitLab(q.e);return s?s.b:''}return (q.qi&&q.qi[j]&&q.qi[j].x)||''};
 function txtMarcado(qid,e,off){const mk=(S.notas[qid]&&S.notas[qid].mk)||{};const tk=String(e).split(/(\s+)/).filter(t=>t!=='');let i=(off||0)-1;const it=tk.map(t=>/^\s+$/.test(t)?{s:t}:{w:t,i:++i,m:mk[i]||null});
   let out='',k=0;while(k<it.length){const x=it[k];if(x.s!=null){out+=esc(x.s);k++;continue}
     if(!x.m){out+='<span data-w="'+x.i+'">'+esc(x.w)+'</span>';k++;continue}
@@ -753,7 +756,7 @@ function txtMarcado(qid,e,off){const mk=(S.notas[qid]&&S.notas[qid].mk)||{};cons
     let g='<span data-w="'+x.i+'">'+esc(x.w)+'</span>';let n=k+1;while(n+1<it.length&&it[n].s!=null&&it[n+1].w!=null&&it[n+1].m===x.m){g+=esc(it[n].s)+'<span data-w="'+it[n+1].i+'">'+esc(it[n+1].w)+'</span>';n+=2}
     out+='<span class="mk-'+x.m+'">'+g+'</span>';k=n}
   return out}
-function barraMk(qid){const a=S.mkt||'';const tem=S.notas[qid]&&S.notas[qid].mk;return '<div class="mkbar">'+MKT.map(([k,n])=>'<button class="mkb mkb-'+k+(a===k?' on':'')+'" data-mkt="'+k+'">'+n+'</button>').join('')+(tem?'<button class="mkb" data-mkclr="'+qid+'">Limpar</button>':'')+'</div>'+(!a?'<p class="sub" style="margin:4px 0 0">Dica: com nenhuma ferramenta escolhida, dois toques numa palavra mostram as páginas do Livro da SBR onde ler sobre ela.</p>':'')+(a?'<p class="note" style="margin:4px 0 0">Toque numa palavra para marcar; dois toques marcam o trecho até a vírgula ou o ponto. Também dá para selecionar um trecho com o dedo e tocar na ferramenta.</p>':'')}
+function barraMk(qid,mini){const a=S.mkt||'';if(mini)return '<div class="mkbar">'+MKT.map(([k,n])=>'<button class="mkb mkb-'+k+(a===k?' on':'')+'" data-mkt="'+k+'">'+n+'</button>').join('')+'</div>';const tem=S.notas[qid]&&S.notas[qid].mk;return '<div class="mkbar">'+MKT.map(([k,n])=>'<button class="mkb mkb-'+k+(a===k?' on':'')+'" data-mkt="'+k+'">'+n+'</button>').join('')+(tem?'<button class="mkb" data-mkclr="'+qid+'">Limpar</button>':'')+'</div>'+(!a?'<p class="sub" style="margin:4px 0 0">Dica: com nenhuma ferramenta escolhida, dois toques numa palavra mostram as páginas do Livro da SBR onde ler sobre ela.</p>':'')+(a?'<p class="note" style="margin:4px 0 0">Toque numa palavra para marcar; dois toques marcam o trecho até a vírgula ou o ponto. Também dá para selecionar um trecho com o dedo e tocar na ferramenta.</p>':'')}
 function listaDots(s){const c=S.cur;if(c&&c.lim){const o=(c.ord||[]).slice();const pend=s.fim?[]:Array(Math.max(0,c.lim-o.length)).fill(null);return o.concat(pend)}return s.qids.slice()}
 function dots(s,atual,fim){const l=listaDots(s);if(l.length<2)return '';const cur=S.cur.mostra?S.cur.ultimo:proximaQ(s);
   return '<div class="qdots'+(fim?' fim':'')+'" aria-label="Questões da sessão">'+l.map((id,k)=>{const r=id&&s.resp[id];let cl='qd';
@@ -767,10 +770,10 @@ function vQ(){
   const tot=c.lim||s.qids.length,i=c.lim?Math.min(c.feitas+(mostra?0:1),tot):Object.keys(s.resp).length+(mostra?0:1);
   const tm=temaQ(q),orig=q.prova?'Prova SBR':'Inédita · '+GB(q.b).titulo,cab=q.prova?'('+q.prova+' - questão '+q.n+(q.an?' - anulada':'')+')':'(inédita)';
   const sesT=s.tipo==='rev'?'Revisão #'+(S.revs[s.rid]?.n||'')+' · ':s.tipo==='erros'?'Só as que errei · ':'';
-  let h='<div class="q-head"><button class="btn ghost" data-tab="hoje">Sair</button><span class="sub">'+(rv?'Revendo a '+(listaDots(s).indexOf(qid)+1)+'ª':i+' de '+tot)+'</span>'+estrela(qid)+'</div>'+dots(s,qid,!!(s.fim||c.rever||c.verRes))+'<p class="sub" style="margin:10px 0 0">'+tagT(tm)+' '+esc(sesT+orig)+(q.cap?' · cap. '+esc(q.cap):'')+'</p><p class="cab">'+esc(cab)+'</p>'+barraMk(qid)+'<div class="q-txt" data-qtx="'+qid+'">'+txtMarcado(qid,q.e)+'</div>';
+  let h='<div class="q-head"><button class="btn ghost" data-tab="hoje">Sair</button><span class="sub">'+(rv?'Revendo a '+(listaDots(s).indexOf(qid)+1)+'ª':i+' de '+tot)+'</span>'+estrela(qid)+'</div>'+dots(s,qid,!!(s.fim||c.rever||c.verRes))+'<p class="sub" style="margin:10px 0 0">'+tagT(tm)+' '+esc(sesT+orig)+(q.cap?' · cap. '+esc(q.cap):'')+'</p><p class="cab">'+esc(cab)+'</p>'+barraMk(qid)+(()=>{const sp=splitLab(q.e);return sp?'<div class="q-txt" data-qtx="'+qid+'">'+txtMarcado(qid,sp.a)+'</div><p class="sub qtabh">Exames do caso:</p>'+barraMk(qid,1)+'<div class="q-txt qlab" data-qtx="'+qid+'" data-qtj="e">'+txtMarcado(qid,sp.b,sp.n)+'</div>':'<div class="q-txt" data-qtx="'+qid+'">'+txtMarcado(qid,q.e)+'</div>'})();
   if(rv){const l=listaDots(s).filter(id=>id&&s.resp[id]),k=l.indexOf(qid);h+='<div class="row" style="justify-content:space-between;margin:6px 0">'+(l[k-1]?'<button class="btn sm" data-verir="'+esc(l[k-1])+'">‹ Anterior</button>':'<span></span>')+(l[k+1]?'<button class="btn sm" data-verir="'+esc(l[k+1])+'">Próxima ›</button>':'<span></span>')+'</div>'}
   if(rv&&c.rever)h+='<p class="note" style="margin:6px 0">Revendo uma sessão já feita: abrir de novo não conta como sessão nem entra na % de acerto.</p>';
-  if(q.img&&q.img.length)h+=q.img.map((u,j)=>{const a=q.qi&&q.qi[j];return '<img class="qimg" src="'+esc(u)+'" alt="Imagem da questão" loading="lazy">'+(a&&a.x?'<p class="sub qtabh">Os exames desta imagem em texto, para você grifar:</p><div class="q-txt qtab" data-qtx="'+qid+'" data-qtj="'+j+'">'+txtMarcado(qid,a.x,qtxOff(j))+'</div>':'')}).join('');
+  if(q.img&&q.img.length)h+=q.img.map((u,j)=>{const a=q.qi&&q.qi[j];return '<img class="qimg" src="'+esc(u)+'" alt="Imagem da questão" loading="lazy">'+(a&&a.x?'<p class="sub qtabh">Os exames desta imagem em texto, para você grifar:</p>'+barraMk(qid,1)+'<div class="q-txt qtab" data-qtx="'+qid+'" data-qtj="'+j+'">'+txtMarcado(qid,a.x,qtxOff(j,qid))+'</div>':'')}).join('');
   if(q.nota)h+='<p class="note">'+esc(q.nota)+'</p>';
   q.o.forEach((o,k)=>{let cl='alt';if(mostra){if(q.an){if(k===s.resp[qid].a)cl+=' sel'}else if(k===q.g)cl+=' cert';else if(k===s.resp[qid].a)cl+=' err'}else{if(c.sel===k)cl+=' sel';if(c.cut[k])cl+=' cut'}
     h+='<button class="'+cl+'" data-alt="'+k+'" '+(mostra?'disabled':'')+'><b>'+L[k]+'</b><span>'+esc(o)+'</span></button>'});
@@ -871,8 +874,8 @@ function notaCaso(c,r){let p=0;c.lam.forEach((l,li)=>l.pq.forEach((q,qi)=>q.esp.
 /* ---------- eventos ---------- */
 function aplicaMk(qid,idx,tool){const n={...(S.notas[qid]||{})};const mk={...(n.mk||{})};
   const todos=idx.every(i=>mk[i]===tool);idx.forEach(i=>{if(tool==='x'||todos)delete mk[i];else mk[i]=tool});n.mk=mk;n.d=hoje();salvaNota(qid,n);
-  document.querySelectorAll('[data-qtx="'+qid+'"]').forEach(box=>{const j=box.dataset.qtj;box.innerHTML=txtMarcado(qid,qtxTexto(qid,j),qtxOff(j))});
-  const bar=document.querySelector('.mkbar');if(bar)bar.outerHTML=barraMk(qid).split('</div>')[0]+'</div>'}
+  document.querySelectorAll('[data-qtx="'+qid+'"]').forEach(box=>{const j=box.dataset.qtj;box.innerHTML=txtMarcado(qid,qtxTexto(qid,j),qtxOff(j,qid))});
+  document.querySelectorAll('.mkbar').forEach(bar=>{bar.outerHTML=barraMk(qid).split('</div>')[0]+'</div>'})}
 function trecho(box,i){const ws=[...box.querySelectorAll('[data-w]')];const p=Math.max(0,ws.findIndex(w=>Number(w.dataset.w)===i));const fim=w=>/[.;:!?,]$/.test(w.textContent);let a=p,b=p;while(a>0&&!fim(ws[a-1]))a--;while(b<ws.length-1&&!fim(ws[b]))b++;const r=[];for(let k=a;k<=b;k++)r.push(Number(ws[k].dataset.w));return r}
 let mkTimer=null,mkUlt=null,mkSel=null,fTimer=null;
 function fBox(el){return el.closest('.fz')||el.closest('figure')}
@@ -1178,7 +1181,7 @@ function regAcesso(db,uid,liberado){if(S.dono)return;try{const id=new Date().toI
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
-  try{const r=await fetch('banco.json?v=1798598517');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
+  try{const r=await fetch('banco.json?v=1798629918');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
   S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
   const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},15000);
   if(typeof addEventListener==='function')addEventListener('online',()=>{if(S.offline&&S.loaded){S.offline=false;render()}});
