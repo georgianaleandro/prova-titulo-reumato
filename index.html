@@ -415,7 +415,7 @@ function nav(){$('#tabs').innerHTML=TABS.map(([k,n])=>'<button data-tab="'+k+'" 
 const tagT=t=>'<span class="tag" style="background:'+TEMAS[t].c+'">'+esc(TEMAS[t].n)+'</span>';
 
 function render(){
-  if(S.bloq){$('#tabs').innerHTML='';return telaAcesso()}
+  if(S.bloq){$('#tabs').innerHTML='';telaAcesso();setTimeout(gChecar,0);return}
   nav();setTimeout(gChecar,0);const a=$('#app');
   if(!S.banco){a.innerHTML='<p class="sub">Carregando o banco de questões…</p>';return}
   memo={};a.classList?.toggle('larga',S.tab==='hoje');
@@ -649,7 +649,8 @@ function cardMarcas(){const ns=Object.entries(S.notas).filter(([q])=>S.Q[q]);con
 const G={on:false,i:0,mk:{},tool:'g',vas:false,sel:null,flip:false,esp:false,chk:{},pct:null,droga:null,q:'',visto:false};
 const gForcado=()=>{try{return new URLSearchParams(location.search).has('guia')}catch(x){return false}};
 const GUIA_ATIVO=true; // liga quando o dono aprovar
-function gDeve(){if(G.visto)return false;if(gForcado())return true;return !!(GUIA_ATIVO&&S.loaded&&!S.bloq&&!S.dono&&S.cfg&&!S.cfg.guia)}
+function gLk(){return 'guia_visto_'+String(S.email||'').toLowerCase()}
+function gDeve(){if(G.visto)return false;if(gForcado())return true;let ls=false;try{ls=!!localStorage.getItem(gLk())}catch(x){}if(!GUIA_ATIVO||ls||!S.banco||S.dono)return false;if(S.bloq)return true;return !!(S.loaded&&S.cfg&&!S.cfg.guia)}
 const GMK=[['g','Grifo'],['s','Sublinhar'],['c','Circular'],['x','Borracha']];
 const GTX='Mulher de 34 anos com artrite de mãos há 4 meses, rigidez matinal de 90 minutos, FR 80 UI/mL e anti-CCP 210 U/mL.';
 function gTexto(){const ws=GTX.split(' ');return ws.map((w,i)=>{const m=G.mk[i];return '<span data-gw="'+i+'"'+(m?' class="mk-'+m+'"':'')+'>'+esc(w)+'</span>'}).join(' ')}
@@ -660,7 +661,7 @@ function gVia(){const on=G.droga?GDROGA[G.droga][1]:null;const y={cit:14,rec:30,
   return '<svg viewBox="0 0 100 100" class="gvia" role="img" aria-label="Via da IL-6 até o núcleo"><rect x="4" y="22" width="92" height="74" rx="6" class="gcel"/><text x="8" y="27" class="gvt2">célula</text>'+[['cit',14],['rec',30],['jak',48],['stat',66]].map(([k,yy])=>'<path d="M50 '+(yy+6)+'V'+(yy+12)+'" class="gseta"/>').join('')+box('cit','IL-6',35,30,'gc1')+box('rec','receptor',30,40,'gc2')+box('jak','JAK',35,30,'gc3')+box('stat','STAT-P',33,34,'gc4')+'<rect x="20" y="78" width="60" height="16" rx="8" class="gnuc"/>'+box('nuc','núcleo: genes',25,50,'gc5')+'</svg>'}
 function gPasso(i){const B=S.banco||{};const rx=(B.rx||{}).sacroiliite_ny||Object.values(B.rx||{}).find(e=>e.a&&e.a.s&&e.a.s.length>1);const fc=((B.fc||{}).cards||[]).find(c=>c.id==='omb_impacto')||((B.fc||{}).cards||[])[0];const P=B.pratica||{};const cs=(P.casos||[])[0],es=(P.estacoes||[])[0];
   const pass=[
-  ['Bem-vindo(a)!','Um tour rápido: cada tela mostra uma função para você tocar e testar.','<p class="gbig">Provas da SBR de 2002 a 2026 (prioridade para 2024 a 2026), questões inéditas no estilo das provas recentes e revisões no ritmo do seu acerto. Tudo salvo na sua conta Google.</p>'],
+  ['Bem-vindo(a)!',(S.bloq?'Enquanto seu acesso não é liberado, veja o que o app faz. ':'')+'Um tour rápido: cada tela mostra uma função para você tocar e testar.','<p class="gbig">Provas da SBR de 2002 a 2026 (prioridade para 2024 a 2026), questões inéditas no estilo das provas recentes e revisões no ritmo do seu acerto. Tudo salvo na sua conta Google.</p>'],
   ['Questões comentadas','868 questões das provas da SBR de 2002 a 2026, todas comentadas. A prioridade são as provas de 2024 a 2026, que aparecem primeiro nas sessões, e as 909 inéditas seguem o estilo e os temas mais cobrados nesses três anos. Responda esta, da prova de 2023:',gQuestao()],
   ['Grife o que importa','Escolha a ferramenta e toque nas palavras. Dois toques marcam o trecho inteiro.',
    '<div class="mkbar">'+GMK.map(([k,n])=>'<button class="mkb mkb-'+k+(G.tool===k?' on':'')+'" data-gtool="'+k+'">'+n+'</button>').join('')+'</div><p class="q-txt" style="font-size:16px">'+gTexto()+'</p>'],
@@ -689,8 +690,8 @@ function gQuestao(){const q=S.Q&&S.Q['P2023-17'];if(!q)return '';const L='ABCDE'
 function gMtx(){const c=((S.banco.fc||{}).cards||[]).find(x=>x.id==='mec_mtx');if(!c)return '';return '<p><b>'+esc(c.f)+'</b></p>'+fcMol(c)}
 function gRes(){if(!G.q.trim())return '';try{return consBusca(G.q,'').slice(0,3).map(({e})=>'<div class="gcom"><span class="ctag">'+esc(e.c)+'</span> <b>'+esc(e.t)+'</b><br>'+esc(e.r)+'</div>').join('')||'<p class="sub">Nada encontrado.</p>'}catch(x){return ''}}
 function gDesenha(){const ps=gPasso();const n=ps.length;G.i=Math.max(0,Math.min(n-1,G.i));const[t,d,demo]=ps[G.i];let el=document.getElementById('guia');if(!el){el=document.createElement('div');el.id='guia';document.body.appendChild(el)}document.body.classList.add('gtrava');
-  el.innerHTML='<div class="gbox" role="dialog" aria-modal="true" aria-label="Apresentação do app"><div class="gdots">'+ps.map((_,k)=>'<span class="'+(k===G.i?'on':k<G.i?'ja':'')+'"></span>').join('')+'</div><p class="sub" style="margin:4px 0 0">'+(G.i+1)+' de '+n+'</p><h2>'+esc(t)+'</h2><p>'+esc(d)+'</p>'+(demo?'<div class="gdemo">'+demo+'</div>':'')+'<div class="row gnav">'+(G.i>0?'<button class="btn ghost" data-gnav="-1">Voltar</button>':'<span></span>')+'<button class="btn pri" data-gnav="'+(G.i===n-1?'fim':'1')+'">'+(G.i===n-1?'Começar a estudar':'Próximo')+'</button></div></div>'}
-function gFim(){G.on=false;G.visto=true;fParar();S.cfg={...(S.cfg||{}),guia:hoje()};try{if(S.uid||NOSITE)salvaCfg()}catch(x){}const el=document.getElementById('guia');if(el)el.remove();document.body.classList.remove('gtrava');try{if(gForcado())history.replaceState(null,'',location.pathname)}catch(x){}render()}
+  el.innerHTML='<div class="gbox" role="dialog" aria-modal="true" aria-label="Apresentação do app"><div class="gdots">'+ps.map((_,k)=>'<span class="'+(k===G.i?'on':k<G.i?'ja':'')+'"></span>').join('')+'</div><p class="sub" style="margin:4px 0 0">'+(G.i+1)+' de '+n+'</p><h2>'+esc(t)+'</h2><p>'+esc(d)+'</p>'+(demo?'<div class="gdemo">'+demo+'</div>':'')+'<div class="row gnav">'+(G.i>0?'<button class="btn ghost" data-gnav="-1">Voltar</button>':'<span></span>')+'<button class="btn pri" data-gnav="'+(G.i===n-1?'fim':'1')+'">'+(G.i===n-1?(S.bloq?'Voltar ao pedido de código':'Começar a estudar'):'Próximo')+'</button></div></div>'}
+function gFim(){G.on=false;G.visto=true;fParar();try{localStorage.setItem(gLk(),hoje())}catch(x){}if(!S.bloq){S.cfg={...(S.cfg||{}),guia:hoje()};try{if(S.uid||NOSITE)salvaCfg()}catch(x){}}const el=document.getElementById('guia');if(el)el.remove();document.body.classList.remove('gtrava');try{if(gForcado())history.replaceState(null,'',location.pathname)}catch(x){}render()}
 function gChecar(){if(!G.on&&gDeve()){G.on=true;G.i=0;gDesenha()}}
 let gTap=null;
 document.addEventListener('click',e=>{const g=document.getElementById('guia');if(!g||!g.contains(e.target))return;const t=e.target.closest('[data-gnav],[data-galt],[data-gtool],[data-gw],[data-gpal],[data-gv],[data-gdroga],[data-gflip],[data-gesp],[data-gchk],[data-gpct]');if(!t)return;const d=t.dataset;
@@ -1226,7 +1227,7 @@ async function entrarGoogle(){const p=new firebase.auth.GoogleAuthProvider();p.s
 function telaAcesso(){S.offline=false;const dono=String(window.DONO_EMAIL||'').trim();
   $('#app').innerHTML='<div class="card" style="padding:22px 18px"><h2>Acesso com código</h2><p class="sub" style="margin:8px 0 14px">Você entrou como '+esc(S.email)+'. Este app só abre para quem recebeu um código de acesso da responsável. O código vale só para este e-mail.</p>'+
   '<p class="sec">1. Peça o código</p><p class="sub">O botão abre seu e-mail com o pedido pronto para '+esc(dono)+' e deixa seu pedido registrado no app.</p><button class="btn pri" id="pedir">Pedir código de acesso</button><p class="note" id="pmsg"></p>'+
-  '<p class="sec" style="margin-top:16px">2. Já recebeu o código?</p><input id="codigo" placeholder="Código de 6 letras e números" style="font:inherit;font-size:18px;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);text-transform:uppercase;letter-spacing:.15em"><div class="row" style="margin-top:10px"><button class="btn pri" id="usarcod">Entrar com o código</button><button class="btn ghost" id="sair">Sair</button></div><p class="note" id="cmsg"></p></div>'}
+  '<p class="sec" style="margin-top:16px">2. Já recebeu o código?</p><input id="codigo" placeholder="Código de 6 letras e números" style="font:inherit;font-size:18px;width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);color:var(--ink);text-transform:uppercase;letter-spacing:.15em"><div class="row" style="margin-top:10px"><button class="btn pri" id="usarcod">Entrar com o código</button><button class="btn ghost" id="sair">Sair</button></div><p class="note" id="cmsg"></p>'+(typeof GUIA_ATIVO!=='undefined'&&GUIA_ATIVO?'<p class="sec" style="margin-top:16px">Enquanto espera</p><button class="btn ghost" data-guia="1">Ver como o app funciona</button>':'')+'</div>'}
 async function pedirAcesso(){const u=firebase.auth().currentUser;if(!u)return;const dono=String(window.DONO_EMAIL||'').trim();
   try{await firebase.firestore().doc('pedidos/'+u.uid).set({email:u.email,nome:u.displayName||'',quando:new Date().toISOString()});const m=$('#pmsg');if(m)m.textContent='Pedido registrado. Se o e-mail não abrir, mande uma mensagem para '+dono+' com o seu endereço de login.'}catch(e){console.warn(e)}
   location.href='mailto:'+dono+'?subject='+encodeURIComponent('Pedido de código de acesso ao app de questões')+'&body='+encodeURIComponent('Olá! Quero acesso ao app de questões da prova de título.\nMeu e-mail de login: '+u.email+'\nNome: '+(u.displayName||''))}
@@ -1275,7 +1276,7 @@ function regAcesso(db,uid,liberado){if(S.dono)return;try{const id=new Date().toI
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
-  try{const r=await fetch('banco.json?v=1798636854');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
+  try{const r=await fetch('banco.json?v=1798636944');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
   S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
   const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},15000);
   if(typeof addEventListener==='function')addEventListener('online',()=>{if(S.offline&&S.loaded){S.offline=false;render()}});
