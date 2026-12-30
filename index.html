@@ -144,6 +144,8 @@ nav.tabs button.on svg{background:color-mix(in srgb,var(--brand) 14%,transparent
 .fchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 2px;line-height:1.2}.fchip{border:1px solid var(--line);background:var(--card,#fff);border-radius:999px;padding:4px 10px;font:600 12.5px system-ui;color:inherit;cursor:pointer}.fchip.on{background:#fde68a;border-color:#f59e0b}.fchip.play{background:#eef2ff;border-color:#c7d2fe}
 .drli{all:unset;cursor:pointer;display:inline}.drl li .drli.on{background:#fde68a;border-radius:4px}
 .cbusca{width:100%;box-sizing:border-box;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);color:inherit}.cons summary{cursor:pointer;list-style:none}.cons summary::-webkit-details-marker{display:none}.cons{padding:10px 12px;margin:8px 0}.ctag{display:inline-block;font-size:11px;font-weight:800;background:#e0e7ff;color:#3730a3;border-radius:6px;padding:1px 6px}.cons mark{background:#fde68a;color:inherit;border-radius:3px}.tabs button{font-size:10.5px;letter-spacing:-.1px}
+#guia{position:fixed;inset:0;z-index:100;background:rgba(15,23,42,.55);display:flex;align-items:flex-end;justify-content:center}body.gtrava{overflow:hidden}.gbox{background:var(--card,#fff);color:inherit;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px 16px calc(14px + env(safe-area-inset-bottom));box-sizing:border-box}@media(min-width:700px){#guia{align-items:center}.gbox{border-radius:18px}}.gbox h2{margin:6px 0 4px}.gbox .gdemo,.gbox h2{animation:gentra .35s ease-out}@keyframes gentra{from{opacity:0;transform:translateY(8px)}}.gbig{font-size:17px;line-height:1.45;margin:0}.gdots{display:flex;gap:4px;flex-wrap:wrap}.gdots span{width:9px;height:9px;border-radius:9px;background:var(--line)}.gdots span.ja{background:#93c5fd}.gdots span.on{background:var(--brand,#2563eb);width:22px}.gdemo{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0;background:var(--bg,#f8fafc)}.gnav{justify-content:space-between;position:sticky;bottom:-14px;background:var(--card,#fff);padding:8px 0 0}.galt{display:block;width:100%;text-align:left;margin:6px 0;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card,#fff);color:inherit;font:inherit}.galt.ok{border-color:#16a34a;background:#dcfce7}.galt.bad{border-color:#dc2626;background:#fee2e2}.gcom{font-size:14px;margin:6px 0}.gpal{text-decoration:underline dotted;cursor:pointer;user-select:none}.gfc{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card,#fff);cursor:pointer}.gfc.on{border-color:#2563eb}.gchk{display:block;margin:6px 0;font-size:14px}.gtxt{width:100%;min-height:70px;box-sizing:border-box;font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px}.gbar{position:relative;height:26px;border-radius:8px;background:var(--line);margin:6px 0;overflow:hidden}.gbar span{position:absolute;left:0;top:0;bottom:0;background:#22c55e}.gbar b{position:relative;padding-left:8px;line-height:26px;font-size:13px}
+.gvia{width:100%;max-width:340px;display:block;margin:0 auto}.gcel{fill:#eff6ff;stroke:#93c5fd;stroke-width:.6}.gnuc{fill:#ede9fe;stroke:#a78bfa;stroke-width:.6}.gvt{font:600 4.2px system-ui;fill:#0f172a;pointer-events:none}.gvt2{font:3.2px system-ui;fill:#64748b}.gvx{font:700 7px system-ui;fill:#dc2626}.gseta{stroke:#64748b;stroke-width:.8}.gv{cursor:pointer}.gv rect{stroke:#334155;stroke-width:.4;transition:all .2s}.gc1{fill:#fde68a}.gc2{fill:#bfdbfe}.gc3{fill:#bbf7d0}.gc4{fill:#fecaca}.gc5{fill:#ddd6fe}.gv.sel rect{stroke:#2563eb;stroke-width:1.2}.gv.blq rect{stroke:#dc2626;stroke-width:1.4;animation:fpulso 1s infinite}
 .qtab{white-space:pre-line;font-size:14.5px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:4px 0 10px}.qtabh{margin:6px 0 2px}.exl{margin:2px 0;padding-left:18px;font-size:13.5px}.exl li{margin:3px 0}
 .rxalvo{font-size:13px;margin:6px 0 0}.rxfalha{font-size:13px;color:#4a5568}
 .fig{margin:12px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px}.fig img{display:block;max-width:100%;margin:0 auto;border-radius:8px}.fig figcaption{font-size:12px;color:#4a5568;margin-top:8px;line-height:1.4}
@@ -414,7 +416,7 @@ const tagT=t=>'<span class="tag" style="background:'+TEMAS[t].c+'">'+esc(TEMAS[t
 
 function render(){
   if(S.bloq){$('#tabs').innerHTML='';return telaAcesso()}
-  nav();const a=$('#app');
+  nav();setTimeout(gChecar,0);const a=$('#app');
   if(!S.banco){a.innerHTML='<p class="sub">Carregando o banco de questões…</p>';return}
   memo={};a.classList?.toggle('larga',S.tab==='hoje');
   const f={mapa:vMapa,hoje:vInicio,plano:vHoje,quest:vQuest,rev:vRev,prat:vPrat,des:vDes,q:vQ,res:vRes,cfg:vCfg,caso:vCaso,est:vEst,fc:vFc,fcs:vFcs,cons:vCons}[S.tab]||vHoje;
@@ -643,6 +645,66 @@ function cardMarcas(){const ns=Object.entries(S.notas).filter(([q])=>S.Q[q]);con
     else{h+='<button class="btn pri" style="margin-top:8px" data-go="marcadas" data-f="'+fl+'">Fazer estas '+lst.length+' questões</button>';
       h+=lst.slice(0,40).map(([qid,n])=>{const q=S.Q[qid];const cab=q.prova?q.prova+' · questão '+q.n:'Inédita';return '<div class="li"><div class="grow">'+tagT(temaQ(q))+' <b>'+esc(cab)+'</b> '+(n.fav?'★':'')+'<div class="sub">'+esc(q.t||'')+'</div>'+(n.txt?'<p class="nt">'+esc(n.txt)+'</p>':'')+'</div><button class="btn" data-go="uma" data-q="'+qid+'">Abrir</button></div>'}).join('')+(lst.length>40?'<p class="sub">E mais '+(lst.length-40)+'.</p>':'')}}
   return h+'</div>'}
+/* ---------- guia de boas-vindas (primeira entrada; não fecha nem pula) ---------- */
+const G={on:false,i:0,mk:{},tool:'g',vas:false,sel:null,flip:false,esp:false,chk:{},pct:null,droga:null,q:'',visto:false};
+const gForcado=()=>{try{return new URLSearchParams(location.search).has('guia')}catch(x){return false}};
+const GUIA_ATIVO=false; // liga quando o dono aprovar
+function gDeve(){if(G.visto)return false;if(gForcado())return true;return !!(GUIA_ATIVO&&S.loaded&&!S.bloq&&!S.dono&&S.cfg&&!S.cfg.guia)}
+const GMK=[['g','Grifo'],['s','Sublinhar'],['c','Circular'],['x','Borracha']];
+const GTX='Mulher de 34 anos com artrite de mãos há 4 meses, rigidez matinal de 90 minutos, FR 80 UI/mL e anti-CCP 210 U/mL.';
+function gTexto(){const ws=GTX.split(' ');return ws.map((w,i)=>{const m=G.mk[i];return '<span data-gw="'+i+'"'+(m?' class="mk-'+m+'"':'')+'>'+esc(w)+'</span>'}).join(' ')}
+const GVIA=[['cit','IL-6 (citocina)'],['rec','Receptor da IL-6'],['jak','JAK'],['stat','STAT (fosforilado)'],['nuc','Núcleo: genes da inflamação']];
+const GDROGA={toci:['Tocilizumabe e sarilumabe','rec','Bloqueiam o receptor da IL-6: o sinal nem entra na célula. A PCR cai e pode esconder infecção.'],tofa:['Tofacitinibe','jak','Inibe JAK1 e JAK3 dentro da célula: várias citocinas perdem o efeito ao mesmo tempo.'],bari:['Baricitinibe','jak','Inibe JAK1 e JAK2: além da IL-6, atinge citocinas que usam JAK2 (cuidado com anemia e plaquetas).'],upa:['Upadacitinibe','jak','Inibe principalmente JAK1.']};
+function gVia(){const on=G.droga?GDROGA[G.droga][1]:null;const y={cit:14,rec:30,jak:48,stat:66,nuc:86};
+  const box=(k,t,x,w,cls)=>'<g class="gv'+(G.vas===k?' sel':'')+(on===k?' blq':'')+'" data-gv="'+k+'"><rect x="'+x+'" y="'+(y[k]-6)+'" width="'+w+'" height="12" rx="3" class="'+cls+'"/><text x="'+(x+w/2)+'" y="'+(y[k]+1.6)+'" text-anchor="middle" class="gvt">'+esc(t)+'</text>'+(on===k?'<text x="'+(x+w+3)+'" y="'+(y[k]+2)+'" class="gvx">✕</text>':'')+'</g>';
+  return '<svg viewBox="0 0 100 100" class="gvia" role="img" aria-label="Via da IL-6 até o núcleo"><rect x="4" y="22" width="92" height="74" rx="6" class="gcel"/><text x="8" y="27" class="gvt2">célula</text>'+[['cit',14],['rec',30],['jak',48],['stat',66]].map(([k,yy])=>'<path d="M50 '+(yy+6)+'V'+(yy+12)+'" class="gseta"/>').join('')+box('cit','IL-6',35,30,'gc1')+box('rec','receptor',30,40,'gc2')+box('jak','JAK',35,30,'gc3')+box('stat','STAT-P',33,34,'gc4')+'<rect x="20" y="78" width="60" height="16" rx="8" class="gnuc"/>'+box('nuc','núcleo: genes',25,50,'gc5')+'</svg>'}
+function gPasso(i){const B=S.banco||{};const rx=(B.rx||{}).sacroiliite_ny||Object.values(B.rx||{}).find(e=>e.a&&e.a.s&&e.a.s.length>1);const fc=((B.fc||{}).cards||[]).find(c=>c.id==='omb_impacto')||((B.fc||{}).cards||[])[0];const P=B.pratica||{};const cs=(P.casos||[])[0],es=(P.estacoes||[])[0];
+  const pass=[
+  ['Bem-vindo(a)!','Um tour rápido: cada tela mostra uma função para você tocar e testar.','<p class="gbig">Provas da SBR de 2002 a 2026, questões inéditas e revisões no ritmo do seu acerto. Tudo salvo na sua conta Google.</p>'],
+  ['Questões comentadas','868 questões de provas e 909 inéditas. Responda o exemplo:',
+   '<p class="cab">(2023 - questão 17)</p><p>Capilaroscopia com capilares gigantes, micro-hemorragias e perda capilar moderada. Qual o padrão?</p>'+[['Padrão normal','Errada. Capilares normais são finos e regulares, sem gigantes nem hemorragias.'],['Padrão esclerodérmico ativo','Certa. Capilares gigantes com micro-hemorragias e perda moderada definem a fase ativa.'],['Padrão inespecífico','Errada. Gigantes e hemorragias juntos não são achado inespecífico.']].map(([o,c],k)=>'<button class="galt'+(G.sel===k?(k===1?' ok':' bad'):'')+'" data-galt="'+k+'">'+'ABC'[k]+') '+esc(o)+'</button>'+(G.sel===k?'<p class="gcom">'+esc(c)+'</p>':'')).join('')+'<p class="sub">No app, toda alternativa tem comentário, pegadinha e página do livro.</p>'],
+  ['Grife o que importa','Escolha a ferramenta e toque nas palavras. Dois toques marcam o trecho inteiro.',
+   '<div class="mkbar">'+GMK.map(([k,n])=>'<button class="mkb mkb-'+k+(G.tool===k?' on':'')+'" data-gtool="'+k+'">'+n+'</button>').join('')+'</div><p class="q-txt" style="font-size:16px">'+gTexto()+'</p>'],
+  ['Onde ler no livro','Sem ferramenta escolhida, toque duas vezes numa palavra:',
+   '<p class="q-txt" style="font-size:17px">'+['sindesmófito','condrocalcinose','esclerodactilia'].map(w=>'<span class="gpal" data-gpal="'+w+'">'+w+'</span>').join(' · ')+'</p><div id="gpag" class="gcom" style="min-height:24px">'+(G.pag||'')+'</div>'],
+  ['Imagens com setas','Toque num rótulo para acender só aquele achado:',rx&&rx.a?figAberta(rx.a):''],
+  ['Onde dói','Toque numa estrutura para ver a área dela:',B.dr?mapaReg('joelho_medial',null):''],
+  ['Onde cada remédio age','Toque num remédio para ver onde ele corta o sinal:',
+   gVia()+'<div class="fchips">'+Object.entries(GDROGA).map(([k,[n]])=>'<button class="fchip'+(G.droga===k?' on':'')+'" data-gdroga="'+k+'">'+esc(n)+'</button>').join('')+'</div><p class="gcom">'+(G.droga?esc(GDROGA[G.droga][2]):G.vas?esc((GVIA.find(x=>x[0]===G.vas)||[])[1]||''):'A IL-6 se liga ao receptor, ativa a JAK, que fosforila a STAT; a STAT entra no núcleo e liga genes da inflamação.')+'</p>'],
+  ['Flashcards de exame físico','Tente lembrar e toque no cartão para virar:',
+   fc?'<div class="gfc'+(G.flip?' on':'')+'" data-gflip="1">'+(G.flip?'<ul class="exl">'+(fc.v||[]).slice(0,4).map(t=>'<li>'+esc(String(t).replace(/^•\s*/,''))+'</li>').join('')+'</ul><p class="sub">Você marca se lembrou, e o cartão volta no tempo certo.</p>':'<b>'+esc(fc.f)+'</b><p class="sub">Toque para ver a resposta</p>')+'</div>':''],
+  ['Estações de exame físico','Como na prova prática. Abra o espelho e confira:',
+   es?'<div class="gfc"><b>'+esc(es.titulo)+'</b><p>'+esc(es.cen)+'</p><ul class="exl">'+es.cmd.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul><button class="btn" data-gesp="1">'+(G.esp?'Esconder espelho':'Ver espelho')+'</button>'+(G.esp?es.esp.map((x,k)=>'<label class="gchk"><input type="checkbox" data-gchk="'+k+'"'+(G.chk[k]?' checked':'')+'> '+esc(x.i)+' <span class="sub">('+String(x.pts).replace('.',',')+')</span></label>').join(''):'')+'</div>':''],
+  ['Casos clínicos discursivos','Escreva como no dia 12/04 e depois corrija pelo espelho:',
+   cs?'<div class="gfc"><b>'+esc(cs.titulo)+'</b><p style="white-space:pre-line">'+esc(cs.lam[0].txt.split('\n').slice(0,2).join('\n'))+'</p><p><b>'+esc(cs.lam[0].pq[0].p)+'</b> <span class="sub">('+cs.lam[0].pq[0].pts+' pontos)</span></p><textarea class="gtxt" placeholder="Escreva aqui como na prova…"></textarea></div>':''],
+  ['Revisões no seu ritmo','Quanto mais você erra, mais cedo o tema volta. Toque num acerto:',
+   '<div class="fchips">'+[[40,'Abaixo de 50%','O bloco volta já na semana seguinte, sem avançar.'],[55,'50 a 59%','A próxima revisão é antecipada.'],[70,'60 a 79%','Segue o intervalo normal: 1, 3, 6 e 11 semanas.'],[85,'80% ou mais','A revisão é adiada, porque você já domina.'],[100,'100%','Pula a próxima revisão.']].map(([v,n,t])=>'<button class="fchip'+(G.pct===v?' on':'')+'" data-gpct="'+v+'" data-gpctt="'+esc(t)+'">'+n+'</button>').join('')+'</div><p class="gcom">'+esc(G.pctt||'')+'</p><p class="sub">Na aba Hoje: verde feito, cinza a fazer, laranja atrasado.</p>'],
+  ['Consulta rápida','Anticorpos, valores de referência, citocinas, vias e exames. Pesquise:',
+   '<input class="cbusca" id="gbusca" type="search" placeholder="Ex.: anti-Ro, IL-6, PINE" value="'+esc(G.q)+'" autocomplete="off"><div id="gres">'+gRes()+'</div>'],
+  ['Seu desempenho','Acerto por tema, com meta que sobe até 85% em março. Pronto para começar? O guia fica em Ajustes.',
+   '<div class="gbar"><span style="width:72%"></span><b>Colagenoses 72%</b></div><div class="gbar"><span style="width:58%;background:#f59e0b"></span><b>Vasculites 58%</b></div><div class="gbar"><span style="width:81%"></span><b>Artrite reumatoide 81%</b></div>']];
+  return pass}
+function gRes(){if(!G.q.trim())return '';try{return consBusca(G.q,'').slice(0,3).map(({e})=>'<div class="gcom"><span class="ctag">'+esc(e.c)+'</span> <b>'+esc(e.t)+'</b><br>'+esc(e.r)+'</div>').join('')||'<p class="sub">Nada encontrado.</p>'}catch(x){return ''}}
+function gDesenha(){const ps=gPasso();const n=ps.length;G.i=Math.max(0,Math.min(n-1,G.i));const[t,d,demo]=ps[G.i];let el=document.getElementById('guia');if(!el){el=document.createElement('div');el.id='guia';document.body.appendChild(el)}document.body.classList.add('gtrava');
+  el.innerHTML='<div class="gbox" role="dialog" aria-modal="true" aria-label="Apresentação do app"><div class="gdots">'+ps.map((_,k)=>'<span class="'+(k===G.i?'on':k<G.i?'ja':'')+'"></span>').join('')+'</div><p class="sub" style="margin:4px 0 0">'+(G.i+1)+' de '+n+'</p><h2>'+esc(t)+'</h2><p>'+esc(d)+'</p>'+(demo?'<div class="gdemo">'+demo+'</div>':'')+'<div class="row gnav">'+(G.i>0?'<button class="btn ghost" data-gnav="-1">Voltar</button>':'<span></span>')+'<button class="btn pri" data-gnav="'+(G.i===n-1?'fim':'1')+'">'+(G.i===n-1?'Começar a estudar':'Próximo')+'</button></div></div>'}
+function gFim(){G.on=false;G.visto=true;fParar();S.cfg={...(S.cfg||{}),guia:hoje()};try{if(S.uid||NOSITE)salvaCfg()}catch(x){}const el=document.getElementById('guia');if(el)el.remove();document.body.classList.remove('gtrava');try{if(gForcado())history.replaceState(null,'',location.pathname)}catch(x){}render()}
+function gChecar(){if(!G.on&&gDeve()){G.on=true;G.i=0;gDesenha()}}
+let gTap=null;
+document.addEventListener('click',e=>{const g=document.getElementById('guia');if(!g||!g.contains(e.target))return;const t=e.target.closest('[data-gnav],[data-galt],[data-gtool],[data-gw],[data-gpal],[data-gv],[data-gdroga],[data-gflip],[data-gesp],[data-gchk],[data-gpct]');if(!t)return;const d=t.dataset;
+  if(d.gnav){fParar();if(d.gnav==='fim')return gFim();G.i+=Number(d.gnav);gDesenha();g.scrollTop=0;const b=g.querySelector('.gbox');if(b)b.scrollTop=0;return}
+  if(d.galt!=null){G.sel=Number(d.galt);return gDesenha()}
+  if(d.gtool){G.tool=d.gtool;return gDesenha()}
+  if(d.gw!=null){const i=Number(d.gw),now=Date.now();if(gTap&&gTap.i===i&&now-gTap.t<350){gTap=null;const ws=GTX.split(' ');let a=i,b=i;while(a>0&&!/[.,;]$/.test(ws[a-1]))a--;while(b<ws.length-1&&!/[.,;]$/.test(ws[b]))b++;for(let k=a;k<=b;k++){if(G.tool==='x')delete G.mk[k];else G.mk[k]=G.tool}}else{gTap={i,t:now};if(G.tool==='x')delete G.mk[i];else G.mk[i]=G.mk[i]===G.tool?undefined:G.tool}return gDesenha()}
+  if(d.gpal){const now=Date.now(),w=d.gpal;if(gTap&&gTap.w===w&&now-gTap.t<400){gTap=null;G.pag='Procurando…';gDesenha();lidx().then(()=>{const r=buscaB(w);const pg=(r.res||[]).slice(0,6).map(x=>x.p);G.pag=pg.length?'"'+w+'" aparece no Livro da SBR nas páginas '+pg.join(', ')+'. No app, a lista abre com o capítulo de cada página.':'Não achei essa palavra no índice do livro.';if(G.on&&G.i===3)gDesenha()}).catch(()=>{G.pag='O índice do livro não carregou agora.';if(G.on)gDesenha()})}else gTap={w,t:now};return}
+  if(d.gv){G.vas=d.gv;G.droga=null;return gDesenha()}
+  if(d.gdroga){G.droga=G.droga===d.gdroga?null:d.gdroga;G.vas=false;return gDesenha()}
+  if(d.gflip){G.flip=!G.flip;return gDesenha()}
+  if(d.gesp){G.esp=!G.esp;return gDesenha()}
+  if(d.gchk!=null){G.chk[d.gchk]=t.checked;return}
+  if(d.gpct){G.pct=Number(d.gpct);G.pctt=d.gpctt;return gDesenha()}
+});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='gbusca'){G.q=e.target.value;const r=document.getElementById('gres');if(r)r.innerHTML=gRes()}});
+
 /* ---------- consulta rápida ---------- */
 const normC=s=>normB(String(s||'').replace(/α/g,' alfa ').replace(/β/g,' beta ').replace(/γ/g,' gama ').replace(/κ/g,' kappa ').replace(/δ/g,' delta '));
 let CONS=null;
@@ -850,7 +912,7 @@ function vDes(){
 
 function vCfg(){
   const pr=S.banco.blocos.filter(b=>b.pronto).length,nq=S.banco.q.filter(q=>!q.prova).length,np=S.banco.q.filter(q=>q.prova).length;
-  return '<h2 style="margin-top:8px">Ajustes</h2><div class="card"><h3>Quintas de janeiro</h3><p class="sub">Manhã de estudo nas quintas de janeiro. De fevereiro em diante, quinta volta a ser descanso.</p><select id="cq"><option value="alternar">Alternar colagenoses e não imune (padrão)</option><option value="COL">Só colagenoses</option><option value="NI">Só não imune</option><option value="descanso">Descanso (blocos extras vão para fevereiro)</option></select></div>'+
+  return '<h2 style="margin-top:8px">Ajustes</h2><div class="card"><h3>Apresentação do app</h3><button class="btn" data-guia="1">Ver o guia de novo</button></div><div class="card"><h3>Quintas de janeiro</h3><p class="sub">Manhã de estudo nas quintas de janeiro. De fevereiro em diante, quinta volta a ser descanso.</p><select id="cq"><option value="alternar">Alternar colagenoses e não imune (padrão)</option><option value="COL">Só colagenoses</option><option value="NI">Só não imune</option><option value="descanso">Descanso (blocos extras vão para fevereiro)</option></select></div>'+
   '<div class="card"><h3>Meta de acerto</h3><p>Hoje: <b>'+metaHoje()+'%</b>. A meta sobe aos poucos, de '+META_INI+'% no seu primeiro dia de questões até '+META_FIM+'% em 1º de março, e fica assim até a prova. Quando você fica muito abaixo, o app aumenta as questões do tema e, se ainda houver tempo, sugere ler a teoria do que você mais errou.</p></div>'+
   '<div class="card"><h3>Questões de prova por dia</h3><p class="sub">Tamanho da sessão do planejamento.</p><input type="number" id="cd" min="5" max="50" step="5" value="'+S.cfg.diaN+'"></div>'+
   '<div class="card"><h3>Questões por revisão</h3><input type="number" id="cr" min="5" max="20" value="'+S.cfg.revN+'"></div>'+
@@ -925,6 +987,7 @@ document.addEventListener('click',e=>{
   if(el.dataset.rlib){tirarAcesso(el.dataset.rlib);return}
   if(el.id==='figsave'){figSalvar();return}
   if(el.dataset.foco){fParar();fFoco(el,el.dataset.foco);return}
+  if(el.dataset.guia){G.on=true;G.visto=false;G.i=0;gDesenha();return}
   if(el.dataset.ccat!=null){S.cc=S.cc===el.dataset.ccat?'':el.dataset.ccat;render();return}
   if(el.dataset.fplay){if(fTimer){fParar();return}fPlay(el,el.dataset.fplay);return}
   if(el.dataset.fecha&&e.target===el){$('#mod').innerHTML='';return}
@@ -1205,7 +1268,7 @@ function regAcesso(db,uid,liberado){if(S.dono)return;try{const id=new Date().toI
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
-  try{const r=await fetch('banco.json?v=1798631945');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
+  try{const r=await fetch('banco.json?v=1798635168');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
   S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
   const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},15000);
   if(typeof addEventListener==='function')addEventListener('online',()=>{if(S.offline&&S.loaded){S.offline=false;render()}});
