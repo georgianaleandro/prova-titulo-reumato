@@ -648,7 +648,7 @@ function cardMarcas(){const ns=Object.entries(S.notas).filter(([q])=>S.Q[q]);con
 /* ---------- guia de boas-vindas (primeira entrada; não fecha nem pula) ---------- */
 const G={on:false,i:0,mk:{},tool:'g',vas:false,sel:null,flip:false,esp:false,chk:{},pct:null,droga:null,q:'',visto:false};
 const gForcado=()=>{try{return new URLSearchParams(location.search).has('guia')}catch(x){return false}};
-const GUIA_ATIVO=false; // liga quando o dono aprovar
+const GUIA_ATIVO=true; // liga quando o dono aprovar
 function gDeve(){if(G.visto)return false;if(gForcado())return true;return !!(GUIA_ATIVO&&S.loaded&&!S.bloq&&!S.dono&&S.cfg&&!S.cfg.guia)}
 const GMK=[['g','Grifo'],['s','Sublinhar'],['c','Circular'],['x','Borracha']];
 const GTX='Mulher de 34 anos com artrite de mãos há 4 meses, rigidez matinal de 90 minutos, FR 80 UI/mL e anti-CCP 210 U/mL.';
@@ -1275,7 +1275,7 @@ function regAcesso(db,uid,liberado){if(S.dono)return;try{const id=new Date().toI
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
-  try{const r=await fetch('banco.json?v=1798636663');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
+  try{const r=await fetch('banco.json?v=1798636854');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
   S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
   const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},15000);
   if(typeof addEventListener==='function')addEventListener('online',()=>{if(S.offline&&S.loaded){S.offline=false;render()}});
