@@ -660,8 +660,8 @@ function gVia(){const on=G.droga?GDROGA[G.droga][1]:null;const y={cit:14,rec:30,
   return '<svg viewBox="0 0 100 100" class="gvia" role="img" aria-label="Via da IL-6 até o núcleo"><rect x="4" y="22" width="92" height="74" rx="6" class="gcel"/><text x="8" y="27" class="gvt2">célula</text>'+[['cit',14],['rec',30],['jak',48],['stat',66]].map(([k,yy])=>'<path d="M50 '+(yy+6)+'V'+(yy+12)+'" class="gseta"/>').join('')+box('cit','IL-6',35,30,'gc1')+box('rec','receptor',30,40,'gc2')+box('jak','JAK',35,30,'gc3')+box('stat','STAT-P',33,34,'gc4')+'<rect x="20" y="78" width="60" height="16" rx="8" class="gnuc"/>'+box('nuc','núcleo: genes',25,50,'gc5')+'</svg>'}
 function gPasso(i){const B=S.banco||{};const rx=(B.rx||{}).sacroiliite_ny||Object.values(B.rx||{}).find(e=>e.a&&e.a.s&&e.a.s.length>1);const fc=((B.fc||{}).cards||[]).find(c=>c.id==='omb_impacto')||((B.fc||{}).cards||[])[0];const P=B.pratica||{};const cs=(P.casos||[])[0],es=(P.estacoes||[])[0];
   const pass=[
-  ['Bem-vindo(a)!','Um tour rápido: cada tela mostra uma função para você tocar e testar.','<p class="gbig">Provas da SBR de 2002 a 2026, questões inéditas e revisões no ritmo do seu acerto. Tudo salvo na sua conta Google.</p>'],
-  ['Questões comentadas','868 questões de provas e 909 inéditas. Responda esta, da prova de 2023:',gQuestao()],
+  ['Bem-vindo(a)!','Um tour rápido: cada tela mostra uma função para você tocar e testar.','<p class="gbig">Provas da SBR de 2002 a 2026 (prioridade para 2024 a 2026), questões inéditas no estilo das provas recentes e revisões no ritmo do seu acerto. Tudo salvo na sua conta Google.</p>'],
+  ['Questões comentadas','868 questões das provas da SBR de 2002 a 2026, todas comentadas. A prioridade são as provas de 2024 a 2026, que puxam primeiro nas sessões, e as 909 inéditas seguem o estilo e os temas mais cobrados nesses três anos. Responda esta, da prova de 2023:',gQuestao()],
   ['Grife o que importa','Escolha a ferramenta e toque nas palavras. Dois toques marcam o trecho inteiro.',
    '<div class="mkbar">'+GMK.map(([k,n])=>'<button class="mkb mkb-'+k+(G.tool===k?' on':'')+'" data-gtool="'+k+'">'+n+'</button>').join('')+'</div><p class="q-txt" style="font-size:16px">'+gTexto()+'</p>'],
   ['Onde ler no livro','Sem ferramenta escolhida, toque duas vezes numa palavra:',
@@ -1271,7 +1271,7 @@ function regAcesso(db,uid,liberado){if(S.dono)return;try{const id=new Date().toI
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
-  try{const r=await fetch('banco.json?v=1798635985');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
+  try{const r=await fetch('banco.json?v=1798636177');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
   S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
   const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},15000);
   if(typeof addEventListener==='function')addEventListener('online',()=>{if(S.offline&&S.loaded){S.offline=false;render()}});
