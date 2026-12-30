@@ -661,16 +661,14 @@ function gVia(){const on=G.droga?GDROGA[G.droga][1]:null;const y={cit:14,rec:30,
 function gPasso(i){const B=S.banco||{};const rx=(B.rx||{}).sacroiliite_ny||Object.values(B.rx||{}).find(e=>e.a&&e.a.s&&e.a.s.length>1);const fc=((B.fc||{}).cards||[]).find(c=>c.id==='omb_impacto')||((B.fc||{}).cards||[])[0];const P=B.pratica||{};const cs=(P.casos||[])[0],es=(P.estacoes||[])[0];
   const pass=[
   ['Bem-vindo(a)!','Um tour rápido: cada tela mostra uma função para você tocar e testar.','<p class="gbig">Provas da SBR de 2002 a 2026, questões inéditas e revisões no ritmo do seu acerto. Tudo salvo na sua conta Google.</p>'],
-  ['Questões comentadas','868 questões de provas e 909 inéditas. Responda o exemplo:',
-   '<p class="cab">Exemplo inspirado na prova de 2023, questão 17</p><p>Capilaroscopia com capilares gigantes, micro-hemorragias e perda capilar moderada. Qual o padrão?</p>'+[['Padrão normal','Errada. Capilares normais são finos e regulares, sem gigantes nem hemorragias.'],['Padrão esclerodérmico ativo','Certa. Capilares gigantes com micro-hemorragias e perda moderada definem a fase ativa.'],['Padrão inespecífico','Errada. Gigantes e hemorragias juntos não são achado inespecífico.']].map(([o,c],k)=>'<button class="galt'+(G.sel===k?(k===1?' ok':' bad'):'')+'" data-galt="'+k+'">'+'ABC'[k]+') '+esc(o)+'</button>'+(G.sel===k?'<p class="gcom">'+esc(c)+'</p>':'')).join('')+'<p class="sub">No app, toda alternativa tem comentário, pegadinha e página do livro.</p>'],
+  ['Questões comentadas','868 questões de provas e 909 inéditas. Responda esta, da prova de 2023:',gQuestao()],
   ['Grife o que importa','Escolha a ferramenta e toque nas palavras. Dois toques marcam o trecho inteiro.',
    '<div class="mkbar">'+GMK.map(([k,n])=>'<button class="mkb mkb-'+k+(G.tool===k?' on':'')+'" data-gtool="'+k+'">'+n+'</button>').join('')+'</div><p class="q-txt" style="font-size:16px">'+gTexto()+'</p>'],
   ['Onde ler no livro','Sem ferramenta escolhida, toque duas vezes numa palavra:',
    '<p class="q-txt" style="font-size:17px">'+['sindesmófito','condrocalcinose','esclerodactilia'].map(w=>'<button type="button" class="gpal" data-gpal="'+w+'">'+w+'</button>').join(' · ')+'</p><div id="gpag" class="gcom" style="min-height:24px">'+(G.pag||'')+'</div>'],
   ['Imagens com setas','Toque num rótulo para acender só aquele achado:',rx&&rx.a?figAberta(rx.a):''],
   ['Onde dói','Toque numa estrutura para ver a área dela:',B.dr?mapaReg('joelho_medial',null).replace(' Em laranja forte, a doença desta questão.','').replace(' Toque num nome para acender só a área dele.',''):''],
-  ['Onde cada remédio age','Toque num remédio para ver onde ele corta o sinal:',
-   gVia()+'<div class="fchips">'+Object.entries(GDROGA).map(([k,[n]])=>'<button class="fchip'+(G.droga===k?' on':'')+'" data-gdroga="'+k+'">'+esc(n)+'</button>').join('')+'</div><p class="gcom">'+(G.droga?esc(GDROGA[G.droga][2]):G.vas?esc((GVIA.find(x=>x[0]===G.vas)||[])[1]||''):'A IL-6 se liga ao receptor, ativa a JAK, que fosforila a STAT; a STAT entra no núcleo e liga genes da inflamação.')+'</p>'],
+  ['Onde cada remédio age','Cada remédio tem animação na célula, do sinal até o núcleo. Veja o metotrexato e use pausar e continuar:',gMtx()],
   ['Flashcards de exame físico','Tente lembrar e toque no cartão para virar:',
    fc?'<div class="gfc'+(G.flip?' on':'')+'" data-gflip="1">'+(G.flip?'<ul class="exl">'+(fc.v||[]).slice(0,4).map(t=>'<li>'+esc(String(t).replace(/^•\s*/,''))+'</li>').join('')+'</ul><p class="sub">Você marca se lembrou, e o cartão volta no tempo certo.</p>':'<b>'+esc(fc.f)+'</b><p class="sub">Toque para ver a resposta</p>')+'</div>':''],
   ['Estações de exame físico','Como na prova prática. Abra o espelho e confira:',
@@ -684,6 +682,11 @@ function gPasso(i){const B=S.banco||{};const rx=(B.rx||{}).sacroiliite_ny||Objec
   ['Seu desempenho','Acerto por tema, com meta que sobe até 85% em março. Pronto para começar? O guia fica em Ajustes.',
    '<div class="gbar"><span style="width:72%"></span><b>Colagenoses 72%</b></div><div class="gbar"><span style="width:58%;background:#f59e0b"></span><b>Vasculites 58%</b></div><div class="gbar"><span style="width:81%"></span><b>Artrite reumatoide 81%</b></div>']];
   return pass}
+function gQuestao(){const q=S.Q&&S.Q['P2023-17'];if(!q)return '';const L='ABCDE',r=G.sel;let x='<p class="cab">('+q.prova+' - questão '+q.n+')</p><p>'+esc(q.e)+'</p>'+(q.img||[]).map(u=>'<img class="qimg" src="'+esc(u)+'" alt="Imagem da questão">').join('');
+  x+=q.o.map((o,k)=>'<button class="galt'+(r!=null?(k===q.g?' ok':k===r?' bad':''):'')+'" data-galt="'+k+'"'+(r!=null?' disabled':'')+'>'+L[k]+') '+esc(o)+'</button>').join('');
+  if(r==null)return x+'<p class="sub">Toque numa alternativa para ver o comentário completo.</p>';
+  x+='<div class="fb" style="margin-top:8px"><p><b>'+(r===q.g?'Acertou!':'Errou.')+' Gabarito: '+L[q.g]+'</b></p>'+q.oc.map((c,k)=>'<div class="oc'+(k===q.g?' ok':'')+(k===r&&k!==q.g?' sua':'')+'"><b>'+L[k]+' · '+(k===q.g?'Certa':'Errada')+(k===r?' (sua resposta)':'')+'</b><p>'+esc(c)+'</p></div>').join('')+'<p><span class="k">Conceito-chave:</span> '+esc(q.k)+'</p>'+(q.p?'<p><span class="pg">Pegadinha:</span> '+esc(q.p)+'</p>':'')+'<p class="sub">Fonte: '+esc(q.f)+'</p>'+refLivro(q)+blocoQi(q)+blocoEx(q)+'</div>';return x}
+function gMtx(){const c=((S.banco.fc||{}).cards||[]).find(x=>x.id==='mec_mtx');if(!c)return '';return '<p><b>'+esc(c.f)+'</b></p>'+fcMol(c)}
 function gRes(){if(!G.q.trim())return '';try{return consBusca(G.q,'').slice(0,3).map(({e})=>'<div class="gcom"><span class="ctag">'+esc(e.c)+'</span> <b>'+esc(e.t)+'</b><br>'+esc(e.r)+'</div>').join('')||'<p class="sub">Nada encontrado.</p>'}catch(x){return ''}}
 function gDesenha(){const ps=gPasso();const n=ps.length;G.i=Math.max(0,Math.min(n-1,G.i));const[t,d,demo]=ps[G.i];let el=document.getElementById('guia');if(!el){el=document.createElement('div');el.id='guia';document.body.appendChild(el)}document.body.classList.add('gtrava');
   el.innerHTML='<div class="gbox" role="dialog" aria-modal="true" aria-label="Apresentação do app"><div class="gdots">'+ps.map((_,k)=>'<span class="'+(k===G.i?'on':k<G.i?'ja':'')+'"></span>').join('')+'</div><p class="sub" style="margin:4px 0 0">'+(G.i+1)+' de '+n+'</p><h2>'+esc(t)+'</h2><p>'+esc(d)+'</p>'+(demo?'<div class="gdemo">'+demo+'</div>':'')+'<div class="row gnav">'+(G.i>0?'<button class="btn ghost" data-gnav="-1">Voltar</button>':'<span></span>')+'<button class="btn pri" data-gnav="'+(G.i===n-1?'fim':'1')+'">'+(G.i===n-1?'Começar a estudar':'Próximo')+'</button></div></div>'}
@@ -1268,7 +1271,7 @@ function regAcesso(db,uid,liberado){if(S.dono)return;try{const id=new Date().toI
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
-  try{const r=await fetch('banco.json?v=1798635473');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
+  try{const r=await fetch('banco.json?v=1798635879');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
   S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
   const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},15000);
   if(typeof addEventListener==='function')addEventListener('online',()=>{if(S.offline&&S.loaded){S.offline=false;render()}});
