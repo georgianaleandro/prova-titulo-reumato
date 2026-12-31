@@ -1031,6 +1031,8 @@ document.addEventListener('click',e=>{
   if(el.dataset.semp){semPainel=addD(semPainel,Number(el.dataset.semp));render();return}
   if(el.dataset.simok){S.cfg.sim1=true;salvaCfg();$('#mod').innerHTML='';render();return}
   if(el.dataset.fcv){S.fcs.aberto=true;render();return}
+  if(el.dataset.plk){S.plk=+el.dataset.plk;render();return}
+  if(el.dataset.plok){S.fcs.plOk=true;S.plk=undefined;render();scrollTo(0,0);return}
   if(el.dataset.fcg!=null){fcNota(Number(el.dataset.fcg));return}
   if(el.dataset.rem){const r=S.revs[el.dataset.rem];salvaRev({...r,st:'rem'});$('#mod').innerHTML='';render();return}
   if(el.dataset.impo){impOpcoes(el.dataset.impo);return}
@@ -1195,7 +1197,49 @@ const fcRefs=c=>{let h=fcMol(c)+fcVid(c);h+=fcFigs(c)+fcMan(c);if(c.pt){h+=NOSIT
 const EST_FC={e1:['omb_jobe','omb_infra_t','omb_patte','omb_lagRE'],e2:['mao_phalen','mao_carpo'],e3:['lom_fabere','lom_sacro','lom_schober'],e4:['joe_derrame','joe_mcmurray'],e5:['cnt_palp','mao_squeeze'],e6:['ent_sitios','ent_forca'],e7:['cer_spurling','cer_bakody','cer_c6'],e8:['pe_tibpost','pe_ponta'],e9:['cot_cozen','cot_mill','cot_maudsley'],e10:['qua_logroll','lom_fabere'],e11:['mao_finkel','mao_grind'],e12:['ger_mrc','ger_mmt8'],e13:['joe_lachman','joe_gavetas'],e14:['lom_lasegue','lom_raizes']};
 function estRefs(id){const cs=(EST_FC[id]||[]).map(k=>fcCards().find(c=>c.id===k)).filter(Boolean);if(!cs.length)return '';return '<div class="card"><h3>Veja as manobras</h3>'+cs.map(c=>'<div class="li"><div class="grow"><b>'+esc(c.f.split(':')[0])+'</b>'+(c.bk?'<div class="sub">Figura no livro: '+esc(c.bk)+'</div>':'')+'</div><a class="btn" target="_blank" rel="noopener" href="'+esc(ytUrl(c.yt))+'">Vídeo</a></div>').join('')+'<p class="note">O botão abre a busca do YouTube com o nome da manobra. Prefira vídeos de serviços de ortopedia ou reumatologia.</p></div>'}
 const fcVerso=c=>c.v.map(l=>{const m=l.match(/^(Execução|Positivo|Avalia):\s*(.*)$/);return '<p>'+(m?'<b>'+m[1]+':</b> '+esc(m[2]):esc(l))+'</p>'}).join('');
+const PLANOS=[
+ {t:'Posição anatômica',x:'Todos os graus partem da posição anatômica: em pé, olhando para a frente, braços ao lado do corpo e palmas viradas para a frente. Toque nas etapas para ver cada plano.'},
+ {t:'Plano coronal (frontal)',x:'Divide o corpo em frente e costas. Nele acontecem a abdução e a adução. "90° de abdução no plano coronal" é o braço levado para o lado, na linha do ombro.'},
+ {t:'Plano sagital',x:'Divide o corpo em lado direito e esquerdo. Nele acontecem a flexão e a extensão. "90° de flexão" (como no Hawkins) é o braço levado para a frente, na altura do ombro.'},
+ {t:'Plano da escápula',x:'Fica 30° à frente do plano coronal, na direção para onde a escápula aponta. Elevar o braço nele é o movimento mais natural do ombro. É a posição do Jobe e da elevação do Neer.'},
+ {t:'Plano transversal (axial)',x:'Divide o corpo em parte de cima e de baixo. Nele acontecem as rotações e a adução horizontal, como no teste de adução cruzada (braço a 90° levado para o outro lado).'}];
+function planosSvg(k){
+  const an=(a,x,y,b)=>'<animateTransform attributeName="transform" type="rotate" from="0 '+x+' '+y+'" to="'+a+' '+x+' '+y+'" begin="'+(b||0.4)+'s" dur="1.4s" fill="freeze"/>';
+  const lb=(x,y,s,c,a)=>'<text x="'+x+'" y="'+y+'" font-size="11" fill="'+(c||'#334')+'" text-anchor="'+(a||'middle')+'">'+s+'</text>';
+  const PL='fill="#2f80ed" fill-opacity=".16" stroke="#2f80ed" stroke-width="1.5"',PC='#2f80ed',AR='#d63b2f';
+  const pele='fill="#f3f4f7" stroke="#333" stroke-width="1.6"';
+  const frente=(arm)=>'<circle cx="85" cy="42" r="12" '+pele+'/><rect x="79" y="53" width="12" height="6" '+pele+'/><rect x="65" y="58" width="40" height="72" rx="10" '+pele+'/>'+
+    '<path d="M75 128 L73 202 M95 128 L97 202" stroke="#333" stroke-width="13" stroke-linecap="round"/><path d="M75 128 L73 202 M95 128 L97 202" stroke="#f3f4f7" stroke-width="10" stroke-linecap="round"/>'+
+    '<g><path d="M63 64 L57 126" stroke="#333" stroke-width="11" stroke-linecap="round"/><path d="M63 64 L57 126" stroke="#f3f4f7" stroke-width="8" stroke-linecap="round"/></g>'+arm;
+  const brF=(a,c)=>'<g><path d="M107 64 L107 120" stroke="#333" stroke-width="11" stroke-linecap="round"/><path d="M107 64 L107 120" stroke="'+(c||'#f3f4f7')+'" stroke-width="8" stroke-linecap="round"/>'+(a?an(a,107,64):'')+'</g>';
+  const lado=(a)=>'<circle cx="86" cy="42" r="12" '+pele+'/><path d="M97 40 l5 4 -5 2" fill="#f3f4f7" stroke="#333" stroke-width="1.4"/><rect x="80" y="53" width="11" height="6" '+pele+'/><rect x="72" y="58" width="28" height="72" rx="10" '+pele+'/>'+
+    '<path d="M86 128 L86 202" stroke="#333" stroke-width="15" stroke-linecap="round"/><path d="M86 128 L86 202" stroke="#f3f4f7" stroke-width="12" stroke-linecap="round"/><path d="M84 200 h14" stroke="#333" stroke-width="5" stroke-linecap="round"/>'+
+    '<g><path d="M86 64 L86 126" stroke="#333" stroke-width="11" stroke-linecap="round"/><path d="M86 64 L86 126" stroke="#ffe1dc" stroke-width="8" stroke-linecap="round"/>'+(a?an(a,86,64):'')+'</g>';
+  // vista de cima
+  const cx=236,cy=120,sx=268;
+  const cima=(arm,extra)=>lb(cx,24,'Visto de cima','#555')+(extra||'')+'<ellipse cx="'+cx+'" cy="'+cy+'" rx="37" ry="17" '+pele+'/><circle cx="'+cx+'" cy="'+cy+'" r="11" '+pele+'/><path d="M'+(cx-4)+' '+(cy+10)+' l4 6 4-6" fill="#f3f4f7" stroke="#333" stroke-width="1.3"/>'+arm+lb(cx,208,'frente ↓','#555');
+  const braco=(dx,dy,anim)=>'<line x1="'+sx+'" y1="'+cy+'" x2="'+(sx+dx)+'" y2="'+(cy+dy)+'" stroke="'+AR+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="70" stroke-dashoffset="'+(anim===false?0:70)+'">'+(anim===false?'':'<animate attributeName="stroke-dashoffset" from="70" to="0" begin="0.4s" dur="1.4s" fill="freeze"/>')+'</line>';
+  let L='',R='';
+  if(k===0){L=lb(85,16,'De frente','#555')+frente(brF(0));R=cima('');}
+  if(k===1){L=lb(85,16,'De frente','#555')+'<rect x="20" y="22" width="130" height="190" rx="4" '+PL+'/>'+frente(brF(-90,'#ffe1dc'))+lb(85,224,'divide frente e costas',PC);
+    R=cima(braco(50,0),'<line x1="178" y1="'+cy+'" x2="334" y2="'+cy+'" stroke="'+PC+'" stroke-width="3"/>'+lb(180,cy+36,'plano coronal',PC,'start'));}
+  if(k===2){L=lb(85,16,'De lado','#555')+'<rect x="20" y="22" width="130" height="190" rx="4" '+PL+'/>'+lado(-90)+lb(85,224,'divide direita e esquerda',PC);
+    R=cima(braco(0,50),'<line x1="'+sx+'" y1="40" x2="'+sx+'" y2="200" stroke="'+PC+'" stroke-width="3"/><line x1="'+cx+'" y1="40" x2="'+cx+'" y2="200" stroke="'+PC+'" stroke-width="1.5" stroke-dasharray="4 3"/>'+lb(sx+4,48,'plano sagital',PC,'start'));}
+  if(k===3){const c=Math.cos(Math.PI/6),s=Math.sin(Math.PI/6);
+    L=lb(85,16,'De frente','#555')+frente(brF(-90,'#ffe1dc'))+lb(85,224,'30° à frente do coronal',PC);
+    R=cima(braco(50*c,50*s),'<line x1="178" y1="'+cy+'" x2="334" y2="'+cy+'" stroke="#999" stroke-width="1.5" stroke-dasharray="4 3"/>'+lb(334,cy-6,'coronal','#777','end')+
+      '<line x1="'+(sx-44*c)+'" y1="'+(cy-44*s)+'" x2="'+(sx+70*c)+'" y2="'+(cy+70*s)+'" stroke="'+PC+'" stroke-width="3"/>'+
+      '<line x1="'+(sx-10*c)+'" y1="'+(cy-10*s-4)+'" x2="'+(sx-38*c)+'" y2="'+(cy-38*s-4)+'" stroke="#3a3" stroke-width="6" stroke-linecap="round"/>'+lb(sx-30,cy-40,'escápula','#2a2')+
+      '<path d="M'+(sx+28)+' '+cy+' A28 28 0 0 1 '+(sx+28*c)+' '+(cy+28*s)+'" fill="none" stroke="#333" stroke-width="1.4"/>'+lb(sx+31,cy+12,'30°','#333','start')+lb(290,cy+64,'plano da escápula',PC));}
+  if(k===4){L=lb(85,16,'De frente','#555')+frente(brF(0))+'<ellipse cx="85" cy="92" rx="70" ry="14" '+PL+'/>'+lb(85,224,'divide em cima e embaixo',PC);
+    R=cima('<line x1="'+sx+'" y1="'+cy+'" x2="'+(sx+50)+'" y2="'+cy+'" stroke="'+AR+'" stroke-opacity=".3" stroke-width="7" stroke-dasharray="6 5"/><g><line x1="'+sx+'" y1="'+cy+'" x2="'+(sx+50)+'" y2="'+cy+'" stroke="'+AR+'" stroke-width="7" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" from="0 '+sx+' '+cy+'" to="150 '+sx+' '+cy+'" begin="0.6s" dur="1.6s" fill="freeze"/></g>','<rect x="178" y="52" width="156" height="140" rx="10" '+PL+'/>'+lb(cx,42,'adução horizontal (cruzada)',PC));}
+  return '<svg viewBox="0 0 340 232" width="100%" role="img" aria-label="'+esc(PLANOS[k].t)+'">'+L+'<line x1="170" y1="20" x2="170" y2="215" stroke="#ddd"/>'+R+'</svg>'}
+function planosBox(k,ini){k=k||0;const P=PLANOS[k];
+  return '<div class="card planos"><h3 style="margin:0 0 6px">Antes de começar: os planos do corpo</h3><div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:6px">'+PLANOS.map((p,i)=>'<button class="btn'+(i===k?' pri':'')+'" data-plk="'+i+'">'+(i+1)+'. '+esc(p.t.split(' (')[0])+'</button>').join('')+'</div>'+
+  '<figure class="fig" style="margin:0">'+planosSvg(k)+'<figcaption><b>'+esc(P.t)+':</b> '+esc(P.x)+'</figcaption></figure>'+
+  '<div class="row" style="margin-top:8px;gap:8px">'+(k>0?'<button class="btn" data-plk="'+(k-1)+'">Anterior</button>':'')+(k<PLANOS.length-1?'<button class="btn" data-plk="'+(k+1)+'">Próxima etapa</button>':'')+(ini?'<button class="btn pri" data-plok="1">Começar os cartões</button>':'')+'</div></div>'}
 function vFcs(){const z=S.fcs;if(!z)return vFc();
+  if(!z.plOk&&z.i===0&&!z.aberto&&z.fila.some(id=>{const c=fcCards().find(x=>x.id===id);return c&&!c.mol}))return '<div class="q-head"><button class="btn ghost" data-tab="fc">Sair</button><span class="sub">'+z.fila.length+' cartões</span></div>'+planosBox(S.plk,1);
   if(z.i>=z.fila.length){const tot=z.res[0]+z.res[1]+z.res[2]+z.res[3];
     return '<section class="hero"><h2>Sessão concluída</h2><p>'+tot+' respostas: '+z.res[3]+' fácil, '+z.res[2]+' bom, '+z.res[1]+' difícil, '+z.res[0]+' errei. Os cartões que você errou voltaram na mesma sessão e reaparecem amanhã.</p></section><div class="row" style="margin-top:14px"><button class="btn pri" data-tab="hoje">Voltar ao início</button><button class="btn" data-tab="fc">Ver flashcards</button></div>'}
   const id=z.fila[z.i],c=fcCards().find(x=>x.id===id),st=S.fc[id];
@@ -1220,6 +1264,7 @@ function fcMes(y,m){const t=hoje(),first=new Date(y,m-1,1),dias=new Date(y,m,0).
 function vFc(){const t=hoje(),cs=fcCards();if(!cs.length)return '<p class="sub">Em preparo.</p>';
   const apr=fcAprend(),nv=fcNovosHoje(),rv=fcVencidos(t).length,lg=S.fclog[t];
   let h='<section class="hero"><p>Exame físico · '+cs.length+' cartões</p><h2>'+(nv+rv?'Hoje: '+nv+' novos e '+rv+' para revisar':(t<FC_INI?'O plano começa em 16 de janeiro':'Nada pendente hoje'))+'</h2><p>'+(lg?'Você já estudou '+(lg.novos+lg.revs)+' cartões hoje. ':'')+(t<FC_INI?'Se quiser, já pode adiantar alguns cartões; o plano se reajusta sozinho.':'Cartões novos entram em ordem: primeiro os que já caíram na prova prática.')+'</p><div class="row" style="margin-top:12px">'+(nv+rv?'<button class="btn pri" data-go="fc">Estudar agora</button>':'<button class="btn pri" data-go="fcadi">Adiantar 5 novos</button>')+'</div></section>';
+  h+='<details class="ilx"'+(S.plk!=null?' open':'')+' style="margin-top:12px"><summary>Rever os planos do corpo (coronal, sagital, da escápula)</summary>'+planosBox(S.plk||0,0).replace('Antes de começar: os planos do corpo','Os planos do corpo')+'</details>';
   const pp=Math.round(100*apr/cs.length),byP=[1,2,3].map(p=>{const a=cs.filter(c=>c.p===p);return [a.length,a.filter(c=>S.fc[c.id]&&S.fc[c.id].ini).length]});
   h+='<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Aprendidos</h3><b>'+apr+' de '+cs.length+'</b></div><div class="bar"><i style="width:'+pp+'%;background:var(--pri)"></i></div>'+
     '<p class="sub">Já caíram na prova prática: '+byP[0][1]+' de '+byP[0][0]+' · Do seu documento ou do livro: '+byP[1][1]+' de '+byP[1][0]+' · Complementares: '+byP[2][1]+' de '+byP[2][0]+'</p></div>';
@@ -1293,7 +1338,7 @@ function regAcesso(db,uid,liberado){if(S.dono)return;try{const id=new Date().toI
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
-  try{const r=await fetch('banco.json?v=1798715752');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
+  try{const r=await fetch('banco.json?v=1798722152');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
   S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
   const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},15000);
   if(typeof addEventListener==='function')addEventListener('online',()=>{if(S.offline&&S.loaded){S.offline=false;render()}});
