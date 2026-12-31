@@ -528,7 +528,7 @@ function tarefasDia(d){
     if(d>=IP&&d<PROVA)tema=temaDoDia(d);
     else if(S.dono&&d===t&&d<INICIO&&wd(d)!==4)tema=DIA_TEMA[wd(d)];
     if(tema){const sid='b_'+idDia(tema,d),se=S.ses[sid];usadas[sid]=1;
-      out.push({k:'dia',tema,st:stDe(se&&se.fim,d),lab:'Questões · '+CURTO[tema]+(anosDia(tema,d)?' · '+anosDia(tema,d):''),txt:'Questões do dia: '+TEMAS[tema].n+(anosDia(tema,d)?' ('+anosDia(tema,d)+')':''),sid:se&&se.fim?sid:null,sub:se&&se.fim?se.pct+'% de acerto':(se?'Em andamento':nDia(tema)+' questões'),go:d===t?'data-go="dia" data-t="'+tema+'"':''})}
+      out.push({k:'dia',tema,st:stDe(se&&se.fim,d),lab:'Questões · '+CURTO[tema]+(anosDia(tema,d)?' · '+anosDia(tema,d):''),txt:'Questões do dia: '+TEMAS[tema].n+(anosDia(tema,d)?' ('+anosDia(tema,d)+')':''),sid:se&&se.fim?sid:null,sub:se&&se.fim?se.pct+'% de acerto':(se?'Em andamento':nDia(tema)+' questões'),go:d===t?'data-go="dia" data-t="'+tema+'"':d>t?'data-go="dia" data-t="'+tema+'" data-d="'+d+'"':''})}
     const b=d>=IP?CAL.porData[d]:null;
     if(b&&GB(b)&&GB(b).pronto&&(S.dono||(S.cfg.plano&&S.cfg.plano.min>=120))){const sb=sesBloco(b),f=blocoFeito(b);usadas['b_'+b]=1;
       out.push({k:'bloco',tema:GB(b).tema,st:stDe(f,d),lab:FIXO[b]?'Mecanismos de ação · inéditas':'Questões · '+CURTO[GB(b).tema]+' · inéditas',txt:'Inéditas: '+GB(b).titulo,sid:f&&sb&&sb.fim?sb.id:null,sub:f&&sb?sb.pct+'% de acerto':'Inéditas comentadas',go:'data-go="'+(f?'refazer':'bloco')+'" data-b="'+b+'"'})}}
@@ -536,11 +536,21 @@ function tarefasDia(d){
     out.push({k:'rev',tema:g.tema,st:stDe(r.st==='feita',d),lab:'Revisão #'+r.n+' · '+(FIXO[r.b]?'Mecanismos de ação':CURTO[g.tema]),txt:'Revisão #'+r.n+': '+g.titulo,sid:r.st==='feita'&&S.ses['r_'+r.id]?'r_'+r.id:null,sub:r.st==='feita'?r.pct+'% de acerto':'Etapa '+r.etapa+' de 4',go:r.st==='pend'?'data-go="rev" data-r="'+r.id+'"':'',rid:r.id})});
   Object.values(S.ses).filter(x=>x.fim&&x.dFim===d&&!usadas[x.id]&&x.tipo!=='rev').forEach(x=>{
     const g=x.b&&GB(x.b),tm=g?g.tema:null;const lab=x.tipo==='erros'?'Erros':String(x.id).startsWith('ano_')?'Prova '+String(x.id).split('_')[1]:g?'Questões · '+CURTO[tm]+(g.virt?'':' · inéditas'):'Questões';
-    out.push({k:'livre',tema:tm,st:'ok',lab,txt:'Feito: '+(x.tipo==='erros'?'treino da lista de erros':String(x.id).startsWith('ano_')?'Prova SBR '+String(x.id).split('_')[1]:g?g.titulo:'sessão de questões'),sub:x.pct+'% de acerto',go:'',sid:x.id,del:'s:'+x.id})});
+    const adm=/^b_PV_[A-Z]+_(\d{4}-\d\d-\d\d)$/.exec(x.id);out.push({k:'livre',tema:tm,st:'ok',lab:adm?'Adiantada · '+CURTO[tm]:lab,txt:(adm?'Adiantada do dia '+fmtc(adm[1])+': ':'Feito: ')+(x.tipo==='erros'?'treino da lista de erros':String(x.id).startsWith('ano_')?'Prova SBR '+String(x.id).split('_')[1]:g?g.titulo:'sessão de questões'),sub:x.pct+'% de acerto',go:'',sid:x.id,del:'s:'+x.id})});
   if(S.dono||IP)pratTarefas(d).forEach(x=>out.push(x));
   Object.values(S.livre).filter(x=>x.d===d).forEach(x=>out.push({k:'livre2',tema:x.tema||null,st:'ok',lab:x.tipo+(x.tema?' · '+CURTO[x.tema]:'')+(x.min?' · '+x.min+' min':''),txt:'Estudo livre: '+x.tipo+(x.tema?', '+TEMAS[x.tema].n:''),sub:(x.min?x.min+' min':'')+(x.txt?(x.min?' · ':'')+x.txt:''),go:'',lid:x.id,del:'l:'+x.id}));
   const fc=fcTarefa(d);if(fc)out.push(fc);
+  out.forEach(x=>{const s=x.sid&&S.ses[x.sid];if(x.st==='ok'&&s&&s.dFim&&s.dFim<d&&x.k!=='livre'){x.adi=s.dFim;x.sub='Tarefa já realizada em '+fmtc(s.dFim)+' · '+x.sub}});
   return out}
+function incTema(){if(S._inc)return S._inc;const q=S.banco.q.filter(x=>x.prova>=2024),n=q.length||1,o={};Object.keys(TEMAS).forEach(t=>o[t]=Math.round(100*q.filter(x=>x.tema===t).length/n));return S._inc=o}
+function temaReforco(){const inc=incTema();let best=null;Object.keys(TEMAS).forEach(t=>{let r=acertoRec(t);if(!r){const a=respLista().filter(x=>temaQ(S.Q[x.q])===t);if(a.length>=5)r={p:Math.round(100*a.filter(x=>x.c).length/a.length),n:a.length}}
+  const er=r?100-r.p:null,sc=inc[t]*(er==null?40:er);if(!best||sc>best.sc)best={t,sc,p:r?r.p:null,n:r?r.n:0,inc:inc[t]}});return best}
+function proxDiaTema(tema,d){let x=addD(d,1);while(x<PROVA){if(temaDoDia(x)===tema){const se=S.ses['b_'+idDia(tema,x)];if(!(se&&se.fim))return x}x=addD(x,1)}return null}
+function cardAdiantado(hoj){const x=hoj.find(z=>z.k==='dia'&&z.adi);if(!x)return '';const t=hoje(),pr=proxDiaTema(x.tema,t),rf=temaReforco();
+  let h='<div class="card" style="border:2px solid var(--ok)"><h3>Você já fez as questões de hoje em '+fmtc(x.adi)+'</h3><p class="sub">O que quer fazer agora?</p><div class="row" style="flex-direction:column;align-items:stretch;gap:8px;margin-top:8px">';
+  if(pr)h+='<button class="btn pri" data-go="dia" data-t="'+x.tema+'" data-d="'+pr+'">Adiantar '+esc(TEMAS[x.tema].n)+' (questões de '+fmtc(pr)+')</button>';
+  if(rf)h+='<button class="btn" data-go="ref2" data-t="'+rf.t+'">Bloco de '+esc(TEMAS[rf.t].n)+': '+(rf.p!=null?rf.p+'% de acerto, ':'')+rf.inc+'% das questões das provas 2024 a 2026</button>';
+  return h+'</div><p class="note">O bloco escolhe o tema que junta mais erros seus com mais cobrança nas provas recentes, começando pelas questões que você errou.</p></div>'}
 function saudacao(){const hr=new Date().getHours();return hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite'}
 function painel(){
   const t=hoje();
@@ -558,6 +568,7 @@ function painel(){
   const li=x=>'<div class="tk"><span class="sw st-'+x.st+'"></span><div class="grow">'+(x.tema?'<span class="tag" style="background:'+TEMAS[x.tema].c+';margin-right:6px">'+esc(CURTO[x.tema])+'</span>':'')+'<b>'+esc(x.txt)+'</b><div class="sub">'+esc(x.sub)+'</div></div>'+(x.go&&x.st!=='ok'?'<button class="btn'+(x.st==='late'?'':' pri')+'" '+x.go+'>Fazer</button>':x.st==='ok'?'<span class="fdone"><span style="color:var(--ok);font-weight:800">Feita</span>'+(x.sid&&S.ses[x.sid]?'<button class="btn ghost sm" data-go="rever" data-s="'+esc(x.sid)+'">Rever</button>':'')+'</span>':'')+'</div>';
   const liw=x=>x.del?'<div class="tkw"><button class="tkdel" data-tkdel="'+esc(x.del)+'">Excluir</button>'+li(x).replace('<div class="tk">','<div class="tk tksw">')+'</div>':li(x);
   if(hoj.length||atr.length){const MX=5;h+='<div class="card">'+(hoj.length?'<h3>Tarefas de hoje</h3>'+hoj.map(liw).join('')+(hoj.some(x=>x.del)?'<p class="note">Para apagar um registro, deslize-o para a esquerda.</p>':''):'')+(atr.length?'<p class="sec" style="margin-top:'+(hoj.length?10:0)+'px">Atrasadas</p>'+atr.slice(0,MX).map(li).join('')+(atr.length>MX?'<p class="sub">E mais '+(atr.length-MX)+' atrasadas. Toque nos dias em laranja do planner para ver.</p>':''):'')+'</div>'}
+  if(S.dono||S.cfg.plano)h+=cardAdiantado(hoj);
   if(acertoRec(null))h+=cardAjuste();
   h+=planner();
   return h}
@@ -763,8 +774,9 @@ function modalDia(s){
   const tk=tarefasDia(s);let h='<h3>'+esc(fmt(s))+'</h3>';
   const nm={ok:'Feita',pend:'Aguardando',late:'Atrasada'};
   tk.forEach(x=>{h+='<div class="tk"><span class="sw st-'+x.st+'"></span><div class="grow">'+(x.tema?'<span class="tag" style="background:'+TEMAS[x.tema].c+';margin-right:6px">'+esc(CURTO[x.tema])+'</span>':'')+'<b>'+esc(x.txt)+'</b><div class="sub">'+nm[x.st]+' · '+esc(x.sub)+'</div></div>'+(x.sid&&S.ses[x.sid]?'<button class="btn sm" data-go="rever" data-s="'+esc(x.sid)+'">Rever</button>':'')+'</div>'+
-    ((x.go&&x.st!=='ok')||x.rid||x.simok||x.lid?'<div class="row">'+(x.go&&x.st!=='ok'?'<button class="btn pri" '+x.go+'>Fazer agora</button>':'')+(x.rid&&x.st!=='ok'?'<button class="btn ghost" data-rem="'+x.rid+'">Remover</button>':'')+(x.simok?'<button class="btn ghost" data-simok="1">Marcar como feito</button>':'')+(x.lid?'<button class="btn ghost" data-dlivre="'+x.lid+'">Apagar registro</button>':'')+'</div>':'')});
+    ((x.go&&x.st!=='ok')||x.rid||x.simok||x.lid?'<div class="row">'+(x.go&&x.st!=='ok'?'<button class="btn pri" '+x.go+'>'+(s>hoje()?'Adiantar para hoje':'Fazer agora')+'</button>':'')+(x.rid&&x.st!=='ok'?'<button class="btn ghost" data-rem="'+x.rid+'">Remover</button>':'')+(x.simok?'<button class="btn ghost" data-simok="1">Marcar como feito</button>':'')+(x.lid?'<button class="btn ghost" data-dlivre="'+x.lid+'">Apagar registro</button>':'')+'</div>':'')});
   if(!tk.length)h+='<p class="sub">Nada marcado neste dia.</p>';
+  else if(s>hoje()&&tk.some(x=>x.go&&x.st!=='ok'))h+='<p class="note">Ao adiantar, este dia fica verde no planner com a data em que você fez a tarefa.</p>';
   $('#mod').innerHTML='<div class="modal" data-fecha="1"><div>'+h+'<div class="row" style="margin-top:14px"><button class="btn" data-fecha="1">Fechar</button></div></div></div>'}
 
 const LIVRO={sbr:'Livro da SBR (3ª ed., 2023)',ost:'livro Osteoporose e Outras Doenças Osteometabólicas (SBR, 2024)'};
@@ -1043,10 +1055,11 @@ document.addEventListener('click',e=>{
     const b=el.dataset.b;
     if(go==='bloco'||go==='plantao'){const ids=S.banco.q.filter(q=>q.b===b&&!q.r).map(q=>q.id);iniciar({id:'b_'+b,tipo:'bloco',b,ids,lim:go==='plantao'?5:null})}
     if(go==='grande'){const t=el.dataset.t;let ids=poolTema(t,20);if(!ids.length)ids=provasDe(t).map(q=>q.id).sort(()=>Math.random()-.5).slice(0,20);iniciar({id:'g_'+t+'_'+Date.now(),tipo:'livre',ids})}
-    if(go==='dia'){const t=el.dataset.t,b=idDia(t,hoje());const s=sesBloco(b);const ids=s?.qids||poolTema(t,nDia(t));iniciar({id:'b_'+b,tipo:'bloco',b,ids,lim:el.dataset.lim?5:null})}
+    if(go==='dia'){const t=el.dataset.t,b=idDia(t,el.dataset.d||hoje());const s=sesBloco(b);const ids=s?.qids||poolTema(t,nDia(t));iniciar({id:'b_'+b,tipo:'bloco',b,ids,lim:el.dataset.lim?5:null})}
     if(go==='marcadas'){const f=el.dataset.f;const ids=Object.entries(S.notas).filter(([q,n])=>S.Q[q]&&(f==='fav'?n.fav:n.txt)).map(([q])=>q);if(ids.length)iniciar({id:'m_'+f+'_'+Date.now(),tipo:'livre',ids})}
     if(go==='uma'){const q=el.dataset.q;const ja=Object.values(S.ses).filter(s=>s.resp&&s.resp[q]&&s.resp[q].d===hoje()).sort((a,b)=>(b.dFim||'')<(a.dFim||'')?-1:1)[0];if(ja){reverSes(ja.id,q);return}if(S.Q[q])iniciar({id:'u_'+q+'_'+Date.now(),tipo:'livre',ids:[q]})}
     if(go==='rever'){reverSes(el.dataset.s);return}
+    if(go==='ref2'){const t=el.dataset.t,n=S.cfg.diaN||20;const err=Object.keys(S.erros).filter(q=>S.Q[q]&&temaQ(S.Q[q])===t).slice(0,Math.ceil(n/2));const ids=[...new Set(err.concat(poolTema(t,n)))].slice(0,n);if(ids.length)iniciar({id:'RF_'+t+'_'+hoje()+'_'+Date.now(),tipo:'ref',ids});else aviso('Não há questões novas deste tema agora.')}
     if(go==='ref'){const t=el.dataset.t,n=Number(el.dataset.n)||10;const err=Object.keys(S.erros).filter(q=>S.Q[q]&&temaQ(S.Q[q])===t);const ids=[...new Set(err.concat(poolTema(t,n)))].slice(0,n);if(ids.length)iniciar({id:'RF_'+t+'_'+hoje()+'_'+Date.now(),tipo:'ref',ids})}
     if(go==='ano'){const y=Number(el.dataset.y),sid='ano_'+y,s=S.ses[sid];const ids=S.banco.q.filter(q=>q.prova===y).sort(ordP).map(q=>q.id);if(s&&s.fim){iniciar({id:'ano_'+y+'_'+Date.now(),tipo:'livre',ids})}else iniciar({id:sid,tipo:'livre',ids})}
     if(go==='refazer'){const ids=S.banco.q.filter(q=>q.b===b&&!q.r).map(q=>q.id);iniciar({id:'l_'+b+'_'+Date.now(),tipo:'livre',b,ids})}
@@ -1338,7 +1351,7 @@ function regAcesso(db,uid,liberado){if(S.dono)return;try{const id=new Date().toI
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
-  try{const r=await fetch('banco.json?v=1798722152');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
+  try{const r=await fetch('banco.json?v=1798722278');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
   S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
   const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},15000);
   if(typeof addEventListener==='function')addEventListener('online',()=>{if(S.offline&&S.loaded){S.offline=false;render()}});
