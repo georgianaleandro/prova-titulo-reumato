@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 500" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="500" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Radiculopatias: qual raiz, qual músculo, qual reflexo, qual pele</text>
+<!-- cervical -->
+<rect x="10" y="34" width="375" height="250" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="197" y="52" text-anchor="middle" font-weight="bold">Cervical</text>
+<g font-size="11.5">
+<text x="18" y="72" font-weight="bold">Raiz</text><text x="58" y="72" font-weight="bold">Força</text><text x="200" y="72" font-weight="bold">Reflexo</text><text x="275" y="72" font-weight="bold">Sensibilidade</text>
+<line x1="16" y1="78" x2="378" y2="78" stroke="#93c5fd"/>
+<text x="18" y="96" font-weight="bold">C5</text><text x="58" y="96">deltoide, bíceps</text><text x="200" y="96">bicipital</text><text x="275" y="96">face lateral do braço</text>
+<text x="18" y="120" font-weight="bold">C6</text><text x="58" y="120">extensores do punho</text><text x="200" y="120">braquiorradial</text><text x="275" y="120">polegar e indicador</text>
+<text x="18" y="144" font-weight="bold">C7</text><text x="58" y="144">tríceps, flexores punho</text><text x="200" y="144">tricipital</text><text x="275" y="144">dedo médio</text>
+<text x="18" y="168" font-weight="bold">C8</text><text x="58" y="168">flexores dos dedos</text><text x="200" y="168">sem reflexo útil</text><text x="275" y="168">4º e 5º dedos</text>
+<text x="18" y="192" font-weight="bold">T1</text><text x="58" y="192">intrínsecos da mão</text><text x="200" y="192">—</text><text x="275" y="192">face medial do braço</text>
+</g>
+<rect x="18" y="206" width="358" height="70" rx="5" fill="#dbeafe"/>
+<text x="26" y="224" font-size="11.5" font-weight="bold">Regra do forame cervical</text>
+<text x="26" y="240" font-size="11.5">A raiz sai ACIMA da vértebra de mesmo número:</text>
+<text x="26" y="256" font-size="11.5">forame C5-C6 = raiz C6; C6-C7 = raiz C7.</text>
+<text x="26" y="271" font-size="11.5">C7 é a mais acometida (45 a 60%), depois C6.</text>
+<!-- lombar -->
+<rect x="395" y="34" width="375" height="250" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+<text x="582" y="52" text-anchor="middle" font-weight="bold">Lombossacra</text>
+<g font-size="11.5">
+<text x="403" y="72" font-weight="bold">Raiz</text><text x="443" y="72" font-weight="bold">Força</text><text x="590" y="72" font-weight="bold">Reflexo</text><text x="660" y="72" font-weight="bold">Sensibilidade</text>
+<line x1="401" y1="78" x2="763" y2="78" stroke="#fdba74"/>
+<text x="403" y="96" font-weight="bold">L3</text><text x="443" y="96">flexão do quadril</text><text x="590" y="96">patelar</text><text x="660" y="96">coxa anterior</text>
+<text x="403" y="120" font-weight="bold">L4</text><text x="443" y="120">quadríceps, tibial ant.</text><text x="590" y="120">patelar</text><text x="660" y="120">perna medial</text>
+<text x="403" y="144" font-weight="bold">L5</text><text x="443" y="144">extensor do hálux,</text><text x="590" y="144">sem reflexo</text><text x="660" y="144">perna lateral,</text>
+<text x="443" y="158">glúteo médio (calcanhar)</text><text x="590" y="158">confiável</text><text x="660" y="158">dorso do pé</text>
+<text x="403" y="182" font-weight="bold">S1</text><text x="443" y="182">gastrocnêmio (ponta</text><text x="590" y="182">aquileu</text><text x="660" y="182">planta, borda</text>
+<text x="443" y="196">do pé), glúteo máximo</text><text x="660" y="196">lateral do pé</text>
+</g>
+<rect x="403" y="206" width="358" height="70" rx="5" fill="#ffedd5"/>
+<text x="411" y="224" font-size="11.5" font-weight="bold">Regra do disco lombar</text>
+<text x="411" y="240" font-size="11.5">Hérnia posterolateral em L4-L5 pega a raiz que desce</text>
+<text x="411" y="256" font-size="11.5">(L5); hérnia foraminal em L4-L5 pega a que sai (L4).</text>
+<text x="411" y="271" font-size="11.5">L5 e S1 respondem por mais de 90% das ciáticas.</text>
+<!-- manobras e alertas -->
+<rect x="10" y="296" width="375" height="194" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+<text x="197" y="314" text-anchor="middle" font-weight="bold">Manobras (sensibilidade / especificidade)</text>
+<g font-size="11.5">
+<text x="18" y="336">• Spurling (extensão + inclinação + compressão):</text><text x="30" y="351">30 a 50% / cerca de 90% — confirma</text>
+<text x="18" y="371">• Abdução do ombro (Bakody, mão na cabeça alivia):</text><text x="30" y="386">40 a 50% / 80 a 100%</text>
+<text x="18" y="406">• Lasègue (30 a 70°, dor abaixo do joelho):</text><text x="30" y="421">cerca de 90% / cerca de 25% — afasta se negativo</text>
+<text x="18" y="441">• Lasègue cruzado: cerca de 25% / cerca de 90%</text>
+<text x="18" y="461">• ENMG: reflexo H ausente = S1; potencial sensitivo</text><text x="30" y="476">normal com déficit = lesão pré-ganglionar (raiz)</text>
+</g>
+<rect x="395" y="296" width="375" height="194" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+<text x="582" y="314" text-anchor="middle" font-weight="bold">Sinais de alerta (bandeiras vermelhas)</text>
+<g font-size="11.5">
+<text x="403" y="336">• Câncer prévio, perda de peso, idade acima de 50</text>
+<text x="403" y="354">• Dor noturna contínua, que não alivia com repouso</text>
+<text x="403" y="372">• Febre, drogas injetáveis, imunossupressão</text>
+<text x="403" y="390">• Corticoide, osteoporose, trauma</text>
+<text x="403" y="408">• Déficit progressivo, anestesia em sela, retenção</text>
+<text x="413" y="423">urinária → síndrome da cauda equina: RM já</text>
+<text x="403" y="441">• Hiper-reflexia, Hoffmann, marcha instável →</text>
+<text x="413" y="456">mielopatia: RM cervical</text>
+<text x="403" y="476">Sem alertas, lombalgia aguda dispensa imagem.</text>
+</g>
+</svg>
