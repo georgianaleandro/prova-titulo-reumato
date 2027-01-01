@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 640" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="640" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Tratamento da osteoporose e osteomalácia</text>
+<g transform="translate(10,34)">
+<rect width="375" height="330" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Antirreabsortivos</text>
+<text x="12" y="40" font-size="11"><tspan font-weight="bold">Bisfosfonatos</tspan>: ligam-se à hidroxiapatita; o osteoclasto</text>
+<text x="12" y="54" font-size="11">os ingere; nitrogenados inibem a farnesil pirofosfato</text>
+<text x="12" y="68" font-size="11">sintase (via do mevalonato) → sem prenilação de</text>
+<text x="12" y="82" font-size="11">GTPases → osteoclasto para e morre</text>
+<text x="12" y="98" font-size="11">Oral: jejum, só água, 30 min em pé (esofagite);</text>
+<text x="12" y="112" font-size="11">absorção &lt;1%; leite, cálcio e café anulam</text>
+<text x="12" y="128" font-size="11">Alendronato/risedronato/zoledrônico: vertebral + quadril;</text>
+<text x="12" y="142" font-size="11">ibandronato: só vertebral comprovada</text>
+<text x="12" y="158" font-size="11">Evitar se depuração (Cockcroft-Gault) &lt;30–35</text>
+<text x="12" y="172" font-size="11">Zoledrônico: reação de fase aguda 1–3 dias</text>
+<text x="12" y="186" font-size="11">(IL-6 por células T γδ) → paracetamol, não é alergia</text>
+<text x="12" y="202" font-size="11">Retido no osso por anos → pausa: oral 5 anos,</text>
+<text x="12" y="216" font-size="11">EV 3 anos se baixo risco; cautela antes de gestar</text>
+<text x="12" y="234" font-size="11"><tspan font-weight="bold">Denosumabe</tspan>: anti-RANKL; sem depuração renal</text>
+<text x="12" y="248" font-size="11">(bom na DRC; vigiar hipocalcemia); NUNCA</text>
+<text x="12" y="262" font-size="11">suspender sem transição: rebote com fraturas</text>
+<text x="12" y="276" font-size="11">vertebrais múltiplas → zoledrônico ~6 meses após</text>
+<text x="12" y="292" font-size="11"><tspan font-weight="bold">Raloxifeno</tspan> (SERM): só vertebral; reduz câncer</text>
+<text x="12" y="306" font-size="11">de mama (MORE); risco de TEV e fogachos</text>
+<text x="12" y="322" font-size="11"><tspan font-weight="bold">Calcitonina</tspan>: fraca, não recomendada</text>
+</g>
+<g transform="translate(395,34)">
+<rect width="375" height="330" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Anabólicos e estratégia</text>
+<text x="12" y="40" font-size="11"><tspan font-weight="bold">Teriparatida/abaloparatida</tspan> (PTH1R intermitente)</text>
+<text x="12" y="54" font-size="11">→ osteoblastos; até 24 meses; contraindicada em Paget,</text>
+<text x="12" y="68" font-size="11">radioterapia óssea, FA alta inexplicada, metástase</text>
+<text x="12" y="84" font-size="11"><tspan font-weight="bold">Romosozumabe</tspan> (antiesclerostina, libera Wnt):</text>
+<text x="12" y="98" font-size="11">12 meses; evitar IAM ou AVC no último ano (ARCH)</text>
+<text x="12" y="116" font-size="11" font-weight="bold">Risco muito alto → anabólico primeiro</text>
+<text x="12" y="130" font-size="11">fratura recente (≤12–24 meses), múltiplas vertebrais,</text>
+<text x="12" y="144" font-size="11">T-score &lt;-3,0, fratura em tratamento</text>
+<text x="12" y="158" font-size="11">(VERO: teriparatida &gt; risedronato; ARCH: romo &gt; alendr.)</text>
+<text x="12" y="174" font-size="11">Depois do anabólico: SEMPRE antirreabsortivo</text>
+<text x="12" y="188" font-size="11">(senão o ganho se perde em 1–2 anos)</text>
+<text x="12" y="206" font-size="11" font-weight="bold">Falha (IOF): ≥2 fraturas em tratamento, ou</text>
+<text x="12" y="220" font-size="11">1 fratura + queda da DMO ou marcador sem queda</text>
+<text x="12" y="234" font-size="11">Uma fratura com CTX caindo bem ≠ falha</text>
+<text x="12" y="250" font-size="11"><tspan font-weight="bold">Antes de tratar</tspan>: 25OHD &gt;30, cálcio normal,</text>
+<text x="12" y="264" font-size="11">afastar osteomalácia, mieloma, hipertireoidismo,</text>
+<text x="12" y="278" font-size="11">hipogonadismo, hiperparatireoidismo, celíaca</text>
+<text x="12" y="294" font-size="11"><tspan font-weight="bold">Homem &lt;50 / pré-menopausa</tspan>: usar Z-score;</text>
+<text x="12" y="308" font-size="11">≤-2,0 = "abaixo do esperado" → buscar causa</text>
+<text x="12" y="322" font-size="11"><tspan font-weight="bold">Citrato de cálcio</tspan>: IBP, bariátrica, litíase</text>
+</g>
+<g transform="translate(10,374)">
+<rect width="375" height="256" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Complicações raras dos antirreabsortivos</text>
+<text x="12" y="40" font-size="11"><tspan font-weight="bold">Fratura femoral atípica</tspan>: uso &gt;3–5 anos, asiáticos,</text>
+<text x="12" y="54" font-size="11">corticoide, fêmur arqueado; dor prodrômica na coxa;</text>
+<text x="12" y="68" font-size="11">bico cortical lateral; traço transverso, sem cominução,</text>
+<text x="12" y="82" font-size="11">espícula medial → suspender, descarga, ver o outro</text>
+<text x="12" y="96" font-size="11">fêmur (bilateral ~28%), ortopedia; teriparatida</text>
+<text x="12" y="112" font-size="11">Mecanismo: remodelação suprimida → microdano não</text>
+<text x="12" y="126" font-size="11">reparado na cortical tracionada</text>
+<text x="12" y="144" font-size="11"><tspan font-weight="bold">Osteonecrose de mandíbula</tspan>: ~1/10.000–1/100.000</text>
+<text x="12" y="158" font-size="11">por ano nas doses de osteoporose (no câncer, 1–15%)</text>
+<text x="12" y="172" font-size="11">Avaliar a boca antes; não adiar tratamento</text>
+<text x="12" y="186" font-size="11">Extração em uso de denosumabe: fazer antes da</text>
+<text x="12" y="200" font-size="11">próxima dose, com cuidados locais, sem suspender</text>
+<text x="12" y="218" font-size="11"><tspan font-weight="bold">Inibidor de aromatase</tspan>: perda óssea rápida →</text>
+<text x="12" y="232" font-size="11">antirreabsortivo com T &lt;-2,0 (zoledrônico/denosumabe;</text>
+<text x="12" y="246" font-size="11">ABCSG-18: denosumabe reduziu fraturas)</text>
+</g>
+<g transform="translate(395,374)">
+<rect width="375" height="256" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Osteomalácia e hipofosfatemias</text>
+<text x="12" y="40" font-size="11">Defeito de mineralização do osteoide (falta Ca ou P)</text>
+<text x="12" y="56" font-size="11"><tspan font-weight="bold">Carencial</tspan>: 25OHD baixa, PTH ↑, Ca e P baixos,</text>
+<text x="12" y="70" font-size="11">FA ↑ (melhor preditor), calciúria baixa; dor óssea,</text>
+<text x="12" y="84" font-size="11">fraqueza proximal, marcha anserina; pseudofraturas</text>
+<text x="12" y="98" font-size="11">de Looser (ramos púbicos, fêmur medial, costelas)</text>
+<text x="12" y="112" font-size="11">→ repor D e cálcio ANTES do antirreabsortivo</text>
+<text x="12" y="130" font-size="11"><tspan font-weight="bold">FGF23 alto</tspan> (perda renal de P, RTP baixa, 1,25D baixa):</text>
+<text x="12" y="144" font-size="11">adulto sem família → osteomalácia induzida por tumor</text>
+<text x="12" y="158" font-size="11">(mesenquimal fosfatúrico, SSTR) → 68Ga-DOTATATE</text>
+<text x="12" y="172" font-size="11">desde a infância + família → hipofosfatêmica ligada</text>
+<text x="12" y="186" font-size="11">ao X (PHEX): baixa estatura, varo, abscessos</text>
+<text x="12" y="200" font-size="11">dentários, entesopatias; burosumabe</text>
+<text x="12" y="218" font-size="11"><tspan font-weight="bold">Hipofosfatasia</tspan> (ALPL): FA BAIXA, B6 (PLP) alta,</text>
+<text x="12" y="232" font-size="11">perda precoce de dentes com raiz, fraturas de estresse</text>
+<text x="12" y="246" font-size="11">→ evitar bisfosfonato (é análogo do pirofosfato)</text>
+</g>
+</svg>
