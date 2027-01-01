@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 560" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="560" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">AR: tratamento por metas e segurança dos MMCD sintéticos</text>
+<g transform="translate(10,34)">
+<rect width="760" height="150" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="380" y="18" text-anchor="middle" font-weight="bold">Tratar por metas (SBR, EULAR 2022, ACR 2021)</text>
+<rect x="12" y="30" width="170" height="108" rx="6" fill="#dbeafe"/>
+<text x="97" y="48" text-anchor="middle" font-weight="bold" font-size="11.5">Início</text>
+<text x="20" y="66" font-size="11">MTX 15 mg/sem, subir</text><text x="20" y="80" font-size="11">em 4–6 sem até 20–25</text><text x="20" y="94" font-size="11">+ ácido fólico</text><text x="20" y="108" font-size="11">+ corticoide baixo, ponte</text><text x="20" y="122" font-size="11">por até 3 meses</text>
+<path d="M186 84 L204 84" stroke="#444" stroke-width="1.5"/><path d="M204 84 l-6 -4 v8 z" fill="#444"/>
+<rect x="208" y="30" width="170" height="108" rx="6" fill="#dbeafe"/>
+<text x="293" y="48" text-anchor="middle" font-weight="bold" font-size="11.5">Avaliar</text>
+<text x="216" y="66" font-size="11">3 meses: melhora ≥50%?</text><text x="216" y="80" font-size="11">6 meses: remissão ou</text><text x="216" y="94" font-size="11">baixa atividade (CDAI ≤10)?</text><text x="216" y="112" font-size="11">Antes: adesão, dose plena,</text><text x="216" y="126" font-size="11">via SC, ácido fólico</text>
+<path d="M382 84 L400 84" stroke="#444" stroke-width="1.5"/><path d="M400 84 l-6 -4 v8 z" fill="#444"/>
+<rect x="404" y="30" width="170" height="108" rx="6" fill="#dbeafe"/>
+<text x="489" y="48" text-anchor="middle" font-weight="bold" font-size="11.5">Sem meta</text>
+<text x="412" y="66" font-size="11"><tspan font-weight="bold">Mau prognóstico</tspan> (FR/CCP</text><text x="412" y="80" font-size="11">altos, erosão, atividade alta)</text><text x="412" y="94" font-size="11">→ biológico ou JAK + MTX</text><text x="412" y="112" font-size="11"><tspan font-weight="bold">Sem</tspan> → outro MMCD ou</text><text x="412" y="126" font-size="11">terapia tripla</text>
+<path d="M578 84 L596 84" stroke="#444" stroke-width="1.5"/><path d="M596 84 l-6 -4 v8 z" fill="#444"/>
+<rect x="600" y="30" width="148" height="108" rx="6" fill="#dbeafe"/>
+<text x="674" y="48" text-anchor="middle" font-weight="bold" font-size="11.5">Remissão ≥6–12 m</text>
+<text x="608" y="66" font-size="11">Tirar corticoide</text><text x="608" y="80" font-size="11">Depois espaçar o</text><text x="608" y="94" font-size="11">biológico (não parar</text><text x="608" y="108" font-size="11">tudo de uma vez)</text><text x="608" y="126" font-size="11" fill="#b91c1c">Meta ≠ negativar FR</text>
+</g>
+<g transform="translate(10,196)">
+<rect width="760" height="354" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+<text x="380" y="18" text-anchor="middle" font-weight="bold">Segurança: o que vigiar em cada um</text>
+<text x="14" y="42" font-size="11.5"><tspan font-weight="bold">Metotrexato</tspan>: mucosite, náusea, transaminases e macrocitose sem ácido fólico; ALT &gt;3x → suspender e investigar (álcool,</text>
+<text x="14" y="56" font-size="11.5">esteatose, hepatites). TFG 30–59 → dose menor; &lt;30 → evitar. Sulfametoxazol-trimetoprima, AINE em dose alta e DRC →</text>
+<text x="14" y="70" font-size="11.5">pancitopenia (resgate com ácido folínico). Pneumonite aguda (vidro fosco, febre, dispneia, nos 1º meses): suspender,</text>
+<text x="14" y="84" font-size="11.5">afastar infecção. Gestação: parar 1–3 meses antes. Hepatite C ativa e hepatopatia: evitar.</text>
+<text x="14" y="108" font-size="11.5"><tspan font-weight="bold">Leflunomida</tspan>: hipertensão (dose-dependente), diarreia, transaminases, perda de peso, neuropatia. Meia-vida de</text>
+<text x="14" y="122" font-size="11.5">semanas (ciclo êntero-hepático): antes de gestar, colestiramina 8 g 3x/dia por 11 dias até teriflunomida &lt;0,02 mg/L</text>
+<text x="14" y="136" font-size="11.5">em duas dosagens. Inibe CYP2C9: potencializa varfarina (RNI alto).</text>
+<text x="14" y="160" font-size="11.5"><tspan font-weight="bold">Sulfassalazina</tspan>: hipersensibilidade e DRESS nas 1ª 4–8 semanas (febre, exantema, eosinofilia, hepatite: suspender</text>
+<text x="14" y="174" font-size="11.5">para sempre); agranulocitose nos 1º meses; oligospermia reversível (~3 meses). Segura na gestação, com ácido fólico.</text>
+<text x="14" y="198" font-size="11.5"><tspan font-weight="bold">Hidroxicloroquina</tspan>: retinopatia (≤5 mg/kg/dia de peso real; exame basal e anual após 5 anos, ou já, se tamoxifeno,</text>
+<text x="14" y="212" font-size="11.5">TFG &lt;60, doença macular; campo visual e OCT). Raras: miocardiopatia (corpos curvilíneos, distúrbio de condução),</text>
+<text x="14" y="226" font-size="11.5">miopatia, hiperpigmentação. Segura na gestação.</text>
+<text x="14" y="250" font-size="11.5"><tspan font-weight="bold">Glicocorticoide</tspan>: menor dose e menor tempo; reduzir até suspender (diabetes, hipertensão, osteoporose, infecção).</text>
+<rect x="14" y="266" width="732" height="78" rx="6" fill="#fef3c7"/>
+<text x="24" y="284" font-weight="bold" font-size="11.5">Gestação e fertilidade</text>
+<text x="24" y="302" font-size="11.5">Permitidos: HCQ, SSZ (+ folato), azatioprina, prednisona baixa, anti-TNF (certolizumabe no período todo; os demais até o 2º–3º trimestre).</text>
+<text x="24" y="318" font-size="11.5">Proibidos: MTX (parar 1–3 meses antes), leflunomida (washout), micofenolato, ciclofosfamida, JAK.</text>
+<text x="24" y="334" font-size="11.5">Homem: SSZ reduz espermatozoides (reversível); MTX em homens é permitido pelas diretrizes ACR 2020.</text>
+</g>
+</svg>
