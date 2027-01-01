@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 620" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="620" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Esclerose sistêmica: critérios, anticorpos, órgãos e tratamento</text>
+<g transform="translate(10,34)">
+<rect width="375" height="270" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Critérios ACR/EULAR 2013 (≥9)</text>
+<text x="12" y="40" font-size="11">Espessamento dos dedos das 2 mãos proximal às MCF .... 9</text>
+<text x="12" y="54" font-size="11">Dedos: edemaciados 2 OU esclerodactilia distal às MCF 4</text>
+<text x="12" y="68" font-size="11">Polpa: úlcera 2 OU cicatriz estrelada 3</text>
+<text x="12" y="82" font-size="11">Telangiectasias 2 · Capilaroscopia alterada 2</text>
+<text x="12" y="96" font-size="11">HAP e/ou doença intersticial 2 · Raynaud 3</text>
+<text x="12" y="110" font-size="11">Anticentrômero, anti-Scl-70 ou anti-RNA pol III ......... 3</text>
+<text x="12" y="132" font-size="11.5" font-weight="bold">Formas cutâneas</text>
+<text x="12" y="148" font-size="11"><tspan font-weight="bold">Limitada</tspan>: distal a cotovelos e joelhos (face pode); CREST</text>
+<text x="12" y="162" font-size="11"><tspan font-weight="bold">Difusa</tspan>: proximal a cotovelos/joelhos ou tronco; atritos</text>
+<text x="12" y="176" font-size="11">tendíneos; órgãos nos primeiros 3–5 anos</text>
+<text x="12" y="196" font-size="11.5" font-weight="bold">Capilaroscopia (padrão SD)</text>
+<text x="12" y="212" font-size="11">Precoce: megacapilares, micro-hemorragias; ativo: + perda;</text>
+<text x="12" y="226" font-size="11">tardio: áreas avasculares, ramificações; Raynaud primário: normal</text>
+<text x="12" y="246" font-size="11.5"><tspan font-weight="bold">mRSS</tspan>: 17 áreas, 0–3 cada (máximo 51); acompanha a pele</text>
+<text x="12" y="262" font-size="11">da forma difusa; piora rápida = prognóstico pior</text>
+</g>
+<g transform="translate(395,34)">
+<rect width="375" height="270" rx="8" fill="#fdf4ff" stroke="#a21caf"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Anticorpo → fenótipo</text>
+<text x="12" y="40" font-size="11"><tspan font-weight="bold">Anticentrômero</tspan>: limitada, calcinose, telangiectasia,</text>
+<text x="12" y="54" font-size="11">HAP tardia (DLCO isolada baixa, CVF/DLCO &gt;1,6)</text>
+<text x="12" y="72" font-size="11"><tspan font-weight="bold">Anti-Scl-70</tspan> (topoisomerase I; FAN pontilhado fino com</text>
+<text x="12" y="86" font-size="11">nucléolo, AC-29): difusa, doença intersticial progressiva</text>
+<text x="12" y="104" font-size="11"><tspan font-weight="bold">Anti-RNA pol III</tspan>: difusa rápida, crise renal, câncer</text>
+<text x="12" y="118" font-size="11">(mama) próximo ao início; ectasia vascular antral</text>
+<text x="12" y="136" font-size="11"><tspan font-weight="bold">Anti-PM-Scl</tspan> (nucleolar homogêneo): sobreposição com</text>
+<text x="12" y="150" font-size="11">miosite, mãos de mecânico, doença intersticial</text>
+<text x="12" y="168" font-size="11"><tspan font-weight="bold">Anti-U3RNP (fibrilarina)</tspan>: HAP, homem, afrodescendente</text>
+<text x="12" y="186" font-size="11"><tspan font-weight="bold">Anti-Th/To</tspan>: limitada com HAP e intersticial</text>
+<text x="12" y="208" font-size="11.5" font-weight="bold">Diferenciais (sem Raynaud, capilaroscopia normal)</text>
+<text x="12" y="224" font-size="11">Fasciíte eosinofílica (sinal do sulco, eosinofilia, poupa dedos)</text>
+<text x="12" y="238" font-size="11">Fibrose nefrogênica (gadolínio + DRC), escleromixedema</text>
+<text x="12" y="252" font-size="11">(paraproteína), escleredema (diabetes), morfeia (placas)</text>
+</g>
+<g transform="translate(10,314)">
+<rect width="760" height="296" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+<text x="380" y="18" text-anchor="middle" font-weight="bold">Órgãos: rastreio e tratamento (EULAR 2023)</text>
+<text x="14" y="40" font-size="11.5"><tspan font-weight="bold">Raynaud</tspan>: nifedipina (1ª linha) → inibidor de PDE-5 → prostanoide EV. <tspan font-weight="bold">Úlcera ativa</tspan>: PDE-5 ou iloprosta EV cicatrizam;</text>
+<text x="14" y="54" font-size="11.5"><tspan font-weight="bold">bosentana</tspan> previne NOVAS úlceras (RAPIDS), não cicatriza; transaminases mensais (hepatotóxica), teratogênica.</text>
+<text x="14" y="76" font-size="11.5"><tspan font-weight="bold">Crise renal</tspan>: hipertensão abrupta, lesão renal, microangiopatia; risco: difusa inicial, RNA pol III, prednisona ≥15 mg.</text>
+<text x="14" y="90" font-size="11.5">IECA (captopril) titulado ao máximo, MANTER mesmo em diálise (recuperação em até 2 anos); não usar BRA no lugar.</text>
+<text x="14" y="112" font-size="11.5"><tspan font-weight="bold">Intersticial</tspan>: TCAR + prova de função anual; micofenolato 1ª linha (SLS II); ciclofosfamida; tocilizumabe preserva CVF</text>
+<text x="14" y="126" font-size="11.5">(focuSSced, falhou no mRSS); nintedanibe reduz queda da CVF (SENSCIS); rituximabe. Metotrexato não trata o pulmão.</text>
+<text x="14" y="148" font-size="11.5"><tspan font-weight="bold">HAP</tspan>: rastreio anual (eco, DLCO, NT-proBNP; DETECT); confirmar com cateterismo direito (PAPm &gt;20, POAP ≤15, RVP &gt;2 Wood).</text>
+<text x="14" y="162" font-size="11.5">Tratamento inicial combinado: antagonista de endotelina + inibidor de PDE-5 (AMBITION); bloqueador de cálcio não serve.</text>
+<text x="14" y="184" font-size="11.5"><tspan font-weight="bold">Coração</tspan>: fibrose miocárdica, arritmia, bloqueio; RM com realce tardio + Holter; troponina e NT-proBNP.</text>
+<text x="14" y="206" font-size="11.5"><tspan font-weight="bold">Trato digestivo</tspan>: esôfago (aperistalse distal, refluxo: IBP dose plena, procinético); supercrescimento bacteriano (diarreia,</text>
+<text x="14" y="220" font-size="11.5">B12 baixa, folato alto, teste do hidrogênio: antibiótico rotativo); ectasia vascular antral (anemia: argônio).</text>
+<text x="14" y="242" font-size="11.5"><tspan font-weight="bold">Pele difusa progressiva</tspan>: micofenolato, metotrexato, ciclofosfamida, rituximabe; refratária e sem dano cardíaco grave:</text>
+<text x="14" y="256" font-size="11.5">transplante autólogo de células-tronco (ASTIS, SCOT: melhor sobrevida em longo prazo, reverte fibrose).</text>
+<text x="14" y="278" font-size="11.5"><tspan font-weight="bold">Prognóstico pior</tspan>: homem, difusa, intersticial extensa, HAP, coração, crise renal, PCR alta. Corticoide &gt;15 mg: evitar.</text>
+</g>
+</svg>
