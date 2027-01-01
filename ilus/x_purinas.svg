@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#334155"/></marker></defs>
+<rect width="800" height="600" fill="#fff"/>
+<text x="400" y="22" text-anchor="middle" font-weight="bold" font-size="15">Sintéticos: onde cada um age no metabolismo do linfócito</text>
+<g transform="translate(10,36)">
+<rect width="385" height="255" rx="8" fill="#eff6ff" stroke="#2563eb"/>
+<text x="12" y="20" font-weight="bold" fill="#1d4ed8">Folato e metotrexato</text>
+<text x="12" y="42">Ácido fólico (dieta) → DHF</text>
+<line x1="60" y1="48" x2="60" y2="70" stroke="#334155" marker-end="url(#a)"/>
+<text x="70" y="62" fill="#b91c1c">DHFR: inibida por MTX e trimetoprima</text>
+<text x="12" y="84">THF (folato reduzido) → timidina e purinas</text>
+<text x="12" y="104" fill="#15803d">Leucovorina (folínico) já é reduzido: entra sem DHFR</text>
+<text x="12" y="128" font-weight="bold">Dose baixa (AR): MTX-poliglutamato</text>
+<text x="12" y="146">inibe ATIC → acúmulo de AICAR → inibe AMP desaminase</text>
+<text x="12" y="162">→ adenosina extracelular → receptor A2A → anti-inflamatório</text>
+<text x="12" y="186" font-weight="bold">Toxicidade (mucosite, pancitopenia, macrocitose)</text>
+<text x="12" y="203">TFG baixa (eliminação renal), idoso, hipoalbuminemia,</text>
+<text x="12" y="219">SMX-TMP (2ª antifolato + menos secreção tubular), dose diária</text>
+<text x="12" y="238" fill="#15803d">Resgate: leucovorina; glucarpidase se nível alto e IRA</text>
+</g>
+<g transform="translate(405,36)">
+<rect width="385" height="255" rx="8" fill="#fef3c7" stroke="#b45309"/>
+<text x="12" y="20" font-weight="bold" fill="#92400e">Azatioprina: três destinos da 6-MP</text>
+<text x="12" y="42">Azatioprina → 6-mercaptopurina (6-MP)</text>
+<line x1="60" y1="48" x2="20" y2="80" stroke="#334155" marker-end="url(#a)"/>
+<line x1="90" y1="48" x2="180" y2="80" stroke="#334155" marker-end="url(#a)"/>
+<line x1="120" y1="48" x2="320" y2="80" stroke="#334155" marker-end="url(#a)"/>
+<text x="8" y="96" font-size="11">XO → ácido</text><text x="8" y="110" font-size="11">tioúrico (inativo)</text>
+<text x="140" y="96" font-size="11">HGPRT → 6-TGN</text><text x="140" y="110" font-size="11">(ativo, mielotóxico)</text>
+<text x="280" y="96" font-size="11">TPMT → 6-MMP</text><text x="280" y="110" font-size="11">(hepatotóxico)</text>
+<text x="12" y="138" fill="#b91c1c">Alopurinol/febuxostate inibem XO → desvio para 6-TGN</text>
+<text x="12" y="154" fill="#b91c1c">→ aplasia: reduzir AZA a 25–33% ou evitar a combinação</text>
+<text x="12" y="176" fill="#b91c1c">TPMT baixa (europeus) → 6-TGN alto</text>
+<text x="12" y="194" fill="#b91c1c">NUDT15 perda de função (asiáticos, hispânicos): não</text>
+<text x="12" y="210" fill="#b91c1c">desfosforila 6-TGTP → mielotoxicidade com TPMT normal</text>
+<text x="12" y="236">Genotipar TPMT e NUDT15 antes, quando possível</text>
+</g>
+<g transform="translate(10,300)">
+<rect width="385" height="290" rx="8" fill="#ecfdf5" stroke="#059669"/>
+<text x="12" y="20" font-weight="bold" fill="#047857">Nucleotídeos: por que poupa outras células</text>
+<text x="12" y="42" font-weight="bold">Purinas (guanosina)</text>
+<text x="12" y="58">IMP → IMPDH → GMP (IMPDH inibida pelo micofenolato)</text>
+<text x="12" y="74">Linfócitos dependem da síntese de novo;</text>
+<text x="12" y="90">outras células usam a via de salvamento (HGPRT).</text>
+<text x="12" y="106">Isoforma IMPDH-II predomina em linfócitos ativados.</text>
+<text x="12" y="132" font-weight="bold">Pirimidinas</text>
+<text x="12" y="148">di-hidro-orotato → DHODH (mitocôndria) → orotato</text>
+<text x="12" y="164">DHODH inibida pela teriflunomida (metabólito da leflunomida)</text>
+<text x="12" y="180">Meia-vida longa (~2 semanas, até 2 anos por ciclo</text>
+<text x="12" y="196">êntero-hepático) e teratogênica em animais:</text>
+<text x="12" y="212" fill="#15803d">colestiramina 8 g 3×/dia por 11 dias → nível &lt;0,02 mg/L</text>
+<text x="12" y="238" font-weight="bold">Ciclofosfamida (pró-fármaco, CYP)</text>
+<text x="12" y="254">→ mostarda fosforamida (alquila DNA) + acroleína</text>
+<text x="12" y="270" fill="#15803d">acroleína → cistite, câncer de bexiga: mesna, água, pulsos EV</text>
+</g>
+<g transform="translate(405,300)">
+<rect width="385" height="290" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+<text x="12" y="20" font-weight="bold" fill="#6d28d9">Sinal do receptor de célula T</text>
+<text x="12" y="42">TCR → cálcio → calcineurina (fosfatase)</text>
+<text x="12" y="58">→ desfosforila NFAT → NFAT entra no núcleo → IL-2</text>
+<text x="12" y="78" fill="#b91c1c">Ciclosporina + ciclofilina inibem calcineurina</text>
+<text x="12" y="94" fill="#b91c1c">Tacrolimo + FKBP12 inibem calcineurina</text>
+<text x="12" y="110" fill="#b91c1c">Voclosporina: análogo da ciclosporina, dose fixa</text>
+<text x="12" y="128">Tóxico: vasoconstrição aferente → TFG cai (reversível),</text>
+<text x="12" y="144">HAS, K↑, Mg↓, tremor, hiperglicemia (tacrolimo)</text>
+<text x="12" y="170">IL-2R → mTOR → ciclo celular (G1 → S)</text>
+<text x="12" y="186" fill="#b91c1c">Sirolimo/everolimo + FKBP12 inibem mTOR (não calcineurina)</text>
+<text x="12" y="202">Tóxico: dislipidemia, aftas, proteinúria, edema,</text>
+<text x="12" y="218">cicatrização lenta, pneumonite; menos câncer de pele</text>
+<text x="12" y="244" font-weight="bold">Outros</text>
+<text x="12" y="260">HCQ: pH lisossomal ↑, TLR7/9 → menos IFN tipo I</text>
+<text x="12" y="276">Apremilaste: PDE4 → AMPc ↑ → menos TNF, IL-23, IL-17</text>
+</g>
+</svg>

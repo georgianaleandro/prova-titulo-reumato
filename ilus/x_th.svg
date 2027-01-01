@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#334155"/></marker></defs>
+<rect width="800" height="520" fill="#fff"/>
+<text x="400" y="22" text-anchor="middle" font-weight="bold" font-size="15">Linfócito T CD4 virgem: citocina → STAT → fator de transcrição → linhagem</text>
+<circle cx="90" cy="260" r="48" fill="#e2e8f0" stroke="#475569"/>
+<text x="90" y="256" text-anchor="middle" font-weight="bold">T CD4</text><text x="90" y="272" text-anchor="middle">virgem</text>
+<g font-size="11.5">
+<line x1="140" y1="250" x2="300" y2="70" stroke="#334155" marker-end="url(#a)"/>
+<line x1="140" y1="255" x2="300" y2="155" stroke="#334155" marker-end="url(#a)"/>
+<line x1="140" y1="260" x2="300" y2="240" stroke="#334155" marker-end="url(#a)"/>
+<line x1="140" y1="265" x2="300" y2="325" stroke="#334155" marker-end="url(#a)"/>
+<line x1="140" y1="270" x2="300" y2="410" stroke="#334155" marker-end="url(#a)"/>
+<text x="168" y="130" fill="#475569">IL-12, IFN-γ</text>
+<text x="200" y="190" fill="#475569">IL-4</text>
+<text x="190" y="240" fill="#475569">IL-6, TGF-β, IL-23</text>
+<text x="190" y="300" fill="#475569">TGF-β, IL-2</text>
+<text x="170" y="380" fill="#475569">IL-6, IL-21</text>
+<rect x="305" y="42" width="480" height="62" rx="6" fill="#fee2e2" stroke="#dc2626"/>
+<text x="315" y="60" font-weight="bold">Th1 · STAT4 (e STAT1) → T-bet</text>
+<text x="315" y="77">IFN-γ → ativa macrófagos (micobactérias, granuloma); SAM/LHH</text>
+<text x="315" y="94">Alvos: emapalumabe (anti-IFN-γ); ustequinumabe (IL-12 p40); JAK</text>
+<rect x="305" y="114" width="480" height="62" rx="6" fill="#fef9c3" stroke="#ca8a04"/>
+<text x="315" y="132" font-weight="bold">Th2 · STAT6 → GATA-3</text>
+<text x="315" y="149">IL-4, IL-5, IL-13 → eosinófilos, IgE (GEPA, asma); ILC2 também</text>
+<text x="315" y="166">Alvos: mepolizumabe (IL-5), benralizumabe (IL-5R), dupilumabe (IL-4Rα)</text>
+<rect x="305" y="186" width="480" height="78" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+<text x="315" y="204" font-weight="bold">Th17 · STAT3 → RORγt</text>
+<text x="315" y="221">IL-17A/F, IL-22 → neutrófilos, peptídeos antimicrobianos, osso novo</text>
+<text x="315" y="238">IL-23 (dendrítica) expande e mantém; T γδ e ILC3 também fazem IL-17</text>
+<text x="315" y="255">Alvos: secuquinumabe, ixequizumabe, bimequizumabe; anti-IL-23; IL-6R</text>
+<rect x="305" y="274" width="480" height="78" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+<text x="315" y="292" font-weight="bold">Treg (CD25 alto) · STAT5 → FoxP3</text>
+<text x="315" y="309">IL-10, TGF-β, CTLA-4 → tolerância; dependem de IL-2 (não produzem)</text>
+<text x="315" y="326">LES: IL-2 baixa → menos Treg → IL-2 em dose baixa expande Treg</text>
+<text x="315" y="343">Mutação FOXP3 = IPEX; Th17 e Treg competem (RORγt × FoxP3)</text>
+<rect x="305" y="362" width="480" height="78" rx="6" fill="#f3e8ff" stroke="#9333ea"/>
+<text x="315" y="380" font-weight="bold">T folicular auxiliar (Tfh) · STAT3 → Bcl-6</text>
+<text x="315" y="397">CXCR5, PD-1, ICOS, IL-21 → centro germinativo, plasmócito, autoanticorpo</text>
+<text x="315" y="414">Sjögren (centros germinativos ectópicos, linfoma), LES</text>
+<text x="315" y="431">Bcl-6 reprime Blimp-1 (que faz plasmócito e inibe Tfh)</text>
+</g>
+<rect x="10" y="455" width="780" height="56" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+<text x="20" y="474" font-weight="bold">Inato (pDC, LES):</text><text x="130" y="474">imunocomplexo com DNA/RNA → endossomo → TLR7/9 → MyD88 → IRF7 → IFN-α em massa</text>
+<text x="20" y="492">Hidroxicloroquina eleva o pH do endossomo e reduz esse sinal; anifrolumabe bloqueia o receptor (IFNAR1).</text>
+<text x="20" y="506" font-size="11" fill="#475569">IRF5 e STAT4 são genes de risco do LES; NFAT, NF-κB e AP-1 sinalizam a ativação do linfócito.</text>
+</svg>
