@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 540" font-family="Arial,Helvetica,sans-serif" font-size="11.5">
+<defs>
+<radialGradient id="gn" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#15803d"/></radialGradient>
+</defs>
+<rect width="780" height="540" fill="#0b1220"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15" fill="#fff">FAN em HEp-2 (ICAP): o desenho da célula sugere o anticorpo</text>
+<text x="390" y="40" text-anchor="middle" font-size="11" fill="#cbd5e1">Cada quadro: célula em interfase (núcleo) e, à direita, célula em mitose (placa metafásica = cromossomos)</text>
+<g id="cards" fill="#e2e8f0">
+<!-- AC-1 -->
+<g transform="translate(10,52)"><rect width="185" height="150" rx="6" fill="#111827" stroke="#334155"/>
+<ellipse cx="55" cy="60" rx="38" ry="30" fill="url(#gn)"/><rect x="120" y="40" width="40" height="40" rx="8" fill="#22c55e"/>
+<text x="8" y="112" font-weight="bold" fill="#fff">AC-1 homogêneo</text><text x="8" y="127" fill="#cbd5e1">placa CORADA: dsDNA,</text><text x="8" y="141" fill="#cbd5e1">nucleossomo, histona</text></g>
+<!-- AC-2 -->
+<g transform="translate(200,52)"><rect width="185" height="150" rx="6" fill="#111827" stroke="#334155"/>
+<ellipse cx="55" cy="60" rx="38" ry="30" fill="#14532d"/>
+<g fill="#4ade80"><circle cx="38" cy="50" r="2.5"/><circle cx="50" cy="44" r="2"/><circle cx="62" cy="52" r="3"/><circle cx="72" cy="62" r="2"/><circle cx="44" cy="66" r="3"/><circle cx="58" cy="72" r="2.5"/><circle cx="30" cy="60" r="2"/><circle cx="66" cy="42" r="2.5"/><circle cx="52" cy="58" r="2"/><circle cx="80" cy="54" r="2"/></g>
+<rect x="120" y="40" width="40" height="40" rx="8" fill="#16a34a"/>
+<text x="8" y="112" font-weight="bold" fill="#fff">AC-2 pontilhado fino denso</text><text x="8" y="127" fill="#cbd5e1">anti-DFS70: comum em sadios;</text><text x="8" y="141" fill="#cbd5e1">isolado, fala CONTRA doença</text></g>
+<!-- AC-3 -->
+<g transform="translate(390,52)"><rect width="185" height="150" rx="6" fill="#111827" stroke="#334155"/>
+<ellipse cx="55" cy="60" rx="38" ry="30" fill="#052e16"/>
+<g fill="#86efac"><circle cx="34" cy="50" r="3"/><circle cx="46" cy="66" r="3"/><circle cx="58" cy="46" r="3"/><circle cx="70" cy="64" r="3"/><circle cx="62" cy="76" r="3"/><circle cx="40" cy="78" r="3"/><circle cx="78" cy="52" r="3"/><circle cx="52" cy="56" r="3"/></g>
+<g fill="#86efac"><circle cx="132" cy="58" r="3"/><circle cx="140" cy="60" r="3"/><circle cx="148" cy="58" r="3"/><circle cx="136" cy="66" r="3"/><circle cx="144" cy="66" r="3"/></g>
+<text x="8" y="112" font-weight="bold" fill="#fff">AC-3 centromérico</text><text x="8" y="127" fill="#cbd5e1">40 a 80 pontos; esclerose</text><text x="8" y="141" fill="#cbd5e1">limitada, HAP tardia, CBP</text></g>
+<!-- AC-4/5 -->
+<g transform="translate(580,52)"><rect width="190" height="150" rx="6" fill="#111827" stroke="#334155"/>
+<ellipse cx="55" cy="60" rx="38" ry="30" fill="#052e16"/>
+<g fill="#4ade80"><circle cx="36" cy="50" r="5"/><circle cx="52" cy="62" r="6"/><circle cx="68" cy="48" r="5"/><circle cx="72" cy="68" r="5"/><circle cx="42" cy="72" r="5"/><circle cx="58" cy="42" r="4"/></g>
+<rect x="120" y="40" width="40" height="40" rx="8" fill="#0b1220" stroke="#334155"/>
+<text x="8" y="112" font-weight="bold" fill="#fff">AC-4 fino / AC-5 grosso</text><text x="8" y="127" fill="#cbd5e1">placa NÃO corada. Fino: Ro, La.</text><text x="8" y="141" fill="#cbd5e1">Grosso: Sm, U1RNP</text></g>
+<!-- nucleolares -->
+<g transform="translate(10,210)"><rect width="375" height="150" rx="6" fill="#111827" stroke="#334155"/>
+<ellipse cx="50" cy="55" rx="34" ry="27" fill="#052e16"/><ellipse cx="44" cy="50" rx="9" ry="7" fill="#4ade80"/><ellipse cx="60" cy="62" rx="8" ry="6" fill="#4ade80"/>
+<ellipse cx="160" cy="55" rx="34" ry="27" fill="#052e16"/><g fill="#4ade80"><circle cx="150" cy="48" r="3"/><circle cx="156" cy="52" r="3"/><circle cx="153" cy="57" r="3"/><circle cx="170" cy="60" r="3"/><circle cx="175" cy="64" r="3"/><circle cx="168" cy="66" r="3"/></g>
+<ellipse cx="270" cy="55" rx="34" ry="27" fill="#052e16"/><g fill="#a7f3d0"><circle cx="262" cy="50" r="2"/><circle cx="280" cy="62" r="2"/></g>
+<text x="12" y="100" font-weight="bold" fill="#fff">AC-8 homogêneo</text><text x="12" y="114" fill="#cbd5e1">PM/Scl (sobreposição</text><text x="12" y="128" fill="#cbd5e1">com miosite), Th/To (HAP)</text>
+<text x="128" y="100" font-weight="bold" fill="#fff">AC-9 aglomerado</text><text x="128" y="114" fill="#cbd5e1">fibrilarina (U3RNP): difusa,</text><text x="128" y="128" fill="#cbd5e1">afrodescendente, HAP, coração</text>
+<text x="244" y="100" font-weight="bold" fill="#fff">AC-10 pontilhado</text><text x="244" y="114" fill="#cbd5e1">RNA polimerase I e III,</text><text x="244" y="128" fill="#cbd5e1">NOR-90 (crise renal na III)</text></g>
+<!-- citoplasmáticos -->
+<g transform="translate(390,210)"><rect width="380" height="150" rx="6" fill="#111827" stroke="#334155"/>
+<ellipse cx="60" cy="55" rx="46" ry="34" fill="#15803d" opacity="0.7"/><ellipse cx="60" cy="55" rx="20" ry="15" fill="#052e16"/>
+<ellipse cx="185" cy="55" rx="46" ry="34" fill="#052e16"/><g fill="#4ade80"><circle cx="160" cy="44" r="2.5"/><circle cx="170" cy="70" r="2.5"/><circle cx="210" cy="46" r="2.5"/><circle cx="206" cy="70" r="2.5"/><circle cx="150" cy="58" r="2.5"/><circle cx="222" cy="58" r="2.5"/></g><ellipse cx="185" cy="55" rx="20" ry="15" fill="#0b1220"/>
+<ellipse cx="310" cy="55" rx="46" ry="34" fill="#052e16"/><path d="M272 48 Q290 30 310 44 Q330 30 348 50 M274 62 Q292 78 312 64 Q332 80 346 60" stroke="#4ade80" stroke-width="2.5" fill="none"/><ellipse cx="310" cy="55" rx="20" ry="15" fill="#0b1220"/>
+<text x="10" y="106" font-weight="bold" fill="#fff">AC-19 fino denso</text><text x="10" y="120" fill="#cbd5e1">P ribossomal (psicose</text><text x="10" y="134" fill="#cbd5e1">no LES), SRP (miopatia)</text>
+<text x="136" y="106" font-weight="bold" fill="#fff">AC-20 fino</text><text x="136" y="120" fill="#cbd5e1">Jo-1 e outras</text><text x="136" y="134" fill="#cbd5e1">antissintetases</text>
+<text x="262" y="106" font-weight="bold" fill="#fff">AC-21 reticular</text><text x="262" y="120" fill="#cbd5e1">antimitocôndria:</text><text x="262" y="134" fill="#cbd5e1">colangite biliar</text></g>
+</g>
+<!-- regras -->
+<rect x="10" y="368" width="375" height="164" rx="6" fill="#111827" stroke="#334155"/>
+<text x="20" y="388" font-weight="bold" fill="#fff">Regras de leitura</text>
+<g fill="#e2e8f0">
+<text x="20" y="408">• FAN 1:80 em 10 a 15% das pessoas sadias (mais</text><text x="30" y="422">mulheres e idosos); 1:160 em cerca de 5%.</text>
+<text x="20" y="442">• FAN negativo NÃO afasta anti-Ro (o antígeno é</text><text x="30" y="456">pouco expresso na HEp-2): pedir ensaio específico.</text>
+<text x="20" y="476">• O padrão sugere, não confirma: confirmar com</text><text x="30" y="490">ensaio antígeno-específico.</text>
+<text x="20" y="510">• Título do FAN não serve para monitorar atividade;</text><text x="30" y="524">anti-dsDNA e complemento, sim (LES).</text>
+</g>
+<!-- linha do tempo -->
+<rect x="390" y="368" width="380" height="164" rx="6" fill="#111827" stroke="#334155"/>
+<text x="400" y="388" font-weight="bold" fill="#fff">LES pré-clínico (Arbuckle, NEJM 2003)</text>
+<line x1="410" y1="440" x2="755" y2="440" stroke="#94a3b8" stroke-width="2"/>
+<text x="410" y="458" fill="#cbd5e1" font-size="10.5">anos antes</text><text x="720" y="458" fill="#fbbf24" font-size="10.5">início</text>
+<circle cx="440" cy="440" r="6" fill="#4ade80"/><text x="420" y="424" fill="#e2e8f0">FAN, Ro, La, aPL</text><text x="428" y="476" fill="#cbd5e1" font-size="10.5">~3 anos</text>
+<circle cx="580" cy="440" r="6" fill="#60a5fa"/><text x="560" y="424" fill="#e2e8f0">anti-dsDNA</text><text x="565" y="476" fill="#cbd5e1" font-size="10.5">~2 anos</text>
+<circle cx="700" cy="440" r="6" fill="#f87171"/><text x="650" y="412" fill="#e2e8f0">Sm, U1RNP</text><text x="680" y="476" fill="#cbd5e1" font-size="10.5">meses</text>
+<text x="400" y="500" fill="#e2e8f0">Anticorpos surgem em média 3 anos (até 9) antes</text><text x="400" y="516" fill="#e2e8f0">dos sintomas; o acúmulo marca a proximidade.</text>
+</svg>
