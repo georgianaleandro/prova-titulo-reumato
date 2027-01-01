@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 606" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="606" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Fibromialgia, dor miofascial e neuropatias compressivas</text>
+<g transform="translate(10,34)">
+<rect width="375" height="300" rx="8" fill="#fdf4ff" stroke="#a21caf"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Critérios ACR 2016 (fibromialgia)</text>
+<text x="12" y="40" font-size="11.5"><tspan font-weight="bold">WPI</tspan> (0–19 áreas) em 5 regiões:</text>
+<text x="12" y="54" font-size="11">superior E e D: mandíbula, cintura escapular, braço, antebraço</text>
+<text x="12" y="68" font-size="11">inferior E e D: quadril/nádega, coxa, perna</text>
+<text x="12" y="82" font-size="11">axial: cervical, dorso alto, lombar, tórax, abdome</text>
+<text x="12" y="102" font-size="11.5"><tspan font-weight="bold">SSS</tspan> (0–12): fadiga + sono não reparador + cognição</text>
+<text x="12" y="116" font-size="11.5">(0 a 3 cada) + cefaleia, dor/cólica abdominal baixa,</text>
+<text x="12" y="130" font-size="11.5">depressão nos últimos 6 meses (1 cada)</text>
+<text x="12" y="152" font-size="11.5" font-weight="bold">Preenche se todos:</text>
+<text x="12" y="168" font-size="11.5">1. WPI ≥7 e SSS ≥5, OU WPI 4–6 e SSS ≥9</text>
+<text x="12" y="184" font-size="11.5">2. Dor generalizada: ≥4 de 5 regiões (mandíbula, tórax e</text>
+<text x="12" y="198" font-size="11.5">    abdome não contam para esta regra)</text>
+<text x="12" y="214" font-size="11.5">3. Sintomas há ≥3 meses</text>
+<text x="12" y="230" font-size="11.5">4. Vale mesmo com outra doença (AR, LES, artrose)</text>
+<text x="12" y="254" font-size="11.5"><tspan font-weight="bold">Prevalência</tspan> 2–3%, mulheres; cefaleia, intestino</text>
+<text x="12" y="268" font-size="11.5">irritável, ansiedade, depressão, sono ruim. Pontos</text>
+<text x="12" y="282" font-size="11.5">dolorosos (1990) não são mais exigidos.</text>
+</g>
+<g transform="translate(395,34)">
+<rect width="375" height="300" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Mecanismo e tratamento</text>
+<text x="12" y="40" font-size="11.5"><tspan font-weight="bold">Sensibilização central</tspan> (dor nociplástica):</text>
+<text x="12" y="54" font-size="11.5">substância P e glutamato altos no líquor, menos</text>
+<text x="12" y="68" font-size="11.5">inibição descendente (serotonina, noradrenalina),</text>
+<text x="12" y="82" font-size="11.5">RM funcional com resposta ampliada; sem dano tecidual</text>
+<text x="12" y="104" font-size="11.5" font-weight="bold">EULAR 2016</text>
+<text x="12" y="120" font-size="11.5"><tspan fill="#15803d" font-weight="bold">Forte a favor</tspan>: exercício (aeróbico + força, gradual)</text>
+<text x="12" y="136" font-size="11.5"><tspan fill="#15803d" font-weight="bold">Fraca a favor</tspan>: TCC, hidroterapia, meditação,</text>
+<text x="12" y="150" font-size="11.5">amitriptilina baixa dose (sono), duloxetina e milnaciprana</text>
+<text x="12" y="164" font-size="11.5">(dor + depressão), pregabalina (sono), ciclobenzaprina,</text>
+<text x="12" y="178" font-size="11.5">tramadol</text>
+<text x="12" y="194" font-size="11.5"><tspan fill="#b91c1c" font-weight="bold">Contra</tspan>: AINE, opioide forte (hiperalgesia), corticoide</text>
+<text x="12" y="216" font-size="11.5"><tspan font-weight="bold">Pregabalina/gabapentina</tspan>: subunidade α2δ do canal</text>
+<text x="12" y="230" font-size="11.5">de cálcio; eliminação renal (ajustar); sono, tontura, edema</text>
+<text x="12" y="252" font-size="11.5"><tspan font-weight="bold">Antes de rotular</tspan>: TSH (hipotireoidismo com CPK alta),</text>
+<text x="12" y="266" font-size="11.5">hemograma, VHS/PCR, CPK; não pedir FAN sem clínica</text>
+<text x="12" y="286" font-size="11.5">Explicar: dor real, processamento, movimento é seguro</text>
+</g>
+<g transform="translate(10,344)">
+<rect width="760" height="252" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+<text x="380" y="18" text-anchor="middle" font-weight="bold">Dor miofascial e neuropatias compressivas</text>
+<text x="14" y="40" font-size="11.5"><tspan font-weight="bold">Miofascial</tspan>: banda tensa com ponto-gatilho que reproduz a dor referida e dá resposta contrátil local; regional (trapézio → têmpora,</text>
+<text x="14" y="54" font-size="11.5">levantador da escápula → occipício, infraespinal → face anterior do ombro). Tratar o ponto-gatilho (agulhamento, anestésico),</text>
+<text x="14" y="68" font-size="11.5">ergonomia e fatores que perpetuam (anemia ferropriva, hipotireoidismo, vitamina D baixa, sono ruim).</text>
+<text x="14" y="88" font-size="11.5"><tspan font-weight="bold">Túnel do carpo</tspan> (mediano): 1º a 3º dedos à noite; Phalen (~70% sensível) &gt; Tinel (~50%); Durkan. Causas: gestação, hipotireoidismo,</text>
+<text x="14" y="102" font-size="11.5">diabetes, AR (tenossinovite). Leve: órtese noturna com punho NEUTRO, infiltração. Atrofia tenar ou desnervação na ENMG → cirurgia.</text>
+<text x="14" y="124" font-size="11.5"><tspan font-weight="bold">Ulnar no cotovelo</tspan>: 4º e 5º dedos, dorso ulnar da mão afetado, Tinel na goteira, condução lenta no cotovelo. <tspan font-weight="bold">Canal de Guyon</tspan>: dorso</text>
+<text x="14" y="138" font-size="11.5">poupado (ramo cutâneo dorsal sai antes), ciclistas. <tspan font-weight="bold">Froment</tspan>: adutor do polegar fraco (ulnar) → flexor longo do polegar compensa.</text>
+<text x="14" y="160" font-size="11.5"><tspan font-weight="bold">Fibular na cabeça da fíbula</tspan>: pé caído com dorsiflexão e EVERSÃO fracas, inversão normal (L5 enfraquece a inversão também);</text>
+<text x="14" y="174" font-size="11.5">perda de peso, pernas cruzadas, gesso. <tspan font-weight="bold">Túnel do tarso</tspan> (tibial): queimação plantar, Tinel atrás do maléolo medial.</text>
+<text x="14" y="196" font-size="11.5"><tspan font-weight="bold">Cutâneo femoral lateral</tspan> (meralgia): face anterolateral da coxa, só sensitiva; obesidade, cinto, gestação.</text>
+<text x="14" y="218" font-size="11.5"><tspan font-weight="bold">ENMG</tspan> localiza a lesão (punho, cotovelo, raiz) e separa de polineuropatia (diabetes), e gradua: leve (sensitiva), moderada</text>
+<text x="14" y="232" font-size="11.5">(motora também), grave (perda axonal, fibrilação). Dúvida entre punho, raiz e polineuropatia: ENMG de membros superiores e inferiores.</text>
+</g>
+</svg>
