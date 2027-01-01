@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 580" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="580" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Vasculites associadas ao ANCA: fenótipo, critérios ACR/EULAR 2022 e tratamento</text>
+<g transform="translate(10,34)">
+<rect width="250" height="300" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+<text x="125" y="18" text-anchor="middle" font-weight="bold">GPA (granulomatose)</text>
+<text x="10" y="38" font-size="11">Nariz (crostas, sela, perfuração),</text>
+<text x="10" y="52" font-size="11">seios, ouvido, subglote, órbita;</text>
+<text x="10" y="66" font-size="11">nódulos escavados; rim</text>
+<text x="10" y="82" font-size="11"><tspan font-weight="bold">PR3 / c-ANCA</tspan> em ~75–80%</text>
+<text x="10" y="100" font-size="11" font-weight="bold">Critérios (≥5 pontos):</text>
+<text x="10" y="116" font-size="11">+5 PR3 ou c-ANCA</text>
+<text x="10" y="130" font-size="11">+3 nariz (crosta, sangue, úlcera,</text>
+<text x="10" y="144" font-size="11">      perfuração, sela)</text>
+<text x="10" y="158" font-size="11">+2 cartilagem (orelha, nariz), nódulo/</text>
+<text x="10" y="172" font-size="11">      massa/cavidade, granuloma</text>
+<text x="10" y="186" font-size="11">+1 surdez, seios/mastoide na imagem,</text>
+<text x="10" y="200" font-size="11">      GN pauci-imune na biópsia</text>
+<text x="10" y="214" font-size="11">−1 MPO/p-ANCA; −4 eosinófilos ≥1.000</text>
+<text x="10" y="236" font-size="11">Estenose subglótica e massa orbitária</text>
+<text x="10" y="250" font-size="11">podem progredir com a doença</text>
+<text x="10" y="264" font-size="11">sistêmica em remissão (lesão</text>
+<text x="10" y="278" font-size="11">fibrótica, tratamento local)</text>
+</g>
+<g transform="translate(265,34)">
+<rect width="250" height="300" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="125" y="18" text-anchor="middle" font-weight="bold">PAM (poliangiite microscópica)</text>
+<text x="10" y="38" font-size="11">Rim (GN necrosante crescêntica</text>
+<text x="10" y="52" font-size="11">pauci-imune), hemorragia alveolar,</text>
+<text x="10" y="66" font-size="11">doença intersticial (PIU), sem granuloma</text>
+<text x="10" y="82" font-size="11"><tspan font-weight="bold">MPO / p-ANCA</tspan> em ~60–70%</text>
+<text x="10" y="100" font-size="11" font-weight="bold">Critérios (≥5 pontos):</text>
+<text x="10" y="116" font-size="11">+6 MPO ou p-ANCA</text>
+<text x="10" y="130" font-size="11">+3 fibrose ou doença intersticial</text>
+<text x="10" y="144" font-size="11">+3 GN pauci-imune na biópsia</text>
+<text x="10" y="158" font-size="11">−1 PR3/c-ANCA; −3 nariz;</text>
+<text x="10" y="172" font-size="11">−4 eosinófilos ≥1.000</text>
+<text x="10" y="196" font-size="11"><tspan font-weight="bold">p-ANCA atípico</tspan> sem MPO: retocolite,</text>
+<text x="10" y="210" font-size="11">colangite esclerosante, hepatite</text>
+<text x="10" y="224" font-size="11">autoimune: não é vasculite</text>
+<text x="10" y="242" font-size="11"><tspan font-weight="bold">Levamisol</tspan> (cocaína): púrpura</text>
+<text x="10" y="256" font-size="11">necrótica em orelhas, neutropenia,</text>
+<text x="10" y="270" font-size="11">MPO e PR3 juntos, anticoagulante</text>
+<text x="10" y="284" font-size="11">lúpico; ANCA contra elastase</text>
+</g>
+<g transform="translate(520,34)">
+<rect width="250" height="300" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+<text x="125" y="18" text-anchor="middle" font-weight="bold">GEPA (eosinofílica)</text>
+<text x="10" y="38" font-size="11">Asma tardia, pólipos, eosinofilia,</text>
+<text x="10" y="52" font-size="11">infiltrado migratório, mononeurite</text>
+<text x="10" y="66" font-size="11">múltipla, coração (principal morte)</text>
+<text x="10" y="82" font-size="11"><tspan font-weight="bold">ANCA (MPO)</tspan> só em ~30–40%</text>
+<text x="10" y="100" font-size="11" font-weight="bold">Critérios (≥6 pontos):</text>
+<text x="10" y="116" font-size="11">+5 eosinófilos ≥1.000/mm³</text>
+<text x="10" y="130" font-size="11">+3 doença obstrutiva de via aérea</text>
+<text x="10" y="144" font-size="11">+3 pólipos nasais</text>
+<text x="10" y="158" font-size="11">+2 biópsia com eosinófilos</text>
+<text x="10" y="172" font-size="11">+1 mononeurite múltipla</text>
+<text x="10" y="186" font-size="11">−3 PR3/c-ANCA; −1 hematúria</text>
+<text x="10" y="208" font-size="11"><tspan font-weight="bold">ANCA+</tspan>: rim, neuropatia, vasculite</text>
+<text x="10" y="222" font-size="11"><tspan font-weight="bold">ANCA−</tspan>: coração, pulmão (infiltração)</text>
+<text x="10" y="240" font-size="11">Afastar síndrome hipereosinofílica</text>
+<text x="10" y="254" font-size="11">(FIP1L1-PDGFRA, triptase, B12),</text>
+<text x="10" y="268" font-size="11">Strongyloides, aspergilose</text>
+<text x="10" y="284" font-size="11">Refratária/recidivante: mepolizumabe</text>
+</g>
+<g transform="translate(10,344)">
+<rect width="760" height="226" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+<text x="380" y="18" text-anchor="middle" font-weight="bold">Tratamento (EULAR 2022, KDIGO 2024)</text>
+<text x="14" y="40" font-size="11.5"><tspan font-weight="bold">Grave (órgão ou vida)</tspan>: glicocorticoide + rituximabe (RAVE, RITUXVAS) ou ciclofosfamida. Preferir rituximabe em jovens (fertilidade),</text>
+<text x="14" y="54" font-size="11.5">recidiva e PR3. Ciclofosfamida: mesna e hidratação (acroleína → cistite, câncer de bexiga), dose cumulativa baixa.</text>
+<text x="14" y="74" font-size="11.5"><tspan font-weight="bold">Não grave</tspan>: glicocorticoide + metotrexato ou rituximabe (ou micofenolato). <tspan font-weight="bold">GEPA grave</tspan> (coração, rim, nervo): + ciclofosfamida ou rituximabe.</text>
+<text x="14" y="94" font-size="11.5"><tspan font-weight="bold">PEXIVAS</tspan>: plasmaférese não reduziu morte ou doença renal terminal; corticoide em dose reduzida foi não inferior, com menos</text>
+<text x="14" y="108" font-size="11.5">infecções graves. Plasmaférese pode ser considerada em creatinina &gt;3,4 ou hemorragia alveolar grave.</text>
+<text x="14" y="128" font-size="11.5"><tspan font-weight="bold">Avacopan</tspan>: bloqueia o receptor de C5a (C5aR1) nos neutrófilos; poupa corticoide (ADVOCATE); vigiar enzimas hepáticas.</text>
+<text x="14" y="148" font-size="11.5"><tspan font-weight="bold">Manutenção</tspan>: rituximabe 500 mg a cada 6 meses (MAINRITSAN 1: menos recidiva que azatioprina) por 24 a 48 meses.</text>
+<text x="14" y="168" font-size="11.5"><tspan font-weight="bold">Profilaxia</tspan>: sulfametoxazol-trimetoprima contra Pneumocystis na indução (rituximabe, ciclofosfamida, corticoide alto).</text>
+<text x="14" y="188" font-size="11.5"><tspan font-weight="bold">Infecções de repetição com rituximabe</tspan>: dosar IgG (hipogamaglobulinemia); &lt;300–400 com infecções → imunoglobulina.</text>
+<text x="14" y="208" font-size="11.5"><tspan font-weight="bold">ANCA subindo sem clínica</tspan>: vigiar mais de perto (urina, clínica), não tratar só pelo exame.</text>
+</g>
+</svg>
