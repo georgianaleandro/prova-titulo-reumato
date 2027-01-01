@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="Arial,Helvetica,sans-serif" font-size="13">
+<rect width="760" height="430" fill="#fff"/>
+<text x="380" y="24" text-anchor="middle" font-weight="bold" font-size="16">Chapel Hill 2012: o calibre do vaso define o grupo</text>
+<!-- eixo de calibre -->
+<path d="M40 70 L720 70" stroke="#888" stroke-width="2" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#888"/></marker></defs>
+<text x="40" y="60" font-size="12" fill="#555">aorta e ramos</text><text x="300" y="60" font-size="12" fill="#555">artérias viscerais</text><text x="560" y="60" font-size="12" fill="#555">arteríolas, capilares, vênulas</text>
+<!-- vasos desenhados -->
+<rect x="40" y="82" width="170" height="40" rx="20" fill="#fecaca" stroke="#b91c1c" stroke-width="2"/>
+<rect x="300" y="90" width="150" height="24" rx="12" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/>
+<rect x="560" y="96" width="150" height="12" rx="6" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
+<!-- grandes -->
+<rect x="30" y="140" width="200" height="120" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+<text x="130" y="160" text-anchor="middle" font-weight="bold">Grandes vasos</text>
+<text x="42" y="182">• Arterite de células gigantes</text><text x="52" y="198" font-size="12" fill="#555">(50 anos ou mais; temporal, axilar)</text>
+<text x="42" y="220">• Arterite de Takayasu</text><text x="52" y="236" font-size="12" fill="#555">(jovem; subclávias, aorta)</text>
+<!-- médios -->
+<rect x="275" y="140" width="200" height="120" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+<text x="375" y="160" text-anchor="middle" font-weight="bold">Médios vasos</text>
+<text x="287" y="182">• Poliarterite nodosa</text><text x="297" y="198" font-size="12" fill="#555">(microaneurismas; sem GN; HBV)</text>
+<text x="287" y="220">• Doença de Kawasaki</text><text x="297" y="236" font-size="12" fill="#555">(criança; coronárias)</text>
+<!-- pequenos -->
+<rect x="520" y="140" width="220" height="210" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="630" y="160" text-anchor="middle" font-weight="bold">Pequenos vasos</text>
+<text x="532" y="180" font-weight="bold" font-size="12">ANCA (pauci-imunes)</text>
+<text x="532" y="198" font-size="12">• Poliangiíte microscópica (MPO)</text>
+<text x="532" y="214" font-size="12">• GPA (PR3, granuloma)</text>
+<text x="532" y="230" font-size="12">• GEPA (asma, eosinofilia)</text>
+<text x="532" y="254" font-weight="bold" font-size="12">Imunocomplexos</text>
+<text x="532" y="272" font-size="12">• Anti-MBG (depósito linear)</text>
+<text x="532" y="288" font-size="12">• Crioglobulinêmica (HCV)</text>
+<text x="532" y="304" font-size="12">• Vasculite por IgA</text>
+<text x="532" y="320" font-size="12">• Urticariforme hipocomplementêmica</text>
+<text x="532" y="336" font-size="11" fill="#555">(anti-C1q)</text>
+<!-- variável e outros -->
+<rect x="30" y="280" width="445" height="70" rx="8" fill="#f5f3ff" stroke="#6d28d9"/>
+<text x="42" y="300" font-weight="bold">Vasos variáveis (artérias e veias de qualquer calibre)</text>
+<text x="42" y="322">• Doença de Behçet (aftas, úlcera genital, patergia, trombose)</text>
+<text x="42" y="340">• Síndrome de Cogan (ceratite intersticial, surdez, vertigem)</text>
+<rect x="30" y="365" width="710" height="55" rx="8" fill="#f8fafc" stroke="#475569"/>
+<text x="42" y="385"><tspan font-weight="bold">Órgão único:</tspan> vasculite primária do SNC, aortite isolada, cutânea. <tspan font-weight="bold">Associada a doença sistêmica:</tspan> LES, AR, sarcoidose.</text>
+<text x="42" y="405"><tspan font-weight="bold">Etiologia provável:</tspan> HBV (PAN), HCV (crioglobulinêmica), fármacos (propiltiouracil, hidralazina), câncer.</text>
+</svg>
