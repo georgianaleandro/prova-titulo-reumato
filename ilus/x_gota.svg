@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 500" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#444"/></marker></defs>
+<rect width="780" height="500" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Gota: de onde vem o urato, como sai, como inflama e onde cada remédio age</text>
+<!-- síntese -->
+<rect x="10" y="34" width="370" height="170" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+<text x="195" y="52" text-anchor="middle" font-weight="bold">Produção (fígado, intestino)</text>
+<text x="22" y="76">purinas → hipoxantina</text>
+<path d="M150 72 L185 72" stroke="#444" marker-end="url(#a)"/><text x="190" y="76">xantina</text>
+<path d="M240 72 L275 72" stroke="#444" marker-end="url(#a)"/><text x="280" y="76" font-weight="bold">ácido úrico</text>
+<text x="150" y="94" font-size="11" fill="#b91c1c">xantina oxidase (duas etapas)</text>
+<rect x="22" y="104" width="346" height="36" rx="5" fill="#fee2e2"/>
+<text x="30" y="120" font-size="11.5"><tspan font-weight="bold">Alopurinol</tspan> (análogo da hipoxantina; oxipurinol, renal) e</text>
+<text x="30" y="134" font-size="11.5"><tspan font-weight="bold">febuxostate</tspan>: inibem a xantina oxidase → urato cai no sangue E na urina</text>
+<path d="M320 82 L320 152" stroke="#444" marker-end="url(#a)"/>
+<text x="22" y="166" font-size="11.5">Humanos não têm uricase. <tspan font-weight="bold">Pegloticase/rasburicase</tspan> (uricase</text>
+<text x="22" y="180" font-size="11.5">recombinante) convertem urato em alantoína, muito solúvel.</text>
+<text x="22" y="196" font-size="11.5" fill="#555">Azatioprina: a xantina oxidase degrada a 6-MP → interação grave.</text>
+<!-- rim -->
+<rect x="400" y="34" width="370" height="170" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="585" y="52" text-anchor="middle" font-weight="bold">Eliminação (2/3 rim, 1/3 intestino)</text>
+<text x="412" y="74" font-size="11.5">Túbulo proximal reabsorve cerca de 90% do urato filtrado:</text>
+<text x="412" y="92" font-size="11.5">• <tspan font-weight="bold">URAT1</tspan> (apical) e GLUT9 (basolateral) reabsorvem</text>
+<text x="412" y="108" font-size="11.5">• ABCG2 secreta (variante Q141K reduz: hipoexcretor)</text>
+<rect x="412" y="116" width="346" height="50" rx="5" fill="#dbeafe"/>
+<text x="420" y="132" font-size="11.5"><tspan font-weight="bold">Uricosúricos</tspan> (benzbromarona, probenecida) bloqueiam</text>
+<text x="420" y="146" font-size="11.5">URAT1 → urato cai no sangue e SOBE na urina (risco de cálculo;</text>
+<text x="420" y="160" font-size="11.5">hidratação). Losartana e fenofibrato têm efeito uricosúrico leve.</text>
+<text x="412" y="184" font-size="11.5">Sobem o urato: tiazídicos, alça, AAS dose baixa, ciclosporina,</text>
+<text x="412" y="198" font-size="11.5">tacrolimo, álcool, frutose. 90% dos gotosos são hipoexcretores.</text>
+<!-- inflamação -->
+<rect x="10" y="216" width="500" height="200" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+<text x="260" y="234" text-anchor="middle" font-weight="bold">Crise: cristal → inflamassoma → IL-1β → neutrófilos</text>
+<g font-size="11.5">
+<rect x="22" y="244" width="140" height="44" rx="5" fill="#fff" stroke="#b91c1c"/><text x="92" y="262" text-anchor="middle">urato acima de 6,8</text><text x="92" y="278" text-anchor="middle">precipita (cristal)</text>
+<path d="M162 266 L188 266" stroke="#444" marker-end="url(#a)"/>
+<rect x="190" y="244" width="150" height="44" rx="5" fill="#fff" stroke="#b91c1c"/><text x="265" y="262" text-anchor="middle">macrófago fagocita:</text><text x="265" y="278" text-anchor="middle">NLRP3 + caspase-1</text>
+<path d="M340 266 L366 266" stroke="#444" marker-end="url(#a)"/>
+<rect x="368" y="244" width="132" height="44" rx="5" fill="#fff" stroke="#b91c1c"/><text x="434" y="262" text-anchor="middle">pró-IL-1β →</text><text x="434" y="278" text-anchor="middle">IL-1β ativa</text>
+<path d="M434 288 L434 306" stroke="#444" marker-end="url(#a)"/>
+<rect x="300" y="308" width="200" height="30" rx="5" fill="#fff" stroke="#b91c1c"/><text x="400" y="327" text-anchor="middle">endotélio, neutrófilos, dor, febre</text>
+<text x="22" y="312">Sinal 1 (NF-κB): ácidos graxos, álcool, LPS</text>
+<text x="22" y="328">preparam a pró-IL-1β (crise após festa).</text>
+<text x="22" y="356"><tspan font-weight="bold">Colchicina</tspan>: liga tubulina, bloqueia microtúbulos,</text>
+<text x="22" y="372">migração de neutrófilos e montagem do NLRP3.</text>
+<text x="22" y="388">CYP3A4 e P-gp: claritromicina, ciclosporina, DRC → toxicidade.</text>
+<text x="22" y="406"><tspan font-weight="bold">Anakinra</tspan> (anti-IL-1R) e <tspan font-weight="bold">canaquinumabe</tspan> (anti-IL-1β): crise refratária.</text>
+</g>
+<!-- luz polarizada -->
+<rect x="522" y="216" width="248" height="200" rx="8" fill="#f8fafc" stroke="#475569"/>
+<text x="646" y="234" text-anchor="middle" font-weight="bold">Luz polarizada (compensador)</text>
+<line x1="540" y1="250" x2="752" y2="250" stroke="#64748b" stroke-dasharray="5 3"/><text x="646" y="246" text-anchor="middle" font-size="10.5" fill="#475569">eixo lento do compensador</text>
+<rect x="545" y="262" width="60" height="8" fill="#facc15" transform="rotate(0 575 266)"/><rect x="560" y="280" width="8" height="40" fill="#60a5fa"/>
+<text x="615" y="272" font-size="11.5"><tspan font-weight="bold">Urato</tspan>: agulha,</text><text x="615" y="288" font-size="11.5">forte, NEGATIVA:</text><text x="615" y="304" font-size="11.5">amarelo paralelo</text>
+<polygon points="548,340 590,336 586,352 544,356" fill="#60a5fa"/><polygon points="566,368 574,366 580,398 572,400" fill="#facc15"/>
+<text x="615" y="348" font-size="11.5"><tspan font-weight="bold">Pirofosfato</tspan>: romboide,</text><text x="615" y="364" font-size="11.5">fraca, POSITIVA:</text><text x="615" y="380" font-size="11.5">azul paralelo</text>
+<text x="534" y="408" font-size="10.5" fill="#475569">Hidroxiapatita não brilha: vermelho de alizarina.</text>
+<!-- metas -->
+<rect x="10" y="428" width="760" height="64" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+<text x="22" y="446" font-weight="bold">Tratar para o alvo</text>
+<text x="22" y="464" font-size="11.5">Urato abaixo de 6 mg/dL (abaixo de 5 com tofos, EULAR). Começar baixo (alopurinol 100 mg, 50 mg na DRC) e subir a cada 2 a 5 semanas.</text>
+<text x="22" y="482" font-size="11.5">Profilaxia (colchicina 0,5 a 1 mg) por 3 a 6 meses após o alvo. Não suspender o hipouricemiante na crise. Tratamento contínuo.</text>
+</svg>
