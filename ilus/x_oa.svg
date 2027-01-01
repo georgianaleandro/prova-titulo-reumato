@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 620" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="620" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Osteoartrite: doença de toda a articulação, imagem e tratamento</text>
+<g transform="translate(10,34)">
+<rect width="375" height="300" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Patogenia</text>
+<path d="M40 40 Q110 30 180 40 L180 80 Q110 70 40 80 Z" fill="#fde68a" stroke="#92400e"/>
+<text x="110" y="62" text-anchor="middle" font-size="10">fêmur / osso subcondral</text>
+<path d="M40 86 Q110 78 180 86" stroke="#2563eb" stroke-width="6" fill="none"/>
+<path d="M40 116 Q110 124 180 116" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M40 122 Q110 130 180 122 L180 162 Q110 172 40 162 Z" fill="#fde68a" stroke="#92400e"/>
+<circle cx="70" cy="140" r="8" fill="#fca5a5"/><text x="110" y="148" text-anchor="middle" font-size="10">edema medular</text>
+<path d="M180 86 L196 74" stroke="#92400e" stroke-width="4"/><path d="M180 122 L196 134" stroke="#92400e" stroke-width="4"/>
+<path d="M30 86 Q14 104 30 122" stroke="#dc2626" stroke-width="3" fill="none"/>
+<text x="205" y="46" font-size="10.5">cartilagem: condrócito com IL-1β,</text>
+<text x="205" y="59" font-size="10.5">TNF → MMP-13 e ADAMTS-5</text>
+<text x="205" y="72" font-size="10.5">degradam colágeno II e agrecano</text>
+<text x="205" y="94" font-size="10.5">osteófito: TGF-β e BMP nas</text>
+<text x="205" y="107" font-size="10.5">margens (reparo endocondral)</text>
+<text x="205" y="129" font-size="10.5">sinóvia: sinovite de baixo grau</text>
+<text x="205" y="142" font-size="10.5">(fragmentos = DAMPs → TLR)</text>
+<text x="205" y="164" font-size="10.5">menisco degenerado, ligamentos</text>
+<text x="12" y="196" font-size="11"><tspan font-weight="bold">Fatores de risco</tspan>: idade, sexo feminino, genética</text>
+<text x="12" y="210" font-size="11">(Heberden familiar), trauma, desalinhamento,</text>
+<text x="12" y="224" font-size="11"><tspan font-weight="bold">obesidade</tspan> (carga + adipocinas: leptina → explica</text>
+<text x="12" y="238" font-size="11">OA de mãos em obesos), fraqueza do quadríceps</text>
+<text x="12" y="256" font-size="11">Cada 5 kg de peso ≈ +35% de risco de OA de joelho;</text>
+<text x="12" y="270" font-size="11">perder ≥5–10% do peso reduz dor e melhora função</text>
+<text x="12" y="288" font-size="11">Não é autoimune nem "desgaste" puro</text>
+</g>
+<g transform="translate(395,34)">
+<rect width="375" height="300" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Radiografia e padrões</text>
+<text x="12" y="40" font-size="11"><tspan font-weight="bold">Kellgren-Lawrence</tspan> (joelho em ortostatismo)</text>
+<text x="12" y="56" font-size="11">1 osteófito duvidoso · 2 osteófito definido, espaço</text>
+<text x="12" y="70" font-size="11">possivelmente reduzido · 3 osteófitos múltiplos, redução</text>
+<text x="12" y="84" font-size="11">definida, esclerose · 4 osteófitos grandes, redução</text>
+<text x="12" y="98" font-size="11">acentuada (osso-osso), esclerose, deformidade</text>
+<text x="12" y="116" font-size="11">OA: redução ASSIMÉTRICA, osteófitos, esclerose, cistos</text>
+<text x="12" y="130" font-size="11">Inflamatória (AR): redução concêntrica, osteopenia, erosões</text>
+<text x="12" y="148" font-size="11"><tspan font-weight="bold">Mão</tspan>: Heberden (IFD), Bouchard (IFP), rizartrose</text>
+<text x="12" y="162" font-size="11">(1ª carpometacarpal); poupa MCF e punhos</text>
+<text x="12" y="178" font-size="11"><tspan font-weight="bold">Erosiva</tspan>: erosão central "asa de gaivota", sem</text>
+<text x="12" y="192" font-size="11">periostite; início súbito, inflamatória, pós-menopausa</text>
+<text x="12" y="208" font-size="11"><tspan font-weight="bold">Artrite psoriásica</tspan>: erosão marginal + proliferação,</text>
+<text x="12" y="222" font-size="11">lápis na taça, unhas, dactilite</text>
+<text x="12" y="240" font-size="11" font-weight="bold">Local atípico (MCF, punho, ombro, tornozelo)</text>
+<text x="12" y="254" font-size="11">→ secundária: CPPD (hiperparatireoidismo, hipoMg,</text>
+<text x="12" y="268" font-size="11">hemocromatose: MCF 2–3, osteófito em gancho →</text>
+<text x="12" y="282" font-size="11">ferritina e saturação), ocronose, acromegalia</text>
+</g>
+<g transform="translate(10,344)">
+<rect width="760" height="266" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+<text x="380" y="18" text-anchor="middle" font-weight="bold">Tratamento (OARSI 2019, ACR 2019, EULAR)</text>
+<text x="12" y="40" font-size="11.5"><tspan font-weight="bold">Base (todas as fases)</tspan>: educação, exercício aeróbico e de fortalecimento</text>
+<text x="12" y="55" font-size="11.5">(quadríceps), perda de peso (≥5–10%), bengala na mão CONTRALATERAL</text>
+<text x="12" y="70" font-size="11.5">(desloca o centro de carga e reduz até ~20–30% da força no joelho)</text>
+<text x="12" y="88" font-size="11.5"><tspan font-weight="bold">AINE tópico</tspan>: 1ª linha no joelho e mãos; pouca</text>
+<text x="12" y="103" font-size="11.5">absorção sistêmica → idosos, DRC, cardiopatas</text>
+<text x="12" y="121" font-size="11.5"><tspan font-weight="bold">AINE oral</tspan>: menor dose e tempo; úlcera prévia →</text>
+<text x="12" y="136" font-size="11.5">celecoxibe + IBP; evitar em DRC, cardiopatia grave,</text>
+<text x="12" y="151" font-size="11.5">anticoagulação/dupla antiagregação</text>
+<text x="12" y="169" font-size="11.5"><tspan font-weight="bold">Duloxetina</tspan>: dor crônica, sensibilização central,</text>
+<text x="12" y="184" font-size="11.5">depressão ou fibromialgia associada</text>
+<text x="12" y="202" font-size="11.5"><tspan font-weight="bold">Opioides</tspan>: evitar (quedas, fraturas, constipação,</text>
+<text x="12" y="217" font-size="11.5">sedação); tramadol só excepcional</text>
+<text x="390" y="88" font-size="11.5"><tspan font-weight="bold">Corticoide intra-articular</tspan>: alívio ~1–4 semanas</text>
+<text x="390" y="103" font-size="11.5">(média 3); crise, derrame; até 3–4 por ano</text>
+<text x="390" y="121" font-size="11.5"><tspan font-weight="bold">Ácido hialurônico</tspan>: benefício pequeno; quadril</text>
+<text x="390" y="136" font-size="11.5">guiado por imagem; derrame: aspirar + corticoide</text>
+<text x="390" y="151" font-size="11.5">~1 semana antes (reação pseudosséptica)</text>
+<text x="390" y="169" font-size="11.5"><tspan font-weight="bold">Sem benefício/não recomendados</tspan>: hidroxicloroquina,</text>
+<text x="390" y="184" font-size="11.5">MTX (exceto estudos), desbridamento artroscópico,</text>
+<text x="390" y="199" font-size="11.5">PRP e células-tronco (evidência fraca)</text>
+<text x="390" y="217" font-size="11.5"><tspan font-weight="bold">Glucosamina/condroitina</tspan>: efeito controverso</text>
+<text x="12" y="240" font-size="11.5"><tspan font-weight="bold">Varo</tspan> (compartimento medial): órtese valgizante · <tspan font-weight="bold">Artroplastia</tspan>: dor intensa e limitação refratárias,</text>
+<text x="12" y="255" font-size="11.5">com dano estrutural; líquido sinovial na OA: &lt;2.000 leucócitos, mononucleares, viscoso</text>
+</g>
+</svg>
