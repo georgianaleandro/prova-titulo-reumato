@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 560" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="560" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Nefrite lúpica: onde o depósito fica, que classe é e como tratar (EULAR 2023, KDIGO 2024)</text>
+<!-- glomérulo esquemático -->
+<g transform="translate(20,40)">
+<rect width="360" height="236" rx="8" fill="#f8fafc" stroke="#475569"/>
+<text x="180" y="18" text-anchor="middle" font-weight="bold">Alça capilar e local do depósito</text>
+<rect x="30" y="40" width="245" height="20" fill="#fecaca" stroke="#b91c1c"/><text x="152" y="54" text-anchor="middle" font-size="11">podócitos (lado urinário)</text>
+<rect x="30" y="62" width="245" height="12" fill="#e5e7eb" stroke="#6b7280"/>
+<circle cx="70" cy="68" r="6" fill="#7c3aed"/><circle cx="125" cy="68" r="6" fill="#7c3aed"/><circle cx="180" cy="68" r="6" fill="#7c3aed"/><circle cx="235" cy="68" r="6" fill="#7c3aed"/>
+<text x="282" y="71" font-size="10.5" fill="#7c3aed">subepitelial</text>
+<rect x="30" y="76" width="245" height="14" fill="#cbd5e1" stroke="#475569"/><text x="152" y="87" text-anchor="middle" font-size="10.5">membrana basal</text>
+<circle cx="100" cy="97" r="6" fill="#ea580c"/><circle cx="200" cy="97" r="6" fill="#ea580c"/>
+<text x="282" y="100" font-size="10.5" fill="#ea580c">subendotelial</text>
+<rect x="30" y="104" width="245" height="16" fill="#bfdbfe" stroke="#1d4ed8"/><text x="152" y="116" text-anchor="middle" font-size="10.5">endotélio (lado do sangue)</text>
+<rect x="92" y="128" width="120" height="22" rx="6" fill="#fef3c7" stroke="#a16207"/><circle cx="132" cy="139" r="5" fill="#16a34a"/><circle cx="172" cy="139" r="5" fill="#16a34a"/><text x="152" y="166" text-anchor="middle" font-size="10.5" fill="#15803d">mesângio</text>
+<text x="14" y="188" font-size="11"><tspan fill="#ea580c" font-weight="bold">Subendotelial</tspan>: em contato com o sangue → complemento,</text>
+<text x="14" y="202" font-size="11">neutrófilos, proliferação, hematúria, cilindros, queda de TFG (III e IV)</text>
+<text x="14" y="218" font-size="11"><tspan fill="#7c3aed" font-weight="bold">Subepitelial</tspan>: longe do sangue, lesão do podócito → proteinúria</text>
+<text x="14" y="232" font-size="11">nefrótica com sedimento pobre (V, "membranosa")</text>
+</g>
+<!-- classes -->
+<g transform="translate(395,40)">
+<rect width="365" height="236" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+<text x="182" y="18" text-anchor="middle" font-weight="bold">Classes ISN/RPS</text>
+<text x="12" y="40" font-size="11.5"><tspan font-weight="bold">I</tspan> mesangial mínima (só depósito à IF/ME)</text>
+<text x="12" y="58" font-size="11.5"><tspan font-weight="bold">II</tspan> proliferação mesangial</text>
+<text x="12" y="76" font-size="11.5"><tspan font-weight="bold">III</tspan> focal: endocapilar em &lt;50% dos glomérulos</text>
+<text x="12" y="94" font-size="11.5"><tspan font-weight="bold">IV</tspan> difusa: ≥50% (alça de arame, trombos hialinos)</text>
+<text x="12" y="112" font-size="11.5"><tspan font-weight="bold">V</tspan> membranosa: subepitelial global, espículas na prata</text>
+<text x="12" y="130" font-size="11.5"><tspan font-weight="bold">VI</tspan> esclerosante: ≥90% com esclerose global</text>
+<text x="12" y="152" font-size="11.5">III e IV (± V) = tratar com imunossupressão forte</text>
+<text x="12" y="170" font-size="11.5">V pura nefrótica = imunossupressão; VI = preparar diálise</text>
+<text x="12" y="192" font-size="11.5"><tspan font-weight="bold">Índices (NIH)</tspan>: atividade 0–24 (reversível);</text>
+<text x="12" y="206" font-size="11.5">cronicidade 0–12 (fibrose, não responde)</text>
+<text x="12" y="226" font-size="11" fill="#b91c1c">Biópsia se proteinúria ≥0,5 g/dia, sedimento ativo ou TFG caindo</text>
+</g>
+<!-- tratamento -->
+<g transform="translate(20,288)">
+<rect width="740" height="262" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+<text x="370" y="18" text-anchor="middle" font-weight="bold">Tratamento das classes III/IV (± V)</text>
+<rect x="12" y="30" width="230" height="150" rx="6" fill="#dcfce7"/>
+<text x="127" y="48" text-anchor="middle" font-weight="bold" font-size="12">Indução (6 meses)</text>
+<text x="20" y="68" font-size="11">Pulso de metilprednisolona 250–500</text>
+<text x="20" y="82" font-size="11">mg/dia x 3 e prednisona ≤0,5 mg/kg</text>
+<text x="20" y="100" font-size="11"><tspan font-weight="bold">Micofenolato</tspan> 2–3 g/dia OU</text>
+<text x="20" y="114" font-size="11"><tspan font-weight="bold">Euro-Lupus</tspan>: ciclofosfamida 500 mg</text>
+<text x="20" y="128" font-size="11">a cada 2 semanas x 6</text>
+<text x="20" y="146" font-size="11">Associar: <tspan font-weight="bold">belimumabe</tspan> (BLISS-LN) ou</text>
+<text x="20" y="160" font-size="11"><tspan font-weight="bold">voclosporina</tspan> (AURORA) ou</text>
+<text x="20" y="174" font-size="11"><tspan font-weight="bold">obinutuzumabe</tspan> (REGENCY)</text>
+<rect x="254" y="30" width="230" height="150" rx="6" fill="#dcfce7"/>
+<text x="369" y="48" text-anchor="middle" font-weight="bold" font-size="12">Manutenção (3 a 5 anos)</text>
+<text x="262" y="68" font-size="11">Micofenolato (ou azatioprina se</text>
+<text x="262" y="82" font-size="11">gestação) + o que foi associado</text>
+<text x="262" y="100" font-size="11">Prednisona ≤5 mg/dia, tentar retirar</text>
+<text x="262" y="118" font-size="11"><tspan font-weight="bold">Sempre</tspan>: hidroxicloroquina (≤5 mg/kg),</text>
+<text x="262" y="132" font-size="11">IECA ou BRA, PA &lt;130/80, estatina</text>
+<text x="262" y="146" font-size="11">se LDL alto, vacinas inativadas</text>
+<text x="262" y="164" font-size="11">Gestação: MMF fora 6 semanas antes</text>
+<rect x="496" y="30" width="232" height="150" rx="6" fill="#dcfce7"/>
+<text x="612" y="48" text-anchor="middle" font-weight="bold" font-size="12">Resposta (EULAR 2023)</text>
+<text x="504" y="68" font-size="11"><tspan font-weight="bold">Parcial</tspan> (6 meses): proteinúria</text>
+<text x="504" y="82" font-size="11">cai ≥50% e &lt;3 g/g; TFG estável</text>
+<text x="504" y="100" font-size="11"><tspan font-weight="bold">Completa</tspan> (12 meses): proteinúria</text>
+<text x="504" y="114" font-size="11">&lt;0,5–0,7 g/g, TFG estável (±10%)</text>
+<text x="504" y="132" font-size="11">anti-dsDNA e C3 NÃO entram na</text>
+<text x="504" y="146" font-size="11">definição</text>
+<text x="504" y="164" font-size="11">Sem resposta: checar adesão, rebiopsiar</text>
+<text x="20" y="204" font-size="11.5"><tspan font-weight="bold">Refratário</tspan> (adesão confirmada): trocar MMF ↔ ciclofosfamida, ou associar rituximabe, belimumabe ou inibidor de calcineurina.</text>
+<text x="20" y="222" font-size="11.5"><tspan font-weight="bold">Microangiopatia trombótica com SAF</tspan>: anticoagular com varfarina (DOAC é pior na SAF de alto risco).</text>
+<text x="20" y="240" font-size="11.5"><tspan font-weight="bold">Sem lesão ativa e com cronicidade alta</tspan>: imunossupressão não ajuda; preparar diálise ou transplante.</text>
+</g>
+</svg>
