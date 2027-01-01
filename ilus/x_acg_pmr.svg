@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 640" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="640" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Arterite de células gigantes (ACG) e polimialgia reumática (PMR)</text>
+<g transform="translate(10,34)">
+<rect width="375" height="300" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Patogenia e artéria</text>
+<circle cx="80" cy="110" r="62" fill="#fecaca" stroke="#991b1b"/>
+<circle cx="80" cy="110" r="44" fill="#fde68a" stroke="#92400e"/>
+<circle cx="80" cy="110" r="30" fill="#fff" stroke="#1e3a8a" stroke-dasharray="3,2"/>
+<circle cx="80" cy="110" r="12" fill="#fee2e2" stroke="#991b1b"/>
+<text x="80" y="114" text-anchor="middle" font-size="9">luz</text>
+<text x="150" y="52" font-size="10.5">adventícia: célula dendrítica ativada</text>
+<text x="150" y="65" font-size="10.5">(TLR) atrai linfócitos T CD4</text>
+<text x="150" y="84" font-size="10.5">Th1 (IFN-γ) → macrófagos, células</text>
+<text x="150" y="97" font-size="10.5">gigantes; Th17 (IL-17, via IL-6)</text>
+<text x="150" y="116" font-size="10.5">média: metaloproteinases rompem a</text>
+<text x="150" y="129" font-size="10.5">lâmina elástica interna (tracejada)</text>
+<text x="150" y="148" font-size="10.5">íntima: PDGF e VEGF → hiperplasia</text>
+<text x="150" y="161" font-size="10.5">→ oclusão (isquemia: visão, mandíbula)</text>
+<text x="12" y="196" font-size="11"><tspan font-weight="bold">IL-6</tspan>: febre, PCR/VHS, anemia, plaquetose,</text>
+<text x="12" y="210" font-size="11">fadiga, polimialgia → alvo do tocilizumabe (GiACTA)</text>
+<text x="12" y="228" font-size="11"><tspan font-weight="bold">Lesões salteadas</tspan> (skip lesions): biópsia normal</text>
+<text x="12" y="242" font-size="11">não exclui; fragmento ≥1 cm (ideal ≥1,5 cm);</text>
+<text x="12" y="256" font-size="11">corticoide por 1–2 semanas pouco altera</text>
+<text x="12" y="274" font-size="11"><tspan font-weight="bold">Idade ≥50</tspan> (pico 70–80); mulheres 2–3:1;</text>
+<text x="12" y="288" font-size="11">Takayasu: &lt;40–60 anos, subclávia e aorta</text>
+</g>
+<g transform="translate(395,34)">
+<rect width="375" height="300" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Critérios ACR/EULAR 2022 (idade ≥50: obrigatório)</text>
+<text x="12" y="40" font-size="11">Soma ≥6 classifica</text>
+<text x="12" y="58" font-size="11" font-weight="bold">Clínicos</text>
+<text x="12" y="74" font-size="11">Rigidez matinal em ombros/pescoço  +2</text>
+<text x="12" y="88" font-size="11">Perda visual súbita  +3</text>
+<text x="12" y="102" font-size="11">Claudicação de mandíbula ou língua  +2</text>
+<text x="12" y="116" font-size="11">Cefaleia temporal nova  +2</text>
+<text x="12" y="130" font-size="11">Dor no couro cabeludo  +2</text>
+<text x="12" y="144" font-size="11">Artéria temporal alterada no exame  +2</text>
+<text x="12" y="162" font-size="11" font-weight="bold">Laboratório, imagem, biópsia</text>
+<text x="12" y="178" font-size="11">VHS ≥50 ou PCR ≥10 mg/L  +3</text>
+<text x="12" y="192" font-size="11">Biópsia positiva ou halo no ultrassom  +5</text>
+<text x="12" y="206" font-size="11">Axilares bilaterais na imagem  +2</text>
+<text x="12" y="220" font-size="11">Captação de FDG em toda a aorta  +2</text>
+<text x="12" y="244" font-size="11" font-weight="bold">Ultrassom</text>
+<text x="12" y="260" font-size="11">Halo hipoecoico (edema da parede) e sinal da</text>
+<text x="12" y="274" font-size="11">compressão (parede NÃO colaba); sensibilidade</text>
+<text x="12" y="288" font-size="11">~77–88%, especificidade ~95% (EULAR: 1º exame)</text>
+</g>
+<g transform="translate(10,344)">
+<rect width="375" height="286" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Tratamento da ACG</text>
+<text x="12" y="40" font-size="11">Iniciar corticoide JÁ na suspeita (não esperar biópsia)</text>
+<text x="12" y="56" font-size="11"><tspan font-weight="bold">Sem isquemia</tspan>: prednisona 40–60 mg/dia</text>
+<text x="12" y="70" font-size="11"><tspan font-weight="bold">Amaurose, perda visual, AVC</tspan>: metilprednisolona</text>
+<text x="12" y="84" font-size="11">500–1.000 mg/dia × 3 dias</text>
+<text x="12" y="100" font-size="11"><tspan font-weight="bold">Redução</tspan>: 20 mg em ~12 semanas; depois lenta;</text>
+<text x="12" y="114" font-size="11">duração total 12–24 meses</text>
+<text x="12" y="130" font-size="11"><tspan font-weight="bold">Poupador</tspan>: tocilizumabe (GiACTA: 56% x 18% em</text>
+<text x="12" y="144" font-size="11">remissão sustentada em 52 sem.); alternativa MTX</text>
+<text x="12" y="158" font-size="11">Anti-TNF: ineficaz (não recomendado)</text>
+<text x="12" y="174" font-size="11"><tspan font-weight="bold">AAS</tspan>: só se outra indicação (coronária, AVC)</text>
+<text x="12" y="190" font-size="11"><tspan font-weight="bold">Osso</tspan>: cálcio, vitamina D, bisfosfonato (≥7,5</text>
+<text x="12" y="204" font-size="11">mg/dia por ≥3 meses + risco de fratura)</text>
+<text x="12" y="220" font-size="11"><tspan font-weight="bold">Com tocilizumabe</tspan>: PCR/VHS normais mesmo em</text>
+<text x="12" y="234" font-size="11">recaída → julgar pela clínica e imagem</text>
+<text x="12" y="250" font-size="11"><tspan font-weight="bold">Seguimento</tspan>: aneurisma/dissecção da aorta</text>
+<text x="12" y="264" font-size="11">torácica (risco ~17x); imagem periódica da aorta</text>
+</g>
+<g transform="translate(395,344)">
+<rect width="375" height="286" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Polimialgia reumática</text>
+<text x="12" y="40" font-size="11">≥50 anos; dor e rigidez de ombros e quadris, rigidez</text>
+<text x="12" y="54" font-size="11">&gt;45 min, VHS/PCR altas; força preservada</text>
+<text x="12" y="70" font-size="11"><tspan font-weight="bold">EULAR/ACR 2012</tspan> (≥4 sem US; ≥5 com US): rigidez</text>
+<text x="12" y="84" font-size="11">&gt;45 min +2; dor ou limitação do quadril +1; FR e</text>
+<text x="12" y="98" font-size="11">anti-CCP negativos +2; sem outra articulação +1</text>
+<text x="12" y="114" font-size="11"><tspan font-weight="bold">US</tspan>: bursite subdeltóidea, tenossinovite do bíceps</text>
+<text x="12" y="130" font-size="11"><tspan font-weight="bold">Diferenciais</tspan>: AR do idoso (anti-CCP, erosões),</text>
+<text x="12" y="144" font-size="11">hipotireoidismo (CPK ↑), CPPD, RS3PE, miopatia,</text>
+<text x="12" y="158" font-size="11">endocardite/câncer (febre alta, sem resposta)</text>
+<text x="12" y="174" font-size="11"><tspan font-weight="bold">Tratamento</tspan>: prednisona 12,5–25 mg/dia; resposta</text>
+<text x="12" y="188" font-size="11">dramática em dias (se não: rever diagnóstico)</text>
+<text x="12" y="204" font-size="11"><tspan font-weight="bold">Recaídas/efeitos adversos</tspan>: MTX; sarilumabe</text>
+<text x="12" y="218" font-size="11">(SAPHYR) e tocilizumabe; anti-TNF ineficaz</text>
+<text x="12" y="234" font-size="11"><tspan font-weight="bold">16–21% têm ACG</tspan>: pesquisar cefaleia, mandíbula,</text>
+<text x="12" y="248" font-size="11">visão, pulsos e PA nos 4 membros</text>
+<text x="12" y="264" font-size="11">PMR em 40–50% das ACG; recaída polimiálgica é a</text>
+<text x="12" y="278" font-size="11">forma mais comum de recaída da ACG</text>
+</g>
+</svg>
