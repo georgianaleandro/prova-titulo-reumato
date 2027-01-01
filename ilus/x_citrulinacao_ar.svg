@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="DejaVu Sans, Arial">
+<rect width="1200" height="720" fill="#fff"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#2d3748"/></marker></defs>
+<text x="600" y="34" text-anchor="middle" font-size="24" font-weight="bold" fill="#1a202c">Da mucosa à artrite: citrulinação, epítopo compartilhado e ACPA</text>
+<!-- 1 -->
+<rect x="20" y="60" width="270" height="300" rx="14" fill="#fff5f5" stroke="#c53030" stroke-width="2"/>
+<text x="155" y="90" text-anchor="middle" font-size="19" font-weight="bold" fill="#9b2c2c">1. Agressão à mucosa</text>
+<text x="40" y="122" font-size="15" fill="#1a202c">Pulmão: tabaco, sílica</text>
+<text x="40" y="142" font-size="15" fill="#1a202c">→ inflamação brônquica,</text>
+<text x="40" y="162" font-size="15" fill="#1a202c">morte de neutrófilos e</text>
+<text x="40" y="182" font-size="15" fill="#1a202c">macrófagos (NETs)</text>
+<text x="40" y="216" font-size="15" fill="#1a202c">Gengiva: P. gingivalis</text>
+<text x="40" y="236" font-size="15" fill="#1a202c">(enzima PPAD) e</text>
+<text x="40" y="256" font-size="15" fill="#1a202c">A. actinomycetemcomitans</text>
+<text x="40" y="276" font-size="15" fill="#1a202c">(leucotoxina A →</text>
+<text x="40" y="296" font-size="15" fill="#1a202c">hipercitrulinação em</text>
+<text x="40" y="316" font-size="15" fill="#1a202c">neutrófilos)</text>
+<line x1="292" y1="210" x2="322" y2="210" stroke="#2d3748" stroke-width="3" marker-end="url(#a)"/>
+<!-- 2 -->
+<rect x="325" y="60" width="270" height="300" rx="14" fill="#fffaf0" stroke="#c05621" stroke-width="2"/>
+<text x="460" y="90" text-anchor="middle" font-size="19" font-weight="bold" fill="#9c4221">2. Citrulinação</text>
+<text x="345" y="122" font-size="15" fill="#1a202c">Enzimas PAD2 e PAD4</text>
+<text x="345" y="142" font-size="15" fill="#1a202c">(dependentes de cálcio)</text>
+<text x="345" y="162" font-size="15" fill="#1a202c">trocam arginina por</text>
+<text x="345" y="182" font-size="15" fill="#1a202c">citrulina em vimentina,</text>
+<text x="345" y="202" font-size="15" fill="#1a202c">fibrinogênio, α-enolase:</text>
+<g font-size="15">
+<circle cx="365" cy="240" r="16" fill="#bee3f8" stroke="#2b6cb0"/><text x="365" y="245" text-anchor="middle">G</text>
+<circle cx="400" cy="240" r="16" fill="#fed7d7" stroke="#c53030"/><text x="400" y="245" text-anchor="middle">R+</text>
+<circle cx="435" cy="240" r="16" fill="#bee3f8" stroke="#2b6cb0"/><text x="435" y="245" text-anchor="middle">S</text>
+<line x1="400" y1="260" x2="400" y2="282" stroke="#2d3748" stroke-width="2" marker-end="url(#a)"/>
+<circle cx="365" cy="305" r="16" fill="#bee3f8" stroke="#2b6cb0"/><text x="365" y="310" text-anchor="middle">G</text>
+<circle cx="400" cy="305" r="16" fill="#fefcbf" stroke="#b7791f"/><text x="400" y="310" text-anchor="middle">Cit</text>
+<circle cx="435" cy="305" r="16" fill="#bee3f8" stroke="#2b6cb0"/><text x="435" y="310" text-anchor="middle">S</text>
+</g>
+<text x="462" y="245" font-size="13" fill="#4a5568">arginina</text><text x="462" y="261" font-size="13" fill="#4a5568">(carga +)</text>
+<text x="462" y="310" font-size="13" fill="#4a5568">citrulina</text><text x="462" y="326" font-size="13" fill="#4a5568">(neutra)</text>
+<line x1="597" y1="210" x2="627" y2="210" stroke="#2d3748" stroke-width="3" marker-end="url(#a)"/>
+<!-- 3 -->
+<rect x="630" y="60" width="270" height="300" rx="14" fill="#f0fff4" stroke="#2f855a" stroke-width="2"/>
+<text x="765" y="90" text-anchor="middle" font-size="19" font-weight="bold" fill="#276749">3. Epítopo compartilhado</text>
+<text x="650" y="122" font-size="15" fill="#1a202c">HLA-DRB1*04:01, *04:04,</text>
+<text x="650" y="142" font-size="15" fill="#1a202c">*01:01 (aminoácidos 70-74:</text>
+<text x="650" y="162" font-size="15" fill="#1a202c">QKRAA) têm bolso P4 com</text>
+<text x="650" y="182" font-size="15" fill="#1a202c">carga positiva: rejeita a</text>
+<text x="650" y="202" font-size="15" fill="#1a202c">arginina e encaixa a</text>
+<text x="650" y="222" font-size="15" fill="#1a202c">citrulina neutra</text>
+<path d="M690 300 L690 250 L720 250 L720 275 L760 275 L760 250 L790 250 L790 300 Z" fill="#c6f6d5" stroke="#2f855a" stroke-width="2"/>
+<circle cx="740" cy="262" r="13" fill="#fefcbf" stroke="#b7791f"/><text x="740" y="267" text-anchor="middle" font-size="12">Cit</text>
+<text x="740" y="322" text-anchor="middle" font-size="13" fill="#276749">HLA-DR na célula dendrítica</text>
+<text x="740" y="340" text-anchor="middle" font-size="13" fill="#276749">apresenta ao linfócito T CD4</text>
+<line x1="902" y1="210" x2="932" y2="210" stroke="#2d3748" stroke-width="3" marker-end="url(#a)"/>
+<!-- 4 -->
+<rect x="935" y="60" width="250" height="300" rx="14" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="2"/>
+<text x="1060" y="90" text-anchor="middle" font-size="19" font-weight="bold" fill="#2c5282">4. ACPA (anti-CCP)</text>
+<text x="955" y="122" font-size="15" fill="#1a202c">Linfócito T auxilia o B,</text>
+<text x="955" y="142" font-size="15" fill="#1a202c">que amadurece afinidade</text>
+<text x="955" y="162" font-size="15" fill="#1a202c">e produz ACPA</text>
+<text x="955" y="196" font-size="15" fill="#1a202c">Surgem 5 a 10 anos antes</text>
+<text x="955" y="216" font-size="15" fill="#1a202c">da artrite (fase pré-</text>
+<text x="955" y="236" font-size="15" fill="#1a202c">clínica), com ampliação</text>
+<text x="955" y="256" font-size="15" fill="#1a202c">de epítopos e dos títulos</text>
+<path d="M1040 290 L1060 320 L1080 290 M1060 320 L1060 345" stroke="#2b6cb0" stroke-width="5" fill="none"/>
+<!-- bottom -->
+<line x1="1060" y1="362" x2="1060" y2="400" stroke="#2d3748" stroke-width="3" marker-end="url(#a)"/>
+<rect x="20" y="405" width="1165" height="180" rx="14" fill="#faf5ff" stroke="#6b46c1" stroke-width="2"/>
+<text x="600" y="435" text-anchor="middle" font-size="19" font-weight="bold" fill="#553c9a">5. Da autoimunidade à sinovite (segundo evento)</text>
+<text x="45" y="468" font-size="15" fill="#1a202c">• ACPA formam imunocomplexos com proteínas citrulinadas da sinóvia (que também tem PAD) e ativam macrófagos (TNF, IL-6, IL-1) via receptor Fc e complemento.</text>
+<text x="45" y="494" font-size="15" fill="#1a202c">• ACPA contra vimentina citrulinada na superfície de precursores de osteoclastos estimulam IL-8 e osteoclastogênese: perda óssea e dor antes da sinovite clínica.</text>
+<text x="45" y="520" font-size="15" fill="#1a202c">• Sinoviócitos tipo fibroblasto e linfócitos Th17 produzem RANKL → osteoclastos → erosões marginais; MMPs destroem a cartilagem (pannus).</text>
+<text x="45" y="546" font-size="15" fill="#1a202c">• O que é sólido: tabaco × epítopo compartilhado × ACPA (risco até 20 a 40 vezes com 2 cópias e tabagismo). Controverso: peso causal da periodontite e da</text>
+<text x="45" y="568" font-size="15" fill="#1a202c">  microbiota intestinal (Prevotella copri); associação com álcool e dieta é observacional.</text>
+<text x="600" y="618" text-anchor="middle" font-size="15" fill="#1a202c">Tabaco e epítopo compartilhado elevam o risco de AR ACPA positiva, e não de AR soronegativa.</text>
+<text x="600" y="648" text-anchor="middle" font-size="13" fill="#718096">Esquema original para estudo. PAD: peptidil-arginina desiminase. PPAD: PAD da Porphyromonas gingivalis. NETs: armadilhas extracelulares de neutrófilos.</text>
+</svg>
