@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 600" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="600" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Imagem na espondiloartrite: sacroilíacas, RM, escore e diferenciais</text>
+<g transform="translate(10,34)">
+<rect width="375" height="270" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Radiografia: Nova York modificado</text>
+<g font-size="10.5">
+<g transform="translate(14,34)"><rect width="60" height="60" fill="#e5e7eb" stroke="#6b7280"/><line x1="30" y1="4" x2="30" y2="56" stroke="#111" stroke-width="3"/><text x="30" y="74" text-anchor="middle">0 normal</text></g>
+<g transform="translate(86,34)"><rect width="60" height="60" fill="#e5e7eb" stroke="#6b7280"/><line x1="30" y1="4" x2="30" y2="56" stroke="#111" stroke-width="3" stroke-dasharray="6,2"/><text x="30" y="74" text-anchor="middle">I suspeita</text></g>
+<g transform="translate(158,34)"><rect width="60" height="60" fill="#e5e7eb" stroke="#6b7280"/><rect x="20" y="10" width="8" height="40" fill="#f8fafc"/><line x1="30" y1="4" x2="30" y2="56" stroke="#111" stroke-width="3"/><circle cx="30" cy="22" r="3" fill="#e5e7eb"/><text x="30" y="74" text-anchor="middle">II mínima</text></g>
+<g transform="translate(230,34)"><rect width="60" height="60" fill="#e5e7eb" stroke="#6b7280"/><rect x="14" y="6" width="32" height="48" fill="#f8fafc"/><path d="M30 4 L26 16 L34 28 L25 40 L32 56" stroke="#111" stroke-width="3" fill="none"/><text x="30" y="74" text-anchor="middle">III moderada</text></g>
+<g transform="translate(302,34)"><rect width="60" height="60" fill="#f1f5f9" stroke="#6b7280"/><text x="30" y="34" text-anchor="middle" font-size="9">fusão</text><text x="30" y="74" text-anchor="middle">IV anquilose</text></g>
+</g>
+<text x="12" y="132" font-size="11"><tspan font-weight="bold">II</tspan>: esclerose e pequenas erosões localizadas, sem</text>
+<text x="12" y="146" font-size="11">mudar a interlinha</text>
+<text x="12" y="162" font-size="11"><tspan font-weight="bold">III</tspan>: erosões, esclerose, alargamento ou redução da</text>
+<text x="12" y="176" font-size="11">interlinha, ou anquilose parcial</text>
+<text x="12" y="194" font-size="11" font-weight="bold">Critério radiográfico: grau ≥II bilateral OU</text>
+<text x="12" y="208" font-size="11" font-weight="bold">grau ≥III unilateral</text>
+<text x="12" y="226" font-size="11">Radiografia normal não exclui: a sacroiliíte leva</text>
+<text x="12" y="240" font-size="11">anos para aparecer (axial não radiográfica) → RM</text>
+<text x="12" y="256" font-size="11">Leitura com baixa concordância entre leitores</text>
+</g>
+<g transform="translate(395,34)">
+<rect width="375" height="270" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">RM das sacroilíacas (ASAS)</text>
+<text x="12" y="40" font-size="11"><tspan font-weight="bold">STIR / T2 com supressão de gordura</tspan>: água brilha</text>
+<text x="12" y="54" font-size="11">→ inflamação ativa: edema de medula subcondral</text>
+<text x="12" y="70" font-size="11"><tspan font-weight="bold">RM positiva (clássica)</tspan>: edema típico em 1 lesão</text>
+<text x="12" y="84" font-size="11">em ≥2 cortes, ou ≥2 lesões no mesmo corte</text>
+<text x="12" y="102" font-size="11"><tspan font-weight="bold">T1 sem supressão</tspan>: gordura brilha → dano estrutural</text>
+<text x="12" y="116" font-size="11">erosões, metaplasia gordurosa, backfill (gordura que</text>
+<text x="12" y="130" font-size="11">preenche a cavidade da erosão), anquilose</text>
+<text x="12" y="148" font-size="11"><tspan font-weight="bold">Alta especificidade (ASAS 2021)</tspan>: erosões em ≥3</text>
+<text x="12" y="162" font-size="11">quadrantes; lesão gordurosa profunda (&gt;1 cm) ou</text>
+<text x="12" y="176" font-size="11">em ≥2 quadrantes; backfill; anquilose</text>
+<text x="12" y="194" font-size="11" font-weight="bold">Falsos positivos de edema</text>
+<text x="12" y="208" font-size="11">Pós-parto (ilíaco anterior; até ~60% das puérperas),</text>
+<text x="12" y="222" font-size="11">corredores e militares (estresse), idade, osteíte</text>
+<text x="12" y="236" font-size="11">condensante. Edema pequeno isolado = inespecífico</text>
+<text x="12" y="254" font-size="11">Pedir RM só com pré-teste razoável (dor inflamatória)</text>
+</g>
+<g transform="translate(10,314)">
+<rect width="375" height="276" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Coluna: lesões e mSASSS</text>
+<text x="12" y="40" font-size="11"><tspan font-weight="bold">Romanus</tspan>: entesite no canto do corpo vertebral →</text>
+<text x="12" y="54" font-size="11">erosão + esclerose (canto brilhante) → reparo</text>
+<text x="12" y="68" font-size="11">preenche a concavidade → vértebra quadrada</text>
+<text x="12" y="84" font-size="11">→ sindesmófito fino vertical → ponte (bambu)</text>
+<text x="12" y="100" font-size="11"><tspan font-weight="bold">Andersson</tspan>: espondilodiscite asséptica, placas</text>
+<text x="12" y="114" font-size="11">terminais dos dois lados do disco (ou fratura)</text>
+<text x="12" y="132" font-size="11" font-weight="bold">mSASSS: só perfil cervical e lombar</text>
+<text x="12" y="146" font-size="11">cantos anteriores: C2 inferior a T1 superior e</text>
+<text x="12" y="160" font-size="11">T12 inferior a S1 superior = 24 cantos</text>
+<text x="12" y="176" font-size="11">erosão, esclerose ou quadratura 1; sindesmófito 2;</text>
+<text x="12" y="190" font-size="11">ponte 3 → máximo 72 (coluna torácica não entra)</text>
+<text x="12" y="206" font-size="11">Mede dano estrutural; 2 pontos em 2 anos = progressão</text>
+<text x="12" y="224" font-size="11"><tspan font-weight="bold">Fratura na coluna anquilosada</tspan>: queda leve, C5–C7,</text>
+<text x="12" y="238" font-size="11">instável (3 colunas, osso longo rígido); radiografia</text>
+<text x="12" y="252" font-size="11">falha → imobilizar + TC (+ RM); hematoma epidural</text>
+<text x="12" y="266" font-size="11">pode dar déficit horas depois</text>
+</g>
+<g transform="translate(395,314)">
+<rect width="375" height="276" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Diferenciais na imagem</text>
+<text x="12" y="40" font-size="11"><tspan font-weight="bold">Osteófito</tspan>: nasce alguns mm fora da margem,</text>
+<text x="12" y="54" font-size="11">horizontal e depois curva; disco reduzido</text>
+<text x="12" y="70" font-size="11"><tspan font-weight="bold">Sindesmófito</tspan>: fino, vertical, marginal, simétrico (EA)</text>
+<text x="12" y="86" font-size="11"><tspan font-weight="bold">Parassindesmófito</tspan>: grosseiro, em vírgula, não</text>
+<text x="12" y="100" font-size="11">marginal, assimétrico, salteado (artrite psoriásica,</text>
+<text x="12" y="114" font-size="11">artrite reativa); sacroiliíte assimétrica</text>
+<text x="12" y="130" font-size="11"><tspan font-weight="bold">DISH</tspan>: ≥4 vértebras, ossificação anterolateral direita</text>
+<text x="12" y="144" font-size="11">espessa "em cera derretida", discos preservados,</text>
+<text x="12" y="158" font-size="11">SI articular normal (ponte só na parte ligamentar);</text>
+<text x="12" y="172" font-size="11">idoso, obeso, diabético; VHS/PCR normais</text>
+<text x="12" y="188" font-size="11"><tspan font-weight="bold">Osteíte condensante do ilíaco</tspan>: esclerose triangular</text>
+<text x="12" y="202" font-size="11">só no ilíaco, bilateral, interlinha e sacro normais;</text>
+<text x="12" y="216" font-size="11">multíparas; benigna</text>
+<text x="12" y="232" font-size="11"><tspan font-weight="bold">Sinais em AP</tspan>: adaga (punhal) = linha central única</text>
+<text x="12" y="246" font-size="11">(interespinhoso); trilho de bonde = 3 linhas (+ facetas)</text>
+<text x="12" y="262" font-size="11"><tspan font-weight="bold">Coxite</tspan>: redução concêntrica, anel de osteófito</text>
+</g>
+</svg>
