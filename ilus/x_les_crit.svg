@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 470" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="470" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Critérios EULAR/ACR 2019 para LES</text>
+<rect x="10" y="34" width="760" height="36" rx="6" fill="#fef3c7" stroke="#b45309"/>
+<text x="20" y="57"><tspan font-weight="bold">Entrada:</tspan> FAN ≥ 1:80 em HEp-2 (ou equivalente) EM ALGUM MOMENTO. Classifica com ≥ 10 pontos e ≥ 1 critério clínico.</text>
+<rect x="10" y="78" width="470" height="332" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="245" y="96" text-anchor="middle" font-weight="bold">Domínios clínicos (conta só o maior de cada domínio)</text>
+<g font-size="11.5">
+<text x="20" y="118" font-weight="bold">Constitucional</text><text x="200" y="118">febre (> 38,3 °C) 2</text>
+<text x="20" y="142" font-weight="bold">Hematológico</text><text x="200" y="142">leucopenia (&lt; 4.000) 3</text><text x="200" y="156">plaquetopenia (&lt; 100.000) 4</text><text x="200" y="170">hemólise autoimune 4</text>
+<text x="20" y="194" font-weight="bold">Neuropsiquiátrico</text><text x="200" y="194">delirium 2 · psicose 3 · convulsão 5</text>
+<text x="20" y="218" font-weight="bold">Mucocutâneo</text><text x="200" y="218">alopecia não cicatricial 2 · úlcera oral 2</text><text x="200" y="232">subagudo ou discoide 4 · cutâneo agudo 6</text>
+<text x="20" y="256" font-weight="bold">Seroso</text><text x="200" y="256">derrame pleural ou pericárdico 5</text><text x="200" y="270">pericardite aguda 6</text>
+<text x="20" y="294" font-weight="bold">Musculoesquelético</text><text x="200" y="294">sinovite (≥ 2) ou dor + rigidez 30 min 6</text>
+<text x="20" y="318" font-weight="bold">Renal</text><text x="200" y="318">proteinúria > 0,5 g/24 h 4</text><text x="200" y="332">biópsia classe II ou V 8</text><text x="200" y="346">biópsia classe III ou IV 10</text>
+<text x="20" y="376" fill="#1d4ed8">Linfopenia NÃO pontua. Artralgia sem rigidez e sem sinovite NÃO pontua.</text>
+<text x="20" y="394" fill="#1d4ed8">Não contar um item que tenha explicação mais provável (infecção, fármaco).</text>
+</g>
+<rect x="490" y="78" width="280" height="200" rx="6" fill="#f0fdf4" stroke="#15803d"/>
+<text x="630" y="96" text-anchor="middle" font-weight="bold">Domínios imunológicos</text>
+<g font-size="11.5">
+<text x="500" y="120" font-weight="bold">Antifosfolípides</text><text x="520" y="136">aCL, anti-β2GPI ou AL: 2</text>
+<text x="500" y="160" font-weight="bold">Complemento</text><text x="520" y="176">C3 OU C4 baixo: 3</text><text x="520" y="192">C3 E C4 baixos: 4</text>
+<text x="500" y="216" font-weight="bold">Anticorpos específicos</text><text x="520" y="232">anti-dsDNA ou anti-Sm: 6</text>
+<text x="500" y="262" fill="#15803d">Anti-U1RNP, anti-Ro e anti-histona não pontuam.</text>
+</g>
+<rect x="490" y="286" width="280" height="124" rx="6" fill="#fef2f2" stroke="#b91c1c"/>
+<text x="630" y="304" text-anchor="middle" font-weight="bold">Lembretes</text>
+<g font-size="11.5">
+<text x="500" y="324">• Biópsia classe III/IV sozinha = 10 pontos</text>
+<text x="500" y="342">• Sensibilidade 96%, especificidade 93%</text>
+<text x="500" y="360">• Os itens não precisam ser simultâneos</text>
+<text x="500" y="378">• Critério de classificação, não de diagnóstico</text>
+<text x="500" y="396">• FAN negativo hoje não anula FAN prévio positivo</text>
+</g>
+<rect x="10" y="418" width="760" height="44" rx="6" fill="#f8fafc" stroke="#475569"/>
+<text x="20" y="436" font-size="11.5">Exemplo: sinovite (6) + C3 e C4 baixos (4) + anti-dsDNA (6) = 16. Plaquetopenia (4) + leucopenia (3) no mesmo domínio = 4, não 7.</text>
+<text x="20" y="453" font-size="11.5">Febre (2) + antifosfolípides (2) = 4: não classifica. Úlcera oral e alopecia (mesmo domínio) = 2.</text>
+</svg>

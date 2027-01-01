@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 470" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#444"/></marker></defs>
+<rect width="780" height="470" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Lúpus: do ácido nucleico exposto ao imunocomplexo, e onde cada terapia age</text>
+<g font-size="11.5">
+<rect x="10" y="40" width="170" height="92" rx="6" fill="#f5f3ff" stroke="#6d28d9"/>
+<text x="95" y="58" text-anchor="middle" font-weight="bold">Material nuclear exposto</text>
+<text x="18" y="76">• célula apoptótica mal</text><text x="26" y="90">removida (falta de C1q)</text>
+<text x="18" y="108">• NETs de granulócitos de</text><text x="26" y="122">baixa densidade</text>
+<path d="M180 86 L214 86" stroke="#444" marker-end="url(#a)"/>
+<rect x="216" y="40" width="180" height="92" rx="6" fill="#fef2f2" stroke="#b91c1c"/>
+<text x="306" y="58" text-anchor="middle" font-weight="bold">Célula dendrítica</text><text x="306" y="72" text-anchor="middle" font-weight="bold">plasmocitoide</text>
+<text x="224" y="92">TLR7 (RNA) e TLR9 (DNA)</text><text x="224" y="108">no endossomo →</text><text x="224" y="124" font-weight="bold">interferon-α (assinatura)</text>
+<path d="M396 86 L430 86" stroke="#444" marker-end="url(#a)"/>
+<rect x="432" y="40" width="160" height="92" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="512" y="58" text-anchor="middle" font-weight="bold">Linfócito B</text>
+<text x="440" y="78">BAFF/APRIL mantêm</text><text x="440" y="94">B autorreativos vivos;</text><text x="440" y="110">T folicular ajuda →</text><text x="440" y="126">plasmócito</text>
+<path d="M592 86 L626 86" stroke="#444" marker-end="url(#a)"/>
+<rect x="628" y="40" width="142" height="92" rx="6" fill="#ecfeff" stroke="#0e7490"/>
+<text x="699" y="58" text-anchor="middle" font-weight="bold">Autoanticorpos</text>
+<text x="636" y="78">anti-dsDNA, Sm,</text><text x="636" y="94">nucleossomo, Ro</text><text x="636" y="110">→ imunocomplexos</text><text x="636" y="126">com mais DNA</text>
+<path d="M699 132 L699 160" stroke="#444" marker-end="url(#a)"/>
+<rect x="470" y="162" width="300" height="70" rx="6" fill="#fff7ed" stroke="#c2410c"/>
+<text x="620" y="180" text-anchor="middle" font-weight="bold">Depósito nos tecidos</text>
+<text x="478" y="198">consome C3 e C4 (complemento baixo); rim</text><text x="478" y="214">(subendotelial = classes III/IV), pele, serosas,</text><text x="478" y="228">sangue (citopenias); o imunocomplexo volta ao pDC</text>
+<path d="M470 196 Q320 200 306 136" stroke="#444" fill="none" stroke-dasharray="5 3" marker-end="url(#a)"/>
+<text x="330" y="190" font-size="10.5" fill="#555">ciclo que se</text><text x="330" y="203" font-size="10.5" fill="#555">autoalimenta</text>
+</g>
+<rect x="10" y="246" width="760" height="150" rx="6" fill="#f0fdf4" stroke="#15803d"/>
+<text x="390" y="264" text-anchor="middle" font-weight="bold">Terapias e alvos</text>
+<g font-size="11.5">
+<text x="20" y="286"><tspan font-weight="bold">Hidroxicloroquina</tspan>: eleva o pH do endossomo e reduz sinalização de TLR7/9 (base para todos)</text>
+<text x="20" y="306"><tspan font-weight="bold">Anifrolumabe</tspan>: anti-receptor do interferon tipo I (IFNAR1), TULIP-2; lúpus cutâneo e articular</text>
+<text x="20" y="326"><tspan font-weight="bold">Belimumabe</tspan>: anti-BAFF (BLyS) solúvel, BLISS e BLISS-LN (nefrite); não depleta CD20</text>
+<text x="20" y="346"><tspan font-weight="bold">Rituximabe / obinutuzumabe</tspan>: anti-CD20, depletam B (obinutuzumabe aprovado para nefrite, REGENCY)</text>
+<text x="20" y="366"><tspan font-weight="bold">Micofenolato, ciclofosfamida</tspan>: antiproliferativos; <tspan font-weight="bold">voclosporina, tacrolimo</tspan>: calcineurina (T e podócito)</text>
+<text x="20" y="386"><tspan font-weight="bold">Deficiências de complemento</tspan>: C1q (mais de 90% têm LES), C4 (~75%), C2 (~10 a 30%): falha na remoção de apoptóticos</text>
+</g>
+<rect x="10" y="404" width="760" height="58" rx="6" fill="#f8fafc" stroke="#475569"/>
+<text x="20" y="422" font-size="11.5" font-weight="bold">Epidemiologia</text>
+<text x="20" y="440" font-size="11.5">Mulheres 9:1 na idade fértil (3:1 na infância e após a menopausa). Negras: incidência 2 a 4 vezes maior, mais nefrite, pior prognóstico.</text>
+<text x="20" y="456" font-size="11.5">Mortalidade bimodal: no início, atividade e infecção; na fase tardia, doença cardiovascular aterosclerótica.</text>
+</svg>
