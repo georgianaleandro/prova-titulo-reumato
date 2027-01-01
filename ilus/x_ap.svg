@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 580" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="580" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Artrite psoriásica: padrões, CASPAR, imagem, atividade e tratamento por domínio</text>
+<g transform="translate(10,34)">
+<rect width="375" height="250" rx="8" fill="#fdf4ff" stroke="#a21caf"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Padrões (Moll e Wright) e clínica</text>
+<text x="12" y="40" font-size="11.5">1. Oligoartrite assimétrica (≤4), muitas vezes com dactilite</text>
+<text x="12" y="56" font-size="11.5">2. Poliartrite (pode ser simétrica, parecida com AR)</text>
+<text x="12" y="72" font-size="11.5">3. Interfalângicas distais (com unha acometida)</text>
+<text x="12" y="88" font-size="11.5">4. Mutilante (osteólise, telescopagem): ~5%</text>
+<text x="12" y="104" font-size="11.5">5. Axial: sacroiliíte assimétrica, sindesmófitos</text>
+<text x="12" y="118" font-size="11.5">    grosseiros e paramarginais, saltos, cervical; B27 ~25–50%</text>
+<text x="12" y="140" font-size="11.5"><tspan font-weight="bold">Pele</tspan> antes da artrite em ~70%; juntas em ~15%;</text>
+<text x="12" y="154" font-size="11.5">ao mesmo tempo em ~15%</text>
+<text x="12" y="172" font-size="11.5"><tspan font-weight="bold">Dactilite</tspan>: tenossinovite do flexor + sinovite + edema;</text>
+<text x="12" y="186" font-size="11.5">marca de doença mais grave e progressão radiográfica</text>
+<text x="12" y="204" font-size="11.5"><tspan font-weight="bold">Uveíte</tspan>: bilateral, insidiosa, posterior ou crônica</text>
+<text x="12" y="218" font-size="11.5">(na espondilite: anterior aguda, unilateral, alternante)</text>
+<text x="12" y="236" font-size="11.5"><tspan font-weight="bold">Comorbidades</tspan>: obesidade, síndrome metabólica, esteatose</text>
+</g>
+<g transform="translate(395,34)">
+<rect width="375" height="250" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">CASPAR (doença inflamatória + ≥3 pontos)</text>
+<text x="12" y="40" font-size="11.5"><tspan font-weight="bold">Psoríase</tspan>: atual 2; OU história pessoal 1;</text>
+<text x="12" y="54" font-size="11.5">OU história familiar 1 (só se não houver as outras)</text>
+<text x="12" y="72" font-size="11.5"><tspan font-weight="bold">Unha</tspan> (pitting, onicólise, hiperceratose) 1</text>
+<text x="12" y="90" font-size="11.5"><tspan font-weight="bold">FR negativo</tspan> 1</text>
+<text x="12" y="108" font-size="11.5"><tspan font-weight="bold">Dactilite</tspan> atual ou prévia 1</text>
+<text x="12" y="126" font-size="11.5"><tspan font-weight="bold">Neoformação óssea justa-articular</tspan> na radiografia 1</text>
+<text x="12" y="150" font-size="11.5" font-weight="bold">Radiografia típica</text>
+<text x="12" y="166" font-size="11.5">Erosão + proliferação óssea ao lado (periostite),</text>
+<text x="12" y="180" font-size="11.5">"lápis na xícara", acro-osteólise, IFD, assimetria,</text>
+<text x="12" y="194" font-size="11.5">sem osteopenia periarticular</text>
+<text x="12" y="212" font-size="11.5" font-weight="bold">Ultrassom da êntese</text>
+<text x="12" y="228" font-size="11.5">Ativa: espessamento hipoecoico + Doppler &lt;2 mm do osso</text>
+<text x="12" y="242" font-size="11.5">Crônica (dano): entesófito, erosão, calcificação</text>
+</g>
+<g transform="translate(10,294)">
+<rect width="375" height="276" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Atividade</text>
+<text x="12" y="40" font-size="11.5"><tspan font-weight="bold">DAPSA</tspan> = dolorosas (68) + edemaciadas (66) +</text>
+<text x="12" y="54" font-size="11.5">dor do paciente (0–10) + global do paciente (0–10) +</text>
+<text x="12" y="68" font-size="11.5">PCR em mg/dL</text>
+<text x="12" y="84" font-size="11.5">Remissão ≤4; baixa ≤14; moderada ≤28; alta &gt;28</text>
+<text x="12" y="108" font-size="11.5"><tspan font-weight="bold">MDA</tspan> = 5 de 7:</text>
+<text x="12" y="124" font-size="11.5">dolorosas ≤1 · edemaciadas ≤1 · PASI ≤1 ou BSA ≤3</text>
+<text x="12" y="138" font-size="11.5">dor ≤15 mm · global do paciente ≤20 mm</text>
+<text x="12" y="152" font-size="11.5">HAQ ≤0,5 · ênteses dolorosas ≤1</text>
+<text x="12" y="176" font-size="11.5"><tspan font-weight="bold">Mau prognóstico</tspan>: poliartrite, erosões, dactilite,</text>
+<text x="12" y="190" font-size="11.5">PCR alta, dano estrutural</text>
+<text x="12" y="212" font-size="11.5"><tspan font-weight="bold">Psoríase e corticoide sistêmico</tspan>: a retirada</text>
+<text x="12" y="226" font-size="11.5">pode causar psoríase pustulosa generalizada</text>
+<text x="12" y="246" font-size="11.5"><tspan font-weight="bold">Anti-TNF</tspan>: psoríase paradoxal (pustulose</text>
+<text x="12" y="260" font-size="11.5">palmoplantar) em ~2–5%</text>
+</g>
+<g transform="translate(395,294)">
+<rect width="375" height="276" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Tratamento por domínio (GRAPPA, EULAR 2023)</text>
+<text x="12" y="40" font-size="11.5"><tspan font-weight="bold">Periférica</tspan>: MTX (ou SSZ, LEF) → biológico/JAK</text>
+<text x="12" y="54" font-size="11.5">se falha ou mau prognóstico</text>
+<text x="12" y="72" font-size="11.5"><tspan font-weight="bold">Entesite ou axial</tspan>: AINE → biológico/JAK direto</text>
+<text x="12" y="86" font-size="11.5">(MTX não funciona nesses domínios)</text>
+<text x="12" y="104" font-size="11.5"><tspan font-weight="bold">Pele extensa</tspan>: anti-IL-17 ou anti-IL-23 (ixequizumabe,</text>
+<text x="12" y="118" font-size="11.5">secuquinumabe, guselcumabe, risanquizumabe)</text>
+<text x="12" y="136" font-size="11.5"><tspan font-weight="bold">Axial</tspan>: anti-TNF ou anti-IL-17; anti-IL-23 falhou</text>
+<text x="12" y="150" font-size="11.5">na espondilite anquilosante</text>
+<text x="12" y="168" font-size="11.5"><tspan font-weight="bold">Doença inflamatória intestinal</tspan>: anticorpo anti-TNF</text>
+<text x="12" y="182" font-size="11.5">(adalimumabe, infliximabe) ou anti-IL-23; evitar</text>
+<text x="12" y="196" font-size="11.5">anti-IL-17 e etanercepte</text>
+<text x="12" y="214" font-size="11.5"><tspan font-weight="bold">Uveíte</tspan>: anticorpo anti-TNF</text>
+<text x="12" y="232" font-size="11.5"><tspan font-weight="bold">Orais</tspan>: apremilaste (PDE4; diarreia, peso, humor);</text>
+<text x="12" y="246" font-size="11.5">tofacitinibe e upadacitinibe (JAK)</text>
+<text x="12" y="264" font-size="11.5" fill="#b91c1c">HCQ não tem eficácia na AP (e pode piorar a pele)</text>
+</g>
+</svg>
