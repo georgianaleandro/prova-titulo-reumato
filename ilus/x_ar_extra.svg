@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 600" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="600" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">AR: situações especiais (rim, câncer, coluna cervical, pulmão, vasculite, Felty)</text>
+<g transform="translate(10,34)">
+<rect width="375" height="270" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">MTX e função renal (ACR 2022/2023)</text>
+<text x="12" y="40" font-size="11">Excreção renal (~80–90%); acúmulo → mucosite,</text>
+<text x="12" y="54" font-size="11">citopenias, pancitopenia grave</text>
+<text x="12" y="72" font-size="11"><tspan font-weight="bold">TFG 30–59</tspan>: reduzir dose (7,5–15 mg), monitorar mais</text>
+<text x="12" y="88" font-size="11"><tspan font-weight="bold">TFG &lt;30 ou diálise</tspan>: NÃO usar</text>
+<text x="12" y="106" font-size="11">Outros riscos: hipoalbuminemia, idade, AINE, SMX-TMP</text>
+<text x="12" y="126" font-size="11" font-weight="bold">Mecanismos dos sintéticos</text>
+<text x="12" y="142" font-size="11">MTX dose baixa: inibe AICAR transformilase →</text>
+<text x="12" y="156" font-size="11">adenosina extracelular (A2A) anti-inflamatória;</text>
+<text x="12" y="170" font-size="11">ácido fólico reduz toxicidade sem tirar eficácia</text>
+<text x="12" y="186" font-size="11">Leflunomida: inibe DHODH (pirimidinas); ciclo êntero-</text>
+<text x="12" y="200" font-size="11">hepático → meia-vida até 2 anos → colestiramina</text>
+<text x="12" y="216" font-size="11">Sulfassalazina: oligospermia reversível (~3 meses),</text>
+<text x="12" y="230" font-size="11">macrocitose (folato)</text>
+<text x="12" y="246" font-size="11">Hidroxicloroquina: ↑pH lisossomal, inibe TLR7/9</text>
+<text x="12" y="260" font-size="11">(menos IFN tipo I); retina: OCT anual após 5 anos</text>
+</g>
+<g transform="translate(395,34)">
+<rect width="375" height="270" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Câncer, infecção e vacinas</text>
+<text x="12" y="40" font-size="11"><tspan font-weight="bold">Linfoma B prévio</tspan>: rituximabe (trata ambos)</text>
+<text x="12" y="56" font-size="11"><tspan font-weight="bold">Câncer sólido tratado</tspan>: preferir rituximabe; anti-TNF</text>
+<text x="12" y="70" font-size="11">aceito após ~5 anos de remissão (ou antes, caso a caso);</text>
+<text x="12" y="84" font-size="11">JAK: evitar com risco de câncer/CV (ORAL Surveillance)</text>
+<text x="12" y="100" font-size="11">Pele não melanoma: cautela com anti-TNF e JAK</text>
+<text x="12" y="118" font-size="11"><tspan font-weight="bold">TB</tspan>: PT ≥5 mm (com corticoide ≥15 mg também ≥5)</text>
+<text x="12" y="132" font-size="11">→ tratar latente; contato novo com bacilífero →</text>
+<text x="12" y="146" font-size="11">repetir rastreio e tratar latente (PT anual em uso)</text>
+<text x="12" y="164" font-size="11"><tspan font-weight="bold">Hepatite B</tspan>: anti-HBc + isolado com rituximabe →</text>
+<text x="12" y="178" font-size="11">profilaxia (entecavir/tenofovir) até 12–18 meses após</text>
+<text x="12" y="196" font-size="11"><tspan font-weight="bold">Vacinas</tspan>: inativadas sempre; zóster recombinante</text>
+<text x="12" y="210" font-size="11">antes do JAK (mesmo com IgG varicela +); vivas</text>
+<text x="12" y="224" font-size="11">(febre amarela) contraindicadas em uso de biológico</text>
+<text x="12" y="242" font-size="11"><tspan font-weight="bold">Tocilizumabe</tspan>: perfuração de divertículo com PCR</text>
+<text x="12" y="256" font-size="11">baixa e pouca febre → TC, não confiar na PCR</text>
+</g>
+<g transform="translate(10,314)">
+<rect width="375" height="276" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Coluna cervical na AR</text>
+<line x1="60" y1="60" x2="60" y2="150" stroke="#475569" stroke-width="10"/>
+<rect x="20" y="50" width="30" height="20" fill="#fde68a" stroke="#92400e"/><text x="35" y="44" text-anchor="middle" font-size="9">C1 arco</text>
+<rect x="66" y="40" width="18" height="60" rx="8" fill="#fde68a" stroke="#92400e"/><text x="95" y="60" font-size="9">odontoide</text>
+<line x1="84" y1="70" x2="120" y2="70" stroke="#dc2626" stroke-width="3"/><text x="124" y="74" font-size="9.5">lig. transverso</text>
+<line x1="50" y1="60" x2="66" y2="60" stroke="#2563eb" stroke-width="2"/><text x="72" y="124" font-size="9.5">intervalo atlanto-</text><text x="72" y="135" font-size="9.5">odontoide (azul)</text>
+<text x="190" y="50" font-size="11">Pannus destrói o ligamento</text>
+<text x="190" y="64" font-size="11">transverso e erode o odontoide</text>
+<text x="190" y="78" font-size="11">→ subluxação atlantoaxial</text>
+<text x="190" y="92" font-size="11">anterior (aumenta na flexão)</text>
+<text x="12" y="170" font-size="11"><tspan font-weight="bold">Intervalo anterior &gt;3 mm</tspan>: anormal; ≥9 mm ou</text>
+<text x="12" y="184" font-size="11">posterior &lt;14 mm = risco de compressão medular</text>
+<text x="12" y="200" font-size="11"><tspan font-weight="bold">Sinais</tspan>: dor occipital, Lhermitte, hiper-reflexia,</text>
+<text x="12" y="214" font-size="11">Hoffmann → RM + neurocirurgia antes de anestesia</text>
+<text x="12" y="228" font-size="11">(intubação com hiperextensão pode lesar a medula)</text>
+<text x="12" y="246" font-size="11">Radiografia em flexão/extensão em AR longa,</text>
+<text x="12" y="260" font-size="11">erosiva e nodular antes de cirurgia</text>
+</g>
+<g transform="translate(395,314)">
+<rect width="375" height="276" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Extra-articular e diferenciais</text>
+<text x="12" y="40" font-size="11"><tspan font-weight="bold">DIP</tspan>: PIU mais comum (homem, tabagista, anti-CCP</text>
+<text x="12" y="54" font-size="11">alto, MUC5B); fibrose progressiva → nintedanibe</text>
+<text x="12" y="68" font-size="11">(INBUILD); MTX não causa DIP crônica (Juge, 2021)</text>
+<text x="12" y="86" font-size="11"><tspan font-weight="bold">Vasculite reumatoide</tspan>: AR longa, nodular, FR alto,</text>
+<text x="12" y="100" font-size="11">tabagista; úlceras, infartos periungueais,</text>
+<text x="12" y="114" font-size="11">mononeurite, complemento baixo → corticoide +</text>
+<text x="12" y="128" font-size="11">rituximabe ou ciclofosfamida</text>
+<text x="12" y="146" font-size="11"><tspan font-weight="bold">Felty</tspan>: AR + esplenomegalia + neutropenia,</text>
+<text x="12" y="160" font-size="11">infecções, úlceras de perna; sem clone LGL</text>
+<text x="12" y="174" font-size="11">(LGL T: CD3+CD8+CD57+ clonal, STAT3)</text>
+<text x="12" y="192" font-size="11"><tspan font-weight="bold">Parvovírus B19</tspan>: poliartrite simétrica aguda, FR</text>
+<text x="12" y="206" font-size="11">baixo, reticulocitopenia; autolimitada (semanas)</text>
+<text x="12" y="224" font-size="11"><tspan font-weight="bold">Mau prognóstico</tspan>: FR/anti-CCP altos, erosões</text>
+<text x="12" y="238" font-size="11">precoces, atividade alta, falha a 2 MMCD</text>
+<text x="12" y="256" font-size="11"><tspan font-weight="bold">Dor sem inflamação</tspan> (NAD muito maior que NAE, PCR normal):</text>
+<text x="12" y="270" font-size="11">fibromialgia → US Doppler antes de trocar</text>
+</g>
+</svg>
