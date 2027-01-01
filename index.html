@@ -1249,10 +1249,10 @@ function estRefs(id){const cs=(EST_FC[id]||[]).map(k=>fcCards().find(c=>c.id===k
 const fcVerso=c=>c.v.map(l=>{const m=l.match(/^(Execução|Positivo|Avalia):\s*(.*)$/);return '<p>'+(m?'<b>'+m[1]+':</b> '+esc(m[2]):esc(l))+'</p>'}).join('');
 const PLANOS=[
  {t:'Posição anatômica',x:'Todos os graus partem da posição anatômica: em pé, olhando para a frente, braços ao lado do corpo e palmas viradas para a frente. Toque nas etapas para ver cada plano.'},
- {t:'Plano coronal (frontal)',x:'Divide o corpo em frente e costas. Nele acontecem a abdução e a adução. "90° de abdução no plano coronal" é o braço levado para o lado, na linha do ombro. Nos cartões aparece como "braço para o lado".'},
- {t:'Plano sagital',x:'Divide o corpo em lado direito e esquerdo. Nele acontecem a flexão e a extensão. "90° de flexão" (como no Hawkins) é o braço levado para a frente, na altura do ombro. Nos cartões aparece como "braço para a frente".'},
- {t:'Plano da escápula',x:'Fica 30° à frente do plano coronal, na direção para onde a escápula aponta. Elevar o braço nele é o movimento mais natural do ombro. É a posição do Jobe e da elevação do Neer. Nos cartões aparece como "30° à frente da linha do ombro".'},
- {t:'Plano transversal (axial)',x:'Divide o corpo em parte de cima e de baixo. Nele acontecem as rotações e a adução horizontal, como no teste de adução cruzada (braço a 90° levado para o outro lado). Nos cartões aparece como "cruzar à frente do peito" ou "girar para dentro ou para fora".'}];
+ {t:'Plano coronal (frontal)',x:'Divide o corpo em frente e costas. Nele acontecem a abdução e a adução. "90° de abdução no plano coronal" é o braço levado para o lado, na linha do ombro. Nos cartões: "ombro a 90° de abdução".'},
+ {t:'Plano sagital',x:'Divide o corpo em lado direito e esquerdo. Nele acontecem a flexão e a extensão. "90° de flexão" (como no Hawkins) é o braço levado para a frente, na altura do ombro. Nos cartões: "ombro a 90° de flexão".'},
+ {t:'Plano da escápula',x:'Fica 30° à frente do plano coronal, na direção para onde a escápula aponta. Elevar o braço nele é o movimento mais natural do ombro. É a posição do Jobe e da elevação do Neer. Nos cartões: "elevação no plano da escápula (30° anterior ao plano coronal)".'},
+ {t:'Plano transversal (axial)',x:'Divide o corpo em parte de cima e de baixo. Nele acontecem as rotações e a adução horizontal, como no teste de adução cruzada (braço a 90° levado para o outro lado). Nos cartões: "adução horizontal" e "rotação interna ou externa".'}];
 function planosSvg(k){
   const an=(a,x,y,b)=>'<animateTransform attributeName="transform" type="rotate" from="0 '+x+' '+y+'" to="'+a+' '+x+' '+y+'" begin="'+(b||0.4)+'s" dur="1.4s" fill="freeze"/>';
   const lb=(x,y,s,c,a)=>'<text x="'+x+'" y="'+y+'" font-size="11" fill="'+(c||'#334')+'" text-anchor="'+(a||'middle')+'">'+s+'</text>';
@@ -1388,7 +1388,7 @@ function regAcesso(db,uid,liberado){if(S.dono)return;try{const id=new Date().toI
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
-  try{const r=await fetch('banco.json?v=1798835128');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
+  try{const r=await fetch('banco.json?v=1798835356');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
   S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
   const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},15000);
   if(typeof addEventListener==='function')addEventListener('online',()=>{if(S.offline&&S.loaded){S.offline=false;render()}});
