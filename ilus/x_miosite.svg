@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 640" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="640" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Miopatias inflamatórias idiopáticas: fenótipos, anticorpos, biópsia e tratamento</text>
+<g transform="translate(10,34)">
+<rect width="760" height="300" rx="8" fill="#f8fafc" stroke="#475569"/>
+<rect x="8" y="8" width="744" height="22" rx="4" fill="#e2e8f0"/>
+<text x="16" y="24" font-weight="bold" font-size="11.5">Anticorpo</text><text x="170" y="24" font-weight="bold" font-size="11.5">Fenótipo</text><text x="520" y="24" font-weight="bold" font-size="11.5">Alerta</text>
+<g font-size="11">
+<text x="16" y="48" font-weight="bold">Mi-2</text><text x="170" y="48">dermatomiosite clássica, pele exuberante, CK alta</text><text x="520" y="48">bom prognóstico, boa resposta</text>
+<text x="16" y="68" font-weight="bold">TIF1-γ</text><text x="170" y="68">dermatomiosite cutânea intensa (xale, V), disfagia</text><text x="520" y="68">CÂNCER em ~20–40% dos adultos</text>
+<text x="16" y="88" font-weight="bold">NXP2</text><text x="170" y="88">calcinose, edema subcutâneo, disfagia; juvenil</text><text x="520" y="88">câncer em adultos; calcinose</text>
+<text x="16" y="108" font-weight="bold">MDA5</text><text x="170" y="108">amiopática/CK baixa, úlceras, Gottron palmar, artrite</text><text x="520" y="108">DIP rapidamente progressiva;</text>
+<text x="170" y="122">ferritina alta (acompanha gravidade), linfopenia</text><text x="520" y="122">terapia tripla precoce</text>
+<text x="16" y="142" font-weight="bold">Antissintetase</text><text x="170" y="142">miosite, DIP, artrite, mãos de mecânico, Raynaud,</text><text x="520" y="142">DIP define o prognóstico</text>
+<text x="16" y="156">(Jo-1 o mais comum;</text><text x="170" y="156">febre; FAN citoplasmático</text>
+<text x="16" y="170">PL-7, PL-12, EJ, OJ)</text><text x="170" y="170">PL-7/PL-12: mais DIP e menos miosite que Jo-1</text><text x="520" y="170">PL-7/12: DIP isolada possível</text>
+<text x="16" y="190" font-weight="bold">SRP</text><text x="170" y="190">necrosante grave, rápida, disfagia, atrofia, coração</text><text x="520" y="190">refratária → IVIG, rituximabe</text>
+<text x="16" y="210" font-weight="bold">HMGCR</text><text x="170" y="210">necrosante, estatina (não melhora ao suspender)</text><text x="520" y="210">corticoide + IVIG (muito eficaz)</text>
+<text x="16" y="230" font-weight="bold">cN1A</text><text x="170" y="230">corpos de inclusão: &gt;50 anos, quadríceps e flexores</text><text x="520" y="230">refratária à imunossupressão</text>
+<text x="170" y="244">profundos dos dedos, assimétrica, lenta; CK &lt;10×</text>
+<text x="16" y="264" font-weight="bold">PM-Scl, Ku</text><text x="170" y="264">sobreposição com esclerose sistêmica</text>
+<text x="16" y="288" fill="#1d4ed8">Pele da dermatomiosite: heliotropo (pálpebras), Gottron (dorso MCF/IFP), V do decote, xale, coldre (coxas), capilares periungueais</text>
+</g>
+</g>
+<g transform="translate(10,344)">
+<rect width="375" height="286" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Diagnóstico</text>
+<text x="12" y="40" font-size="11"><tspan font-weight="bold">Biópsia</tspan>: DM: atrofia perifascicular, MxA (IFN tipo I),</text>
+<text x="12" y="54" font-size="11">complemento em capilares · Necrosante: fibras</text>
+<text x="12" y="68" font-size="11">necróticas sem infiltrado · Corpos de inclusão:</text>
+<text x="12" y="82" font-size="11">vacúolos marginados + CD8 em fibras não necróticas</text>
+<text x="12" y="98" font-size="11"><tspan font-weight="bold">RM STIR</tspan>: edema → escolher o músculo da biópsia</text>
+<text x="12" y="114" font-size="11"><tspan font-weight="bold">ENMG</tspan>: PUM curtos, baixa amplitude, polifásicos +</text>
+<text x="12" y="128" font-size="11">fibrilações e ondas positivas (atividade)</text>
+<text x="12" y="144" font-size="11"><tspan font-weight="bold">EULAR/ACR 2017</tspan>: anti-Jo-1 (3,9) é o item de maior</text>
+<text x="12" y="158" font-size="11">peso sem biópsia; heliotropo 3,1; Gottron 2,1</text>
+<text x="12" y="174" font-size="11"><tspan font-weight="bold">Troponina I</tspan>: coração (T sobe com músculo em</text>
+<text x="12" y="188" font-size="11">regeneração); RM cardíaca</text>
+<text x="12" y="204" font-size="11" font-weight="bold">Diferenciais</text>
+<text x="12" y="218" font-size="11">hipotireoidismo (TSH), estatina, rabdomiólise de</text>
+<text x="12" y="232" font-size="11">esforço recorrente → miopatia metabólica (McArdle,</text>
+<text x="12" y="246" font-size="11">CPT2), miastenia (ptose, diplopia, fatigável, CK</text>
+<text x="12" y="260" font-size="11">normal, timoma → antirreceptor de ACh), distrofias</text>
+<text x="12" y="274" font-size="11">Rastrear câncer: TIF1-γ, NXP2, idade, disfagia</text>
+</g>
+<g transform="translate(395,344)">
+<rect width="375" height="286" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Tratamento</text>
+<text x="12" y="40" font-size="11"><tspan font-weight="bold">Inicial</tspan>: prednisona 0,5–1 mg/kg + poupador desde</text>
+<text x="12" y="54" font-size="11">o início (MTX, azatioprina, micofenolato)</text>
+<text x="12" y="70" font-size="11"><tspan font-weight="bold">Grave</tspan> (disfagia, DIP, fraqueza intensa): pulso de</text>
+<text x="12" y="84" font-size="11">metilprednisolona, IVIG</text>
+<text x="12" y="100" font-size="11"><tspan font-weight="bold">Refratária</tspan>: IVIG 2 g/kg/mês (ProDERM: 79% x 44%),</text>
+<text x="12" y="114" font-size="11">rituximabe (RIM), ciclofosfamida, tacrolimo</text>
+<text x="12" y="130" font-size="11"><tspan font-weight="bold">DIP</tspan>: micofenolato, tacrolimo; refratária: rituximabe</text>
+<text x="12" y="144" font-size="11">(RECITAL); MDA5: corticoide + tacrolimo + CYC</text>
+<text x="12" y="158" font-size="11">(± JAK, plasmaférese)</text>
+<text x="12" y="174" font-size="11"><tspan font-weight="bold">Pele</tspan>: fotoproteção, tópicos, hidroxicloroquina</text>
+<text x="12" y="188" font-size="11">(farmacodermia mais comum na DM), MTX, IVIG</text>
+<text x="12" y="204" font-size="11"><tspan font-weight="bold">Anti-TNF</tspan>: sem benefício, pode piorar</text>
+<text x="12" y="220" font-size="11"><tspan font-weight="bold">Corpos de inclusão</tspan>: sem resposta; reabilitação</text>
+<text x="12" y="234" font-size="11">e disfagia</text>
+<text x="12" y="250" font-size="11"><tspan font-weight="bold">Calcinose</tspan> (juvenil, atraso do tratamento, NXP2):</text>
+<text x="12" y="264" font-size="11">distrófica; prevenir tratando cedo e de forma intensa</text>
+</g>
+</svg>
