@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 500" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="500" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">AR: critérios ACR/EULAR 2010 e o que a imagem mostra</text>
+<rect x="10" y="34" width="380" height="300" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="200" y="52" text-anchor="middle" font-weight="bold">Pontuação (classifica com 6 ou mais de 10)</text>
+<g font-size="11.5">
+<text x="20" y="72" fill="#1d4ed8">Entrada: ≥ 1 articulação com sinovite, sem outra explicação</text>
+<text x="20" y="94" font-weight="bold">A. Articulações (o maior valor)</text>
+<text x="30" y="110">1 grande: 0 · 2 a 10 grandes: 1</text><text x="30" y="126">1 a 3 pequenas: 2 · 4 a 10 pequenas: 3</text><text x="30" y="142">mais de 10 (pelo menos 1 pequena): 5</text>
+<text x="20" y="164" font-weight="bold">B. Sorologia (FR ou anti-CCP)</text>
+<text x="30" y="180">negativos: 0 · baixo (até 3x o limite): 2</text><text x="30" y="196">alto (acima de 3x o limite): 3</text>
+<text x="20" y="218" font-weight="bold">C. Fase aguda</text><text x="30" y="234">PCR e VHS normais: 0 · alguma alterada: 1</text>
+<text x="20" y="256" font-weight="bold">D. Duração</text><text x="30" y="272">menos de 6 semanas: 0 · 6 semanas ou mais: 1</text>
+<text x="20" y="296" fill="#b91c1c">NÃO contam: IFD, 1ª carpometacarpal, 1ª MTF</text>
+<text x="20" y="314" fill="#b91c1c">Erosão típica com história compatível já classifica</text>
+</g>
+<rect x="400" y="34" width="370" height="140" rx="6" fill="#f0fdf4" stroke="#15803d"/>
+<text x="585" y="52" text-anchor="middle" font-weight="bold">Pequenas x grandes</text>
+<g font-size="11.5">
+<text x="410" y="74"><tspan font-weight="bold">Pequenas:</tspan> MCF, IFP, IF do polegar, 2ª a 5ª MTF,</text><text x="420" y="90">punhos</text>
+<text x="410" y="112"><tspan font-weight="bold">Grandes:</tspan> ombros, cotovelos, quadris, joelhos,</text><text x="420" y="128">tornozelos</text>
+<text x="410" y="152" fill="#15803d">Anticorpos: FR sens. 60–80%, espec. ~85%;</text><text x="410" y="166" fill="#15803d">anti-CCP sens. ~67%, espec. ~95%</text>
+</g>
+<rect x="400" y="182" width="370" height="152" rx="6" fill="#fff7ed" stroke="#c2410c"/>
+<text x="585" y="200" text-anchor="middle" font-weight="bold">Onde a erosão aparece primeiro</text>
+<g transform="translate(420,210)">
+<rect x="0" y="20" width="40" height="70" rx="6" fill="#e5e7eb" stroke="#6b7280"/><rect x="0" y="94" width="40" height="26" rx="6" fill="#e5e7eb" stroke="#6b7280"/>
+<path d="M0 86 L6 80 L0 74" fill="none" stroke="#dc2626" stroke-width="3"/><path d="M40 86 L34 80 L40 74" fill="none" stroke="#dc2626" stroke-width="3"/>
+<text x="-2" y="134" font-size="10.5">área nua</text><text x="-2" y="146" font-size="10.5">(marginal)</text>
+</g>
+<g font-size="11.5">
+<text x="485" y="228">• 2ª e 3ª MCF</text><text x="485" y="246">• processo estiloide da ulna</text><text x="485" y="264">• face lateral da 5ª MTF</text>
+<text x="485" y="284">• osteopenia periarticular vem antes</text><text x="485" y="302">• RM/US veem antes da radiografia;</text><text x="495" y="318">edema ósseo prediz erosão</text>
+</g>
+<rect x="10" y="342" width="760" height="150" rx="6" fill="#f8fafc" stroke="#475569"/>
+<text x="390" y="360" text-anchor="middle" font-weight="bold">Radiografia: padrões que a banca compara</text>
+<g font-size="11.5">
+<text x="20" y="382" font-weight="bold">AR</text><text x="150" y="382">osteopenia periarticular, redução simétrica do espaço, erosões marginais, sem osteófitos</text>
+<text x="20" y="402" font-weight="bold">Osteoartrite</text><text x="150" y="402">redução assimétrica, osteófitos, esclerose e cistos; IFD (Heberden) e IFP (Bouchard)</text>
+<text x="20" y="422" font-weight="bold">Gota</text><text x="150" y="422">erosão em saca-bocado com borda pendente, tofos, densidade óssea preservada</text>
+<text x="20" y="442" font-weight="bold">Artrite psoriásica</text><text x="150" y="442">erosão + proliferação periosteal, IFD, lápis na xícara, assimetria</text>
+<text x="20" y="462" font-weight="bold">Pirofosfato (CPPD)</text><text x="150" y="462">condrocalcinose (fibrocartilagem triangular, menisco), osteófitos em gancho na 2ª e 3ª MCF</text>
+<text x="20" y="482" font-weight="bold">Progressão</text><text x="150" y="482">escore de Sharp modificado por van der Heijde (erosões + espaço, mãos e pés)</text>
+</g>
+</svg>
