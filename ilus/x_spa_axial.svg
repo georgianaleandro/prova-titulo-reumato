@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 520" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="520" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Espondiloartrite axial: medir, tratar e ler a coluna</text>
+<rect x="10" y="34" width="375" height="176" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="197" y="52" text-anchor="middle" font-weight="bold">Atividade</text>
+<g font-size="11.5">
+<text x="20" y="72"><tspan font-weight="bold">ASDAS:</tspan> inativa &lt; 1,3 · baixa 1,3–2,1 · alta 2,1–3,5</text><text x="20" y="88">· muito alta > 3,5</text>
+<text x="20" y="106">Melhora importante: queda ≥ 1,1 · maior: queda ≥ 2,0</text>
+<text x="20" y="128"><tspan font-weight="bold">BASDAI</tspan> = (Q1 + Q2 + Q3 + Q4 + média de Q5 e Q6) ÷ 5</text>
+<text x="30" y="144">Q1 fadiga, Q2 dor axial, Q3 periférica, Q4 ênteses,</text><text x="30" y="160">Q5 intensidade e Q6 duração da rigidez; ativo se ≥ 4</text>
+<text x="20" y="182"><tspan font-weight="bold">Metrologia:</tspan> Schober modificado (10 cm acima, 5 abaixo)</text><text x="30" y="198">aumento &lt; 4 cm = limitado; occipício-parede > 0 = cifose</text>
+</g>
+<rect x="395" y="34" width="375" height="176" rx="6" fill="#f0fdf4" stroke="#15803d"/>
+<text x="582" y="52" text-anchor="middle" font-weight="bold">ASAS-EULAR 2022</text>
+<g font-size="11.5">
+<text x="405" y="72">1. Educação, exercício supervisionado, parar de fumar</text>
+<text x="405" y="90">2. AINE em dose plena (2 AINE em 4 semanas no total)</text>
+<text x="405" y="108">3. Ativa (ASDAS ≥ 2,1) + inflamação objetiva → anti-TNF,</text><text x="420" y="124">anti-IL-17 ou JAK (JAK com cautela em risco CV/câncer)</text>
+<text x="405" y="142">4. Resposta em 12 semanas: queda do ASDAS ≥ 1,1</text>
+<text x="405" y="160">5. Falha: trocar (de preferência de mecanismo)</text>
+<text x="405" y="178">6. Remissão sustentada: considerar espaçar, não suspender</text>
+<text x="405" y="198" fill="#b91c1c">Não funcionam na coluna: MTX, SSZ, corticoide sistêmico</text>
+</g>
+<rect x="10" y="218" width="760" height="104" rx="6" fill="#fff7ed" stroke="#c2410c"/>
+<text x="390" y="236" text-anchor="middle" font-weight="bold">Escolha do biológico pela manifestação associada</text>
+<g font-size="11.5">
+<text x="20" y="258"><tspan font-weight="bold">Uveíte recorrente:</tspan> anti-TNF monoclonal (adalimumabe, infliximabe, certolizumabe, golimumabe); etanercepte protege menos</text>
+<text x="20" y="276"><tspan font-weight="bold">Doença de Crohn ou retocolite:</tspan> anti-TNF monoclonal; EVITAR anti-IL-17 (pode induzir ou piorar DII) e etanercepte</text>
+<text x="20" y="294"><tspan font-weight="bold">Psoríase extensa:</tspan> anti-IL-17 (secuquinumabe, ixequizumabe, bimequizumabe); anti-IL-23 trata pele, mas não a coluna</text>
+<text x="20" y="312"><tspan font-weight="bold">Gestação:</tspan> certolizumabe (sem Fc, quase não cruza a placenta); JAK contraindicados; artrite periférica: sulfassalazina</text>
+</g>
+<rect x="10" y="330" width="760" height="182" rx="6" fill="#f8fafc" stroke="#475569"/>
+<text x="390" y="348" text-anchor="middle" font-weight="bold">A coluna na radiografia</text>
+<g transform="translate(24,360)">
+<rect x="0" y="0" width="50" height="34" rx="3" fill="#e5e7eb" stroke="#6b7280"/><rect x="0" y="44" width="50" height="34" rx="3" fill="#e5e7eb" stroke="#6b7280"/>
+<circle cx="2" cy="2" r="5" fill="#fbbf24"/><circle cx="2" cy="44" r="5" fill="#fbbf24"/>
+<text x="-4" y="96" font-size="10.5">cantos brilhantes</text><text x="-4" y="108" font-size="10.5">(Romanus)</text>
+</g>
+<g transform="translate(150,360)">
+<rect x="0" y="0" width="50" height="34" rx="3" fill="#e5e7eb" stroke="#6b7280"/><rect x="0" y="44" width="50" height="34" rx="3" fill="#e5e7eb" stroke="#6b7280"/>
+<line x1="0" y1="34" x2="0" y2="44" stroke="#1d4ed8" stroke-width="3"/><line x1="50" y1="34" x2="50" y2="44" stroke="#1d4ed8" stroke-width="3"/>
+<text x="-10" y="96" font-size="10.5">sindesmófito fino,</text><text x="-10" y="108" font-size="10.5">vertical, marginal</text>
+</g>
+<g transform="translate(276,360)">
+<rect x="0" y="0" width="50" height="34" rx="3" fill="#e5e7eb" stroke="#6b7280"/><rect x="0" y="44" width="50" height="34" rx="3" fill="#e5e7eb" stroke="#6b7280"/>
+<path d="M0 30 Q-10 39 0 48" stroke="#6b7280" stroke-width="5" fill="none"/>
+<text x="-14" y="96" font-size="10.5">osteófito horizontal</text><text x="-14" y="108" font-size="10.5">(degenerativo)</text>
+</g>
+<g transform="translate(402,360)">
+<rect x="0" y="0" width="50" height="34" rx="3" fill="#e5e7eb" stroke="#6b7280"/><rect x="0" y="44" width="50" height="34" rx="3" fill="#e5e7eb" stroke="#6b7280"/>
+<path d="M-6 -4 Q-14 39 -6 82" stroke="#9ca3af" stroke-width="9" fill="none"/>
+<text x="-20" y="96" font-size="10.5">DISH: ossificação grossa</text><text x="-20" y="108" font-size="10.5">anterior, à direita</text>
+</g>
+<g transform="translate(540,360)">
+<rect x="0" y="0" width="50" height="34" rx="3" fill="#e5e7eb" stroke="#6b7280"/><rect x="0" y="44" width="50" height="34" rx="3" fill="#e5e7eb" stroke="#6b7280"/>
+<path d="M0 34 L50 44" stroke="#dc2626" stroke-width="3"/><path d="M50 34 L80 40" stroke="#dc2626" stroke-width="3" stroke-dasharray="4 3"/>
+<text x="-6" y="96" font-size="10.5">Andersson: lesão do disco</text><text x="-6" y="108" font-size="10.5">que cruza os elementos posteriores</text>
+</g>
+<g font-size="11.5">
+<text x="24" y="488">Coluna em bambu = sindesmófitos em toda a coluna; ligamento interespinhoso ossificado = sinal da adaga. DXA de coluna AP fica</text>
+<text x="24" y="504">falsamente alta; use fêmur ou perfil. Coluna anquilosada + queda leve: fratura instável (C5–C7) até prova em contrário → TC.</text>
+</g>
+</svg>
