@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 470" font-family="Arial,Helvetica,sans-serif" font-size="12.5">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#444"/></marker></defs>
+<rect width="780" height="470" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Espondiloartrite: do HLA-B27 à êntese, da inflamação ao osso novo</text>
+<!-- HLA-B27 -->
+<rect x="12" y="38" width="250" height="200" rx="8" fill="#f5f3ff" stroke="#6d28d9"/>
+<text x="137" y="57" text-anchor="middle" font-weight="bold">HLA-B27: três hipóteses</text>
+<text x="22" y="80" font-weight="bold">1. Peptídeo artritogênico</text>
+<text x="30" y="96" font-size="11.5">HLA-B27 apresenta peptídeo (bacteriano</text>
+<text x="30" y="110" font-size="11.5">ou próprio) a linfócito T CD8; ERAP1</text>
+<text x="30" y="124" font-size="11.5">apara o peptídeo (epistasia com B27)</text>
+<text x="22" y="146" font-weight="bold">2. Dobramento anômalo</text>
+<text x="30" y="162" font-size="11.5">estresse do retículo endoplasmático →</text>
+<text x="30" y="176" font-size="11.5">resposta UPR → mais IL-23 no macrófago</text>
+<text x="22" y="198" font-weight="bold">3. Homodímeros de cadeia pesada</text>
+<text x="30" y="214" font-size="11.5">reconhecidos por KIR3DL2 em células</text>
+<text x="30" y="228" font-size="11.5">NK e Th17 → sobrevivência e IL-17</text>
+<!-- gatilhos -->
+<rect x="12" y="250" width="250" height="90" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+<text x="137" y="269" text-anchor="middle" font-weight="bold">Gatilhos</text>
+<text x="22" y="290" font-size="11.5">• Estresse mecânico na êntese (carga, microdano)</text>
+<text x="22" y="308" font-size="11.5">• Intestino: disbiose e inflamação subclínica</text>
+<text x="30" y="322" font-size="11.5">(60% têm inflamação ileal microscópica)</text>
+<!-- êntese -->
+<rect x="285" y="38" width="485" height="302" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+<text x="527" y="57" text-anchor="middle" font-weight="bold">Êntese e complexo sinovioentesal (sede primária)</text>
+<rect x="300" y="70" width="90" height="150" fill="#e5e7eb" stroke="#6b7280"/><text x="345" y="150" text-anchor="middle" font-size="11">osso</text>
+<path d="M390 110 Q440 112 500 100 L500 130 Q440 140 390 140 z" fill="#fde68a" stroke="#b45309"/><text x="445" y="125" text-anchor="middle" font-size="11">tendão</text>
+<circle cx="392" cy="125" r="14" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4 3"/>
+<text x="300" y="238" font-size="11">fibrocartilagem de inserção</text>
+<!-- cascata -->
+<rect x="520" y="70" width="240" height="30" rx="5" fill="#fee2e2" stroke="#b91c1c"/><text x="640" y="90" text-anchor="middle" font-size="11.5">macrófago/dendrítica → IL-23</text>
+<path d="M640 100 L640 116" stroke="#444" marker-end="url(#a)"/>
+<rect x="520" y="118" width="240" height="30" rx="5" fill="#fee2e2" stroke="#b91c1c"/><text x="640" y="138" text-anchor="middle" font-size="11.5">T γδ e ILC3 residentes (IL-23R, RORγt)</text>
+<path d="M640 148 L640 164" stroke="#444" marker-end="url(#a)"/>
+<rect x="520" y="166" width="240" height="30" rx="5" fill="#fee2e2" stroke="#b91c1c"/><text x="640" y="186" text-anchor="middle" font-size="11.5">IL-17A/F, IL-22, TNF</text>
+<path d="M640 196 L640 212" stroke="#444" marker-end="url(#a)"/>
+<rect x="520" y="214" width="240" height="44" rx="5" fill="#fee2e2" stroke="#b91c1c"/><text x="640" y="232" text-anchor="middle" font-size="11.5">entesite, osteíte (edema ósseo na RM),</text><text x="640" y="248" text-anchor="middle" font-size="11.5">erosão (RANKL)</text>
+<path d="M640 258 L640 274" stroke="#444" marker-end="url(#a)"/>
+<rect x="520" y="276" width="240" height="56" rx="5" fill="#dbeafe" stroke="#1d4ed8"/><text x="640" y="294" text-anchor="middle" font-size="11.5">reparo: metaplasia gordurosa →</text><text x="640" y="310" text-anchor="middle" font-size="11.5">Wnt (DKK-1 e esclerostina baixos), BMP,</text><text x="640" y="326" text-anchor="middle" font-size="11.5">IL-22 → sindesmófito e anquilose</text>
+<text x="300" y="268" font-size="11" fill="#b91c1c" font-weight="bold">Bloqueio eficaz no esqueleto axial:</text>
+<text x="300" y="284" font-size="11">anti-TNF, anti-IL-17A (secuquinumabe,</text>
+<text x="300" y="298" font-size="11">ixequizumabe), anti-IL-17A/F (bimequizumabe),</text>
+<text x="300" y="312" font-size="11">JAK. Anti-IL-23 e ustequinumabe falharam</text>
+<text x="300" y="326" font-size="11">na doença axial (IL-17 independe de IL-23 lá).</text>
+<!-- manifestações -->
+<rect x="12" y="352" width="758" height="108" rx="8" fill="#f8fafc" stroke="#475569"/>
+<text x="24" y="372" font-weight="bold">O mesmo eixo explica as manifestações</text>
+<text x="24" y="392" font-size="11.5">• Sacroiliíte e espondilite: êntese e osso subcondral (RM STIR com edema; radiografia tardia: esclerose, erosão, anquilose)</text>
+<text x="24" y="410" font-size="11.5">• Entesite periférica (calcâneo, fáscia plantar) e dactilite (tenossinovite + entesite dos flexores)</text>
+<text x="24" y="428" font-size="11.5">• Uveíte anterior aguda (30 a 40%), psoríase (10%), DII (5 a 10% clínica), aortite da raiz com insuficiência aórtica e bloqueio AV</text>
+<text x="24" y="446" font-size="11.5">• Não é doença de autoanticorpo: FR, anti-CCP e FAN negativos; a imunidade inata e as células T dominam</text>
+</svg>
