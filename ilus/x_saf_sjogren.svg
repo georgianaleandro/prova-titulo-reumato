@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 600" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="600" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Síndrome antifosfolípide e síndrome de Sjögren</text>
+<g transform="translate(10,34)">
+<rect width="375" height="556" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">SAF</text>
+<text x="12" y="40" font-size="11.5" font-weight="bold">Laboratório (2 vezes, ≥12 semanas)</text>
+<text x="12" y="56" font-size="11">Anticoagulante lúpico (dRVVT, TTPa sensível): falso-positivo</text>
+<text x="12" y="70" font-size="11">com DOAC, heparina, varfarina e na fase aguda da trombose</text>
+<text x="12" y="84" font-size="11">Anticardiolipina e anti-β2GPI IgG/IgM em título moderado/alto</text>
+<text x="12" y="98" font-size="11">Infecção (EBV, HIV, sífilis) dá positividade transitória: repetir</text>
+<text x="12" y="116" font-size="11.5"><tspan font-weight="bold">Alto risco</tspan>: tripla positividade, AL persistente, títulos altos</text>
+<text x="12" y="136" font-size="11.5" font-weight="bold">Clínica obstétrica (Sydney 2006)</text>
+<text x="12" y="152" font-size="11">≥1 óbito fetal ≥10 semanas, feto normal; ou parto &lt;34 semanas</text>
+<text x="12" y="166" font-size="11">por pré-eclâmpsia grave/insuficiência placentária; ou ≥3 perdas</text>
+<text x="12" y="180" font-size="11">consecutivas &lt;10 semanas sem outra causa</text>
+<text x="12" y="198" font-size="11"><tspan font-weight="bold">ACR/EULAR 2023</tspan>: entrada exige anticorpo positivo até</text>
+<text x="12" y="212" font-size="11">3 anos do evento clínico; ≥3 pontos clínicos e ≥3 laboratoriais</text>
+<text x="12" y="230" font-size="11.5" font-weight="bold">Manifestações não trombóticas</text>
+<text x="12" y="246" font-size="11">Livedo racemoso, plaquetopenia, valvopatia (Libman-Sacks),</text>
+<text x="12" y="260" font-size="11">nefropatia (microangiopatia), alteração cognitiva</text>
+<text x="12" y="280" font-size="11.5" font-weight="bold">Tratamento (EULAR 2019)</text>
+<text x="12" y="296" font-size="11"><tspan font-weight="bold">Venosa não provocada</tspan>: varfarina RNI 2–3 prolongada</text>
+<text x="12" y="310" font-size="11"><tspan font-weight="bold">Arterial</tspan>: varfarina RNI 2–3 ou 3–4, ou RNI 2–3 + AAS</text>
+<text x="12" y="324" font-size="11"><tspan font-weight="bold">DOAC</tspan>: evitar na tripla positividade e na arterial (TRAPS,</text>
+<text x="12" y="338" font-size="11">mais AVC e infarto com rivaroxabana); evento em DOAC → varfarina</text>
+<text x="12" y="352" font-size="11"><tspan font-weight="bold">Primária</tspan> (perfil de alto risco): AAS baixa dose; tirar estrogênio</text>
+<text x="12" y="366" font-size="11"><tspan font-weight="bold">RNI falso</tspan> pelo AL: monitorar por fator X cromogênico</text>
+<text x="12" y="384" font-size="11.5" font-weight="bold">Gestação</text>
+<text x="12" y="400" font-size="11">Obstétrica: AAS + heparina de baixo peso profilática</text>
+<text x="12" y="414" font-size="11">Trombótica: heparina terapêutica (varfarina é teratogênica)</text>
+<text x="12" y="428" font-size="11">Refratária: + hidroxicloroquina, prednisolona baixa no 1º tri,</text>
+<text x="12" y="442" font-size="11">imunoglobulina</text>
+<text x="12" y="462" font-size="11.5" font-weight="bold">SAF catastrófica</text>
+<text x="12" y="478" font-size="11">≥3 órgãos em &lt;1 semana, microtrombose; gatilho (infecção,</text>
+<text x="12" y="492" font-size="11">parada da anticoagulação, cirurgia)</text>
+<text x="12" y="506" font-size="11">Tripla terapia: anticoagulação + glicocorticoide + plasmaférese</text>
+<text x="12" y="520" font-size="11">e/ou imunoglobulina; refratária: rituximabe, eculizumabe</text>
+<text x="12" y="536" font-size="11">ADAMTS13 normal afasta PTT; fibrinogênio e TP normais</text>
+<text x="12" y="550" font-size="11">afastam CIVD</text>
+</g>
+<g transform="translate(395,34)">
+<rect width="375" height="556" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Sjögren</text>
+<text x="12" y="40" font-size="11.5" font-weight="bold">Critérios ACR/EULAR 2016 (≥4 pontos)</text>
+<text x="12" y="56" font-size="11">Biópsia com focus score ≥1 ............................. 3</text>
+<text x="12" y="70" font-size="11">Anti-Ro/SSA positivo (anti-La isolado não conta) ... 3</text>
+<text x="12" y="84" font-size="11">Coloração ocular ≥5 (ou van Bijsterveld ≥4) ......... 1</text>
+<text x="12" y="98" font-size="11">Schirmer ≤5 mm em 5 min em pelo menos 1 olho .... 1</text>
+<text x="12" y="112" font-size="11">Fluxo salivar não estimulado ≤0,1 mL/min ............ 1</text>
+<text x="12" y="128" font-size="11"><tspan font-weight="bold">Focus score</tspan> = focos (≥50 linfócitos) por 4 mm² de glândula</text>
+<text x="12" y="142" font-size="11">Excluir: radioterapia, hepatite C, HIV, sarcoidose, amiloidose,</text>
+<text x="12" y="156" font-size="11">doença do enxerto, IgG4</text>
+<text x="12" y="176" font-size="11.5" font-weight="bold">Extraglandular</text>
+<text x="12" y="192" font-size="11"><tspan font-weight="bold">Rim</tspan>: acidose tubular distal (tipo 1): hipocalemia, hiperclorêmica,</text>
+<text x="12" y="206" font-size="11">pH urinário &gt;5,5, nefrocalcinose; GN crioglobulinêmica</text>
+<text x="12" y="220" font-size="11"><tspan font-weight="bold">Pulmão</tspan>: pneumonia intersticial linfoide (vidro fosco + cistos)</text>
+<text x="12" y="234" font-size="11"><tspan font-weight="bold">Nervo</tspan>: neuronopatia sensitiva (gânglio da raiz dorsal, ataxia,</text>
+<text x="12" y="248" font-size="11">não dependente de comprimento), fibras finas, mononeurite</text>
+<text x="12" y="262" font-size="11"><tspan font-weight="bold">Articulação</tspan>: artralgia/artrite sem erosão → hidroxicloroquina</text>
+<text x="12" y="280" font-size="11.5" font-weight="bold">Linfoma (MALT, 5–10%)</text>
+<text x="12" y="296" font-size="11">Parótida aumentada persistente, púrpura, C4 baixo,</text>
+<text x="12" y="310" font-size="11">crioglobulinas, componente monoclonal, linfopenia, FR alto</text>
+<text x="12" y="324" font-size="11">→ ultrassom das glândulas e biópsia se suspeito</text>
+<text x="12" y="344" font-size="11.5" font-weight="bold">Tratamento</text>
+<text x="12" y="360" font-size="11">Secura: lubrificantes, saliva artificial; se há saliva residual,</text>
+<text x="12" y="374" font-size="11">pilocarpina ou cevimelina (agonistas muscarínicos)</text>
+<text x="12" y="388" font-size="11">Artralgia e fadiga: hidroxicloroquina</text>
+<text x="12" y="402" font-size="11">Crioglobulinemia com órgão (rim, nervo, úlcera): rituximabe</text>
+<text x="12" y="416" font-size="11">+ glicocorticoide</text>
+<text x="12" y="436" font-size="11.5" font-weight="bold">Anti-Ro na gestação</text>
+<text x="12" y="452" font-size="11">Bloqueio AV congênito: 1–2%; após filho afetado, 15–20%</text>
+<text x="12" y="466" font-size="11">Hidroxicloroquina reduz recorrência (PATCH: ~7%)</text>
+<text x="12" y="480" font-size="11">Ecocardiograma fetal semanal entre 16 e 26 semanas</text>
+<text x="12" y="500" font-size="11.5" font-weight="bold">IgG4 x Sjögren</text>
+<text x="12" y="516" font-size="11">IgG4: homem idoso, parótida e submandibular, pancreatite,</text>
+<text x="12" y="530" font-size="11">IgG4 alta, anti-Ro negativo, fibrose estoriforme, flebite</text>
+<text x="12" y="544" font-size="11">obliterativa; responde a corticoide</text>
+</g>
+</svg>
