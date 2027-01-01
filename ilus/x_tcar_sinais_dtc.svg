@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" font-family="DejaVu Sans, Arial">
+<rect width="1200" height="560" fill="#ffffff"/>
+<defs>
+<pattern id="fav" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="5.5" fill="none" stroke="#9b2c2c" stroke-width="2"/></pattern>
+<pattern id="ret" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10 L10 0" stroke="#c05621" stroke-width="1.6"/></pattern>
+</defs>
+<!-- painel 1: margem reta (coronal) -->
+<text x="200" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a202c">1. Sinal da margem reta</text>
+<text x="200" y="60" text-anchor="middle" font-size="15" fill="#4a5568">TC coronal</text>
+<path d="M90 110 C60 180 55 330 70 430 L185 430 C190 330 185 190 175 110 C150 80 110 85 90 110Z" fill="#edf2f7" stroke="#2d3748" stroke-width="3"/>
+<path d="M310 110 C340 180 345 330 330 430 L215 430 C210 330 215 190 225 110 C250 80 290 85 310 110Z" fill="#edf2f7" stroke="#2d3748" stroke-width="3"/>
+<clipPath id="pe"><path d="M90 110 C60 180 55 330 70 430 L185 430 C190 330 185 190 175 110 C150 80 110 85 90 110Z"/></clipPath>
+<clipPath id="pd"><path d="M310 110 C340 180 345 330 330 430 L215 430 C210 330 215 190 225 110 C250 80 290 85 310 110Z"/></clipPath>
+<rect x="40" y="345" width="160" height="90" fill="url(#fav)" clip-path="url(#pe)"/>
+<rect x="200" y="345" width="160" height="90" fill="url(#fav)" clip-path="url(#pd)"/>
+<line x1="45" y1="345" x2="355" y2="345" stroke="#c53030" stroke-width="3" stroke-dasharray="8 5"/>
+<text x="200" y="470" text-anchor="middle" font-size="15" fill="#1a202c">Fibrose basal com limite superior</text>
+<text x="200" y="490" text-anchor="middle" font-size="15" fill="#1a202c">horizontal e nítido, sem subir</text>
+<text x="200" y="510" text-anchor="middle" font-size="15" fill="#1a202c">pelas margens laterais</text>
+<!-- painel 2: lobo superior anterior (axial) -->
+<text x="600" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a202c">2. Lobo superior anterior</text>
+<text x="600" y="60" text-anchor="middle" font-size="15" fill="#4a5568">TC axial, nível dos lobos superiores</text>
+<text x="600" y="92" text-anchor="middle" font-size="13" fill="#4a5568">anterior</text>
+<path d="M590 110 C540 100 470 120 455 200 C445 270 470 330 540 340 C570 342 585 320 585 290 L585 140 C585 125 590 115 590 110Z" fill="#edf2f7" stroke="#2d3748" stroke-width="3"/>
+<path d="M610 110 C660 100 730 120 745 200 C755 270 730 330 660 340 C630 342 615 320 615 290 L615 140 C615 125 610 115 610 110Z" fill="#edf2f7" stroke="#2d3748" stroke-width="3"/>
+<clipPath id="ae"><path d="M590 110 C540 100 470 120 455 200 C445 270 470 330 540 340 C570 342 585 320 585 290 L585 140 C585 125 590 115 590 110Z"/></clipPath>
+<clipPath id="ad"><path d="M610 110 C660 100 730 120 745 200 C755 270 730 330 660 340 C630 342 615 320 615 290 L615 140 C615 125 610 115 610 110Z"/></clipPath>
+<rect x="440" y="100" width="160" height="70" fill="url(#fav)" clip-path="url(#ae)"/>
+<rect x="600" y="100" width="160" height="70" fill="url(#fav)" clip-path="url(#ad)"/>
+<text x="600" y="362" text-anchor="middle" font-size="13" fill="#4a5568">posterior</text>
+<text x="600" y="470" text-anchor="middle" font-size="15" fill="#1a202c">Fibrose e faveolamento concentrados</text>
+<text x="600" y="490" text-anchor="middle" font-size="15" fill="#1a202c">na porção anterior dos lobos superiores,</text>
+<text x="600" y="510" text-anchor="middle" font-size="15" fill="#1a202c">somados à fibrose das bases</text>
+<!-- painel 3: faveolamento exuberante -->
+<text x="1000" y="36" text-anchor="middle" font-size="22" font-weight="bold" fill="#1a202c">3. Faveolamento exuberante</text>
+<text x="1000" y="60" text-anchor="middle" font-size="15" fill="#4a5568">TC axial, bases</text>
+<path d="M990 110 C940 100 870 130 860 210 C850 290 880 350 940 360 C975 364 985 340 985 310 L985 140Z" fill="#edf2f7" stroke="#2d3748" stroke-width="3"/>
+<path d="M1010 110 C1060 100 1130 130 1140 210 C1150 290 1120 350 1060 360 C1025 364 1015 340 1015 310 L1015 140Z" fill="#edf2f7" stroke="#2d3748" stroke-width="3"/>
+<clipPath id="fe"><path d="M990 110 C940 100 870 130 860 210 C850 290 880 350 940 360 C975 364 985 340 985 310 L985 140Z"/></clipPath>
+<clipPath id="fd"><path d="M1010 110 C1060 100 1130 130 1140 210 C1150 290 1120 350 1060 360 C1025 364 1015 340 1015 310 L1015 140Z"/></clipPath>
+<rect x="840" y="150" width="150" height="220" fill="url(#fav)" clip-path="url(#fe)"/>
+<rect x="1010" y="150" width="150" height="220" fill="url(#fav)" clip-path="url(#fd)"/>
+<rect x="900" y="130" width="60" height="30" fill="url(#ret)" clip-path="url(#fe)"/>
+<text x="1000" y="470" text-anchor="middle" font-size="15" fill="#1a202c">Faveolamento ocupando mais de 70%</text>
+<text x="1000" y="490" text-anchor="middle" font-size="15" fill="#1a202c">da área fibrótica (cistos em camadas,</text>
+<text x="1000" y="510" text-anchor="middle" font-size="15" fill="#1a202c">pouco reticulado entre eles)</text>
+<text x="600" y="548" text-anchor="middle" font-size="13" fill="#718096">Esquema original. Círculos vermelhos: faveolamento. Cada sinal tem alta especificidade e baixa sensibilidade para PIU de doença do colágeno (sobretudo AR).</text>
+</svg>
