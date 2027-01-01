@@ -850,11 +850,18 @@ document.addEventListener('input',e=>{if(e.target&&e.target.id==='ntx'&&S.cur){S
 const estrela=qid=>{const f=S.notas[qid]?.fav;return '<button class="ic fav'+(f?' on':'')+'" data-fav="'+qid+'" aria-label="'+(f?'Tirar dos favoritos':'Favoritar')+'" title="'+(f?'Tirar dos favoritos':'Favoritar')+'">'+(f?'★':'☆')+'</button>'};
 const MKT=[['g','Grifo'],['s','Sublinhar'],['c','Circular'],['x','Borracha']];
 // separa o enunciado na parte dos exames, para pôr a barra de grifo logo antes deles
+const labLin=s=>String(s||'').split('\n').map(l=>{const t=l.replace(/\s+$/,'');if(!t||/^\s*([A-E]|[IVX]+)[.)]\s/.test(t)||!(/\d/.test(t)||/:/.test(t)))return l;if(/[;:]$/.test(t))return t;if(/[.,]$/.test(t))return t.slice(0,-1)+';';return t+';'}).join('\n');
+function labPV(b){b=String(b||'');if(b.includes('|'))return b;const m=/^((?:Exames(?: laboratoriais| complementares)?|Laboratório)\s*:)(\s+)/.exec(b);if(!m)return labLin(b);
+  let i=m[0].length,dep=0,fim=b.length;for(let k=i;k<b.length;k++){const c=b[k];if(c==='('||c==='[')dep++;else if((c===')'||c===']')&&dep)dep--;else if(c==='.'&&!dep&&(k===b.length-1||(/\s/.test(b[k+1])&&(k+2>=b.length||/[A-ZÁÉÍÓÚÂÊÔÃÕÇ\n]/.test(b[k+2])||b[k+1]==='\n')))){fim=k;break}}
+  let seg=b.slice(i,fim).replace(/\n/g,' ');let out='';dep=0;for(let k=0;k<seg.length;k++){const c=seg[k];if(c==='(')dep++;else if(c===')'&&dep)dep--;
+    if((c===','||c===';')&&!dep&&seg[k+1]===' '){out+=';\n';k++;continue}out+=c}
+  const rest=b.slice(fim);let tail=rest;if(rest[0]==='.'){tail=';'+rest.slice(1).replace(/^ /,'\n')}else if(!rest.length)tail=';';
+  return m[1]+'\n'+out+tail}
 function splitLab(e){e=String(e);let m=/(^|\n)[^\n]*\|[^\n]*\|/.exec(e),p=-1;if(m)p=m.index+(m[1]?1:0);else{m=/(Exames( laboratoriais| complementares)?|Laboratório)\s*:/.exec(e);if(m)p=m.index}
   if(p<40||e.length-p<30)return null;const a=e.slice(0,p),b=e.slice(p);return {a,b,n:a.split(/\s+/).filter(t=>t!=='').length}}
 const QTXC={x:5600000,k:6000000,p:6100000,a:6200000};
 const qtxOff=(j,qid)=>j==null||j===''?0:j==='e'?((splitLab(S.Q[qid].e)||{}).n||0):/^c\d$/.test(j)?5000000+100000*Number(j.slice(1)):QTXC[j]!=null?QTXC[j]:100000*(Number(j)+1);
-const qtxTexto=(qid,j)=>{const q=S.Q[qid];if(j==null||j===''){const s=splitLab(q.e);return s?s.a:q.e}if(j==='e'){const s=splitLab(q.e);return s?s.b:''}if(/^c\d$/.test(j))return (q.oc&&q.oc[Number(j.slice(1))])||'';if(j==='x')return q.x||'';if(j==='k')return q.k||'';if(j==='p')return q.p||'';if(j==='a')return q.an||'';return (q.qi&&q.qi[j]&&q.qi[j].x)||''};
+const qtxTexto=(qid,j)=>{const q=S.Q[qid];if(j==null||j===''){const s=splitLab(q.e);return s?s.a:q.e}if(j==='e'){const s=splitLab(q.e);return s?labPV(s.b):''}if(/^c\d$/.test(j))return (q.oc&&q.oc[Number(j.slice(1))])||'';if(j==='x')return q.x||'';if(j==='k')return q.k||'';if(j==='p')return q.p||'';if(j==='a')return q.an||'';return labLin((q.qi&&q.qi[j]&&q.qi[j].x)||'')};
 const mkP=(qid,j)=>'<span data-qtx="'+qid+'" data-qtj="'+j+'">'+txtMarcado(qid,qtxTexto(qid,j),qtxOff(j,qid))+'</span>';
 function txtMarcado(qid,e,off){const mk=(S.notas[qid]&&S.notas[qid].mk)||{};const tk=String(e).split(/(\s+)/).filter(t=>t!=='');let i=(off||0)-1;const it=tk.map(t=>/^\s+$/.test(t)?{s:t}:{w:t,i:++i,m:mk[i]||null});
   let out='',k=0;while(k<it.length){const x=it[k];if(x.s!=null){out+=esc(x.s);k++;continue}
@@ -877,10 +884,10 @@ function vQ(){
   const tot=c.lim||s.qids.length,i=c.lim?Math.min(c.feitas+(mostra?0:1),tot):Object.keys(s.resp).length+(mostra?0:1);
   const tm=temaQ(q),orig=q.prova?'Prova SBR':'Inédita · '+GB(q.b).titulo,cab=q.prova?'('+q.prova+' - questão '+q.n+(q.an?' - anulada':'')+')':'(inédita)';
   const sesT=s.tipo==='rev'?'Revisão #'+(S.revs[s.rid]?.n||'')+' · ':s.tipo==='erros'?'Só as que errei · ':'';
-  let h='<div class="q-head"><button class="btn ghost" data-tab="hoje">Sair</button><span class="sub">'+(rv?'Revendo a '+(listaDots(s).indexOf(qid)+1)+'ª':i+' de '+tot)+'</span>'+estrela(qid)+'</div>'+dots(s,qid,!!(s.fim||c.rever||c.verRes))+'<p class="sub" style="margin:10px 0 0">'+tagT(tm)+' '+esc(sesT+orig)+(q.cap?' · cap. '+esc(q.cap):'')+'</p><p class="cab">'+esc(cab)+'</p>'+barraMk(qid)+(()=>{const sp=splitLab(q.e);return sp?'<div class="q-txt" data-qtx="'+qid+'">'+txtMarcado(qid,sp.a)+'</div><p class="sub qtabh">Exames do caso:</p>'+barraMk(qid,1)+'<div class="q-txt qlab" data-qtx="'+qid+'" data-qtj="e">'+txtMarcado(qid,sp.b,sp.n)+'</div>':'<div class="q-txt" data-qtx="'+qid+'">'+txtMarcado(qid,q.e)+'</div>'})();
+  let h='<div class="q-head"><button class="btn ghost" data-tab="hoje">Sair</button><span class="sub">'+(rv?'Revendo a '+(listaDots(s).indexOf(qid)+1)+'ª':i+' de '+tot)+'</span>'+estrela(qid)+'</div>'+dots(s,qid,!!(s.fim||c.rever||c.verRes))+'<p class="sub" style="margin:10px 0 0">'+tagT(tm)+' '+esc(sesT+orig)+(q.cap?' · cap. '+esc(q.cap):'')+'</p><p class="cab">'+esc(cab)+'</p>'+barraMk(qid)+(()=>{const sp=splitLab(q.e);return sp?'<div class="q-txt" data-qtx="'+qid+'">'+txtMarcado(qid,sp.a)+'</div><p class="sub qtabh">Exames do caso:</p>'+barraMk(qid,1)+'<div class="q-txt qlab" data-qtx="'+qid+'" data-qtj="e">'+txtMarcado(qid,labPV(sp.b),sp.n)+'</div>':'<div class="q-txt" data-qtx="'+qid+'">'+txtMarcado(qid,q.e)+'</div>'})();
   if(rv){const l=listaDots(s).filter(id=>id&&s.resp[id]),k=l.indexOf(qid);h+='<div class="row" style="justify-content:space-between;margin:6px 0">'+(l[k-1]?'<button class="btn sm" data-verir="'+esc(l[k-1])+'">‹ Anterior</button>':'<span></span>')+(l[k+1]?'<button class="btn sm" data-verir="'+esc(l[k+1])+'">Próxima ›</button>':'<span></span>')+'</div>'}
   if(rv&&c.rever)h+='<p class="note" style="margin:6px 0">Revendo uma sessão já feita: abrir de novo não conta como sessão nem entra na % de acerto.</p>';
-  if(q.img&&q.img.length)h+=q.img.map((u,j)=>{const a=q.qi&&q.qi[j];return '<img class="qimg" src="'+esc(u)+'" alt="Imagem da questão" loading="lazy">'+(a&&a.x?'<p class="sub qtabh">Os exames desta imagem em texto, para você grifar:</p>'+barraMk(qid,1)+'<div class="q-txt qtab" data-qtx="'+qid+'" data-qtj="'+j+'">'+txtMarcado(qid,a.x,qtxOff(j,qid))+'</div>':'')}).join('');
+  if(q.img&&q.img.length)h+=q.img.map((u,j)=>{const a=q.qi&&q.qi[j];return '<img class="qimg" src="'+esc(u)+'" alt="Imagem da questão" loading="lazy">'+(a&&a.x?'<p class="sub qtabh">Os exames desta imagem em texto, para você grifar:</p>'+barraMk(qid,1)+'<div class="q-txt qtab" data-qtx="'+qid+'" data-qtj="'+j+'">'+txtMarcado(qid,labLin(a.x),qtxOff(j,qid))+'</div>':'')}).join('');
   if(q.nota)h+='<p class="note">'+esc(q.nota)+'</p>';
   q.o.forEach((o,k)=>{let cl='alt';if(mostra){if(q.an){if(k===s.resp[qid].a)cl+=' sel'}else if(k===q.g)cl+=' cert';else if(k===s.resp[qid].a)cl+=' err'}else{if(c.sel===k)cl+=' sel';if(c.cut[k])cl+=' cut'}
     h+='<button class="'+cl+'" data-alt="'+k+'" '+(mostra?'disabled':'')+'><b>'+L[k]+'</b><span>'+esc(o)+'</span></button>'});
@@ -1381,7 +1388,7 @@ function regAcesso(db,uid,liberado){if(S.dono)return;try{const id=new Date().toI
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
-  try{const r=await fetch('banco.json?v=1798834892');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
+  try{const r=await fetch('banco.json?v=1798835128');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
   S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
   const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},15000);
   if(typeof addEventListener==='function')addEventListener('online',()=>{if(S.offline&&S.loaded){S.offline=false;render()}});
