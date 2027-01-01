@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 500" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="500" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Doença de Behçet: classificar, reconhecer e tratar por órgão</text>
+<rect x="10" y="34" width="370" height="210" rx="6" fill="#f5f3ff" stroke="#6d28d9"/>
+<text x="195" y="52" text-anchor="middle" font-weight="bold">ICBD 2014 (classifica com 4 ou mais)</text>
+<g font-size="11.5">
+<text x="20" y="74">Úlcera oral (aftas) ........................ 2</text>
+<text x="20" y="92">Úlcera genital (cicatriz vale) .......... 2</text>
+<text x="20" y="110">Lesão ocular (uveíte, vasculite) ..... 2</text>
+<text x="20" y="128">Pele (pseudofoliculite, eritema nodoso) 1</text>
+<text x="20" y="146">Neurológico ............................... 1</text>
+<text x="20" y="164">Vascular (trombose, aneurisma) ....... 1</text>
+<text x="20" y="182">Patergia positiva (opcional) ........... 1</text>
+<text x="20" y="206" fill="#6d28d9">ISG 1990: úlcera oral recorrente (3 ou mais em 12 meses)</text><text x="20" y="222" fill="#6d28d9">é OBRIGATÓRIA + 2 de: genital, olho, pele, patergia.</text>
+<text x="20" y="238" fill="#6d28d9">HLA-B51 não pontua (OR ~6; 50–70% na Rota da Seda).</text>
+</g>
+<rect x="390" y="34" width="380" height="210" rx="6" fill="#fff7ed" stroke="#c2410c"/>
+<text x="580" y="52" text-anchor="middle" font-weight="bold">Teste de patergia</text>
+<g transform="translate(405,62)">
+<rect x="0" y="40" width="150" height="40" rx="6" fill="#fde7d4" stroke="#c2410c"/><text x="10" y="32" font-size="11">pele do antebraço</text>
+<line x1="60" y1="8" x2="80" y2="56" stroke="#475569" stroke-width="3"/><text x="86" y="16" font-size="11">agulha estéril 20–21G</text>
+<circle cx="80" cy="60" r="6" fill="#ef4444"/><circle cx="80" cy="60" r="2.5" fill="#fef9c3"/>
+</g>
+<g font-size="11.5">
+<text x="570" y="92">Punção oblíqua; ler</text><text x="570" y="108">em 24 a 48 horas:</text><text x="570" y="124">pápula ou pústula</text><text x="570" y="140">de 2 mm ou mais</text>
+<text x="400" y="176">Mais positiva na Turquia e no Japão (50–60%) que no</text><text x="400" y="192">Ocidente (&lt;20%). O mesmo fenômeno explica pseudoaneurisma</text><text x="400" y="208">após punção arterial e aneurisma na anastomose cirúrgica.</text>
+<text x="400" y="232" fill="#c2410c">Homem jovem: mais olho, vaso e SNC; a atividade cai com os anos.</text>
+</g>
+<rect x="10" y="252" width="760" height="240" rx="6" fill="#f0fdf4" stroke="#15803d"/>
+<text x="390" y="270" text-anchor="middle" font-weight="bold">EULAR 2018: tratamento por órgão</text>
+<g font-size="11.5">
+<text x="20" y="292" font-weight="bold">Pele e mucosa</text><text x="190" y="292">corticoide tópico; colchicina (genital, eritema nodoso, artrite); apremilaste (aftas, RELIEF);</text><text x="190" y="306">refratário: azatioprina, talidomida (contracepção, neuropatia), interferon, anti-TNF</text>
+<text x="20" y="328" font-weight="bold">Olho posterior</text><text x="190" y="328">azatioprina, ciclosporina, interferon α ou anti-TNF monoclonal; corticoide só associado;</text><text x="190" y="342">grave ou refratário: infliximabe, adalimumabe ou interferon α</text>
+<text x="20" y="364" font-weight="bold">Trombose venosa</text><text x="190" y="364">corticoide + imunossupressor (azatioprina, ciclofosfamida, ciclosporina); trombo inflamatório,</text><text x="190" y="378">aderido, embolisa pouco; anticoagular só se afastado aneurisma pulmonar e baixo risco</text>
+<text x="20" y="400" font-weight="bold">Aneurisma arterial</text><text x="190" y="400">pulmonar: corticoide em dose alta + ciclofosfamida (anti-TNF se refratário); embolização se</text><text x="190" y="414">sangrar; periférico: imunossupressão antes da cirurgia ou do stent. Anticoagular é perigoso</text>
+<text x="20" y="436" font-weight="bold">SNC parenquimatoso</text><text x="190" y="436">pulso + azatioprina ou anti-TNF; EVITAR ciclosporina (neurotóxica). Tronco e junção</text><text x="190" y="450">mesodiencefálica; líquor com pleocitose, sem bandas oligoclonais</text>
+<text x="20" y="472" font-weight="bold">Trombose de seio</text><text x="190" y="472">cefaleia, papiledema, pressão de abertura alta; venografia por RM; corticoide ± anticoagulação curta</text>
+<text x="20" y="488" font-weight="bold">Intestino</text><text x="190" y="488">úlceras ileocecais profundas e arredondadas (diferencial: Crohn, tuberculose); 5-ASA, AZA, anti-TNF</text>
+</g>
+</svg>
