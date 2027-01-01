@@ -824,7 +824,7 @@ function blocoEx(q){const E=S.banco&&S.banco.ex;if(!q.ex||!E)return '';const it=
   return '<details class="rxb"><summary>'+(it.length>1?'Entender os exames desta questão ('+it.length+')':'Entender o exame desta questão: '+esc(E[it[0][0]].n))+'</summary>'+h+'</details>'}
 const REF_OST='Rocha-Loures MAA, Perez MO, Szejnfeld VL, Moreira C, Zerbini CAF, Domiciano DS, editores. Osteoporose e outras doenças osteometabólicas: diagnóstico e tratamento. Barueri: Manole; 2024.';
 // ilustração esquemática própria no comentário (q.ilm=[{u,leg}])
-function blocoIlm(q){if(!q.ilm||!q.ilm.length)return '';return q.ilm.map(a=>'<figure class="fig" style="margin:10px 0"><img src="'+esc(a.u)+'" alt="'+esc(a.leg||'Ilustração')+'" loading="lazy" style="width:100%;height:auto;background:#fff;border-radius:10px"><figcaption>'+esc(a.leg||'')+' Esquema original para estudo.</figcaption></figure>').join('')}
+function blocoIlm(q){if(!q.ilm||!q.ilm.length)return '';return q.ilm.map(a=>'<figure class="fig" style="margin:10px 0"><img src="'+esc((a.u||'').startsWith('ilx:')?((S.banco.ilx||{})[a.u.slice(4)]||''):a.u)+'" alt="'+esc(a.leg||'Ilustração')+'" loading="lazy" style="width:100%;height:auto;background:#fff;border-radius:10px"><figcaption>'+esc(a.leg||'')+' Esquema original para estudo.</figcaption></figure>').join('')}
 function blocoEst(q){const E=S.banco&&S.banco.est;if(!q.est||!E)return '';const it=q.est.filter(k=>E[k]);if(!it.length&&!q.esta)return '';
   return '<div class="estb"><p class="esth">O que o livro de osteoporose diz sobre o estudo</p>'+it.map(k=>{const e=E[k];return '<p><b>'+esc(e.n)+':</b> '+esc(e.r)+' <span class="sub">(p. '+e.pag.join(', ')+')</span></p>'}).join('')+(q.esta?'<p class="esta"><b>Atenção:</b> '+esc(q.esta)+'</p>':'')+'<p class="sub">'+esc(REF_OST)+'</p></div>'}
 function refLivro(q){const g=q.pg;if(!g)return '';return '<p class="ref">Se quiser ler sobre isso, consulte a página '+g[1]+' do '+LIVRO[g[0]]+(g[2]?', cap. '+esc(g[2])+(g[3]?' ('+esc(g[3])+')':''):'')+'.</p>'}
@@ -1413,7 +1413,7 @@ function regAcesso(db,uid,liberado){if(S.dono)return;try{const id=new Date().toI
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
-  try{const r=await fetch('banco.json?v=1798841923');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
+  try{const r=await fetch('banco.json?v=1798842176');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
   S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
   const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},15000);
   if(typeof addEventListener==='function')addEventListener('online',()=>{if(S.offline&&S.loaded){S.offline=false;render()}});

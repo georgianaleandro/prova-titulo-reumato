@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 440" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="440" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Ombro doloroso: quem se mexe, quem tem força e qual manobra testa o quê</text>
+<rect x="10" y="34" width="760" height="120" rx="6" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="390" y="52" text-anchor="middle" font-weight="bold">O raciocínio pela amplitude e pela força</text>
+<g font-size="11.5">
+<text x="20" y="74"><tspan font-weight="bold">Ativa e passiva limitadas</tspan> (sobretudo rotação externa): capsulite adesiva (diabetes, tireoide) ou osteoartrite glenoumeral (radiografia)</text>
+<text x="20" y="94"><tspan font-weight="bold">Ativa limitada, passiva livre</tspan>: rotura do manguito ou dor que inibe; lidocaína subacromial separa (dor some, fraqueza fica = rotura)</text>
+<text x="20" y="114"><tspan font-weight="bold">Amplitude livre, arco doloroso 70–120°</tspan>: impacto e tendinopatia do supraespinal; dor acima de 160° e na adução cruzada: acromioclavicular</text>
+<text x="20" y="134"><tspan font-weight="bold">Fraqueza com atrofia e escápula alada após virose</tspan>: amiotrofia neurálgica (Parsonage-Turner); ENMG com paravertebral normal</text>
+</g>
+<rect x="10" y="162" width="470" height="270" rx="6" fill="#f0fdf4" stroke="#15803d"/>
+<text x="245" y="180" text-anchor="middle" font-weight="bold">Manobras por estrutura</text>
+<g font-size="11.5">
+<text x="20" y="202"><tspan font-weight="bold">Supraespinal</tspan>: Jobe (lata vazia, 90° no plano da escápula);</text><text x="30" y="216">queda do braço (drop arm) na rotura extensa</text>
+<text x="20" y="238"><tspan font-weight="bold">Infraespinal e redondo menor</tspan>: rotação externa resistida</text><text x="30" y="252">(Patte); lag sign de rotação externa</text>
+<text x="20" y="274"><tspan font-weight="bold">Subescapular</tspan>: Gerber (lift-off), belly press, bear hug;</text><text x="30" y="288">rotação externa passiva aumentada na rotura</text>
+<text x="20" y="310"><tspan font-weight="bold">Impacto</tspan>: Neer (elevação passiva em rotação interna) e</text><text x="30" y="324">Hawkins-Kennedy (rotação interna forçada a 90°)</text>
+<text x="20" y="346"><tspan font-weight="bold">Cabo longo do bíceps</tspan>: Speed (flexão resistida, palma para cima)</text><text x="30" y="360">e Yergason (supinação resistida); dor no sulco</text>
+<text x="20" y="382"><tspan font-weight="bold">Acromioclavicular</tspan>: adução horizontal (cross-body), dor local</text>
+<text x="20" y="404"><tspan font-weight="bold">Lábio superior (SLAP)</tspan>: O'Brien (dor com polegar para baixo que</text><text x="30" y="418">melhora com a palma para cima)</text>
+</g>
+<rect x="490" y="162" width="280" height="270" rx="6" fill="#fff7ed" stroke="#c2410c"/>
+<text x="630" y="180" text-anchor="middle" font-weight="bold">Cristais e imagem</text>
+<g font-size="11.5">
+<text x="500" y="202"><tspan font-weight="bold">Tendinopatia calcária</tspan>: hidroxiapatita</text><text x="510" y="216">(fosfato básico de cálcio)</text>
+<text x="500" y="236">• formação: denso, bem delimitado,</text><text x="510" y="250">pouca dor</text>
+<text x="500" y="268">• reabsorção: "nuvem", mal delimitado,</text><text x="510" y="282">dor aguda intensa, bursite</text>
+<text x="500" y="306"><tspan font-weight="bold">Ombro de Milwaukee</tspan>: idosa,</text><text x="510" y="320">derrame volumoso, pouco celular,</text><text x="510" y="334">alizarina positiva, destruição e</text><text x="510" y="348">ascensão do úmero</text>
+<text x="500" y="372"><tspan font-weight="bold">Ultrassom</tspan>: acessível, sem radiação,</text><text x="510" y="386">dinâmico; vê rotura do manguito,</text><text x="510" y="400">bíceps, bursa e calcificação</text>
+<text x="500" y="420">Espaço acromioumeral &lt; 7 mm: rotura extensa</text>
+</g>
+</svg>
