@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 620" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="620" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">MMCD biológicos e inibidores de JAK na AR: alvo, cuidados e quando evitar</text>
+<g transform="translate(10,34)">
+<rect width="760" height="330" rx="8" fill="#f8fafc" stroke="#475569"/>
+<rect x="8" y="8" width="744" height="22" rx="4" fill="#e2e8f0"/>
+<text x="16" y="24" font-weight="bold" font-size="11.5">Classe / estrutura</text><text x="250" y="24" font-weight="bold" font-size="11.5">O que vigiar</text><text x="520" y="24" font-weight="bold" font-size="11.5">Evitar / observação</text>
+<text x="16" y="50" font-size="11"><tspan font-weight="bold">Anti-TNF</tspan>: infliximabe (quimérico),</text>
+<text x="16" y="64" font-size="11">adalimumabe, golimumabe; certolizumabe</text>
+<text x="16" y="78" font-size="11">(Fab peguilado, sem Fc); etanercepte</text>
+<text x="16" y="92" font-size="11">(receptor solúvel + Fc)</text>
+<text x="250" y="50" font-size="11">TB (granulomas dependem do TNF), fungos</text>
+<text x="250" y="64" font-size="11">endêmicos (histoplasmose), lúpus induzido</text>
+<text x="250" y="78" font-size="11">(anti-histona, anti-DNA), psoríase paradoxal,</text>
+<text x="250" y="92" font-size="11">anticorpos antidroga (menos com MTX)</text>
+<text x="520" y="50" font-size="11">Insuficiência cardíaca III–IV (ATTACH,</text>
+<text x="520" y="64" font-size="11">RENAISSANCE), desmielinização/esclerose</text>
+<text x="520" y="78" font-size="11">múltipla. Gestação: certolizumabe não cruza</text>
+<text x="520" y="92" font-size="11">a placenta (sem Fc, sem FcRn)</text>
+<line x1="8" x2="752" y1="102" y2="102" stroke="#cbd5e1"/>
+<text x="16" y="120" font-size="11"><tspan font-weight="bold">Anti-IL-6R</tspan>: tocilizumabe, sarilumabe</text>
+<text x="250" y="120" font-size="11">Neutropenia, ALT, lipídios ↑ (LDL e HDL),</text>
+<text x="250" y="134" font-size="11">plaquetas ↓; PCR e febre suprimidas (infecção</text>
+<text x="250" y="148" font-size="11">sem PCR!); perfuração de divertículo</text>
+<text x="520" y="120" font-size="11">Diverticulite prévia. MELHOR biológico</text>
+<text x="520" y="134" font-size="11">em MONOTERAPIA (ADACTA: tocilizumabe</text>
+<text x="520" y="148" font-size="11">superior ao adalimumabe sem MTX)</text>
+<line x1="8" x2="752" y1="158" y2="158" stroke="#cbd5e1"/>
+<text x="16" y="176" font-size="11"><tspan font-weight="bold">Abatacepte</tspan>: CTLA4-Ig, bloqueia</text>
+<text x="16" y="190" font-size="11">coestimulação CD80/86–CD28</text>
+<text x="250" y="176" font-size="11">Menor risco de infecção grave entre os</text>
+<text x="250" y="190" font-size="11">biológicos; na DPOC, mais eventos respiratórios</text>
+<text x="520" y="176" font-size="11">Cautela na DPOC; boa opção em idosos,</text>
+<text x="520" y="190" font-size="11">infecções prévias, doença intersticial</text>
+<line x1="8" x2="752" y1="200" y2="200" stroke="#cbd5e1"/>
+<text x="16" y="218" font-size="11"><tspan font-weight="bold">Rituximabe</tspan>: anti-CD20 (linfócito B)</text>
+<text x="250" y="218" font-size="11">Hepatite B (reativação; HBsAg e anti-HBc),</text>
+<text x="250" y="232" font-size="11">IgG baixa com uso longo, LEMP (JC vírus),</text>
+<text x="250" y="246" font-size="11">reação infusional</text>
+<text x="520" y="218" font-size="11">Melhor em FR/anti-CCP positivos; útil com</text>
+<text x="520" y="232" font-size="11">linfoma ou câncer prévio; IgG baixa +</text>
+<text x="520" y="246" font-size="11">infecções graves → trocar, IVIG</text>
+<line x1="8" x2="752" y1="256" y2="256" stroke="#cbd5e1"/>
+<text x="16" y="274" font-size="11"><tspan font-weight="bold">Inibidores de JAK</tspan>: tofacitinibe (JAK1/3),</text>
+<text x="16" y="288" font-size="11">baricitinibe (JAK1/2), upadacitinibe (JAK1)</text>
+<text x="250" y="274" font-size="11">Herpes-zóster (vacina recombinante antes),</text>
+<text x="250" y="288" font-size="11">linfopenia, CPK ↑ assintomática, LDL e HDL ↑,</text>
+<text x="250" y="302" font-size="11">trombose, MACE e câncer (ORAL Surveillance)</text>
+<text x="520" y="274" font-size="11">≥65 anos, tabagismo, risco cardiovascular</text>
+<text x="520" y="288" font-size="11">ou de câncer, trombose prévia: usar só se</text>
+<text x="520" y="302" font-size="11">não houver alternativa</text>
+<text x="16" y="322" font-size="11" fill="#b91c1c">Nunca combinar dois biológicos nem biológico + JAK (infecção sem ganho de eficácia)</text>
+</g>
+<g transform="translate(10,374)">
+<rect width="375" height="236" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Antes de iniciar</text>
+<text x="12" y="40" font-size="11.5"><tspan font-weight="bold">TB latente</tspan>: PT ≥5 mm (ou IGRA +) → tratar</text>
+<text x="12" y="54" font-size="11.5">(isoniazida, rifapentina ou rifampicina) e iniciar</text>
+<text x="12" y="68" font-size="11.5">o biológico após ~1 mês; BCG não muda o corte</text>
+<text x="12" y="86" font-size="11.5"><tspan font-weight="bold">Hepatite B</tspan>: HBsAg, anti-HBc, anti-HBs; HCV, HIV</text>
+<text x="12" y="104" font-size="11.5"><tspan font-weight="bold">Vacinas</tspan>: inativadas a qualquer momento;</text>
+<text x="12" y="118" font-size="11.5">recombinante contra zóster (antes do JAK);</text>
+<text x="12" y="132" font-size="11.5">vivas (febre amarela, tríplice viral) ≥4 semanas</text>
+<text x="12" y="146" font-size="11.5">ANTES do imunossupressor; depois, contraindicadas</text>
+<text x="12" y="164" font-size="11.5"><tspan font-weight="bold">Rituximabe</tspan>: dosar IgG basal</text>
+<text x="12" y="182" font-size="11.5"><tspan font-weight="bold">Filho exposto no útero</tspan> (exceto certolizumabe):</text>
+<text x="12" y="196" font-size="11.5">evitar vacinas vivas (rotavírus, BCG) nos</text>
+<text x="12" y="210" font-size="11.5">primeiros 6 meses</text>
+</g>
+<g transform="translate(395,374)">
+<rect width="375" height="236" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Perda de resposta e cirurgia</text>
+<text x="12" y="40" font-size="11.5"><tspan font-weight="bold">Falha secundária</tspan> com adesão confirmada:</text>
+<text x="12" y="54" font-size="11.5">trocar por outro anti-TNF ou outro mecanismo</text>
+<text x="12" y="70" font-size="11.5"><tspan font-weight="bold">Nível baixo + anticorpo antidroga</tspan>: imunogenicidade;</text>
+<text x="12" y="84" font-size="11.5">MTX associado reduz (monoclonais, sobretudo infliximabe)</text>
+<text x="12" y="100" font-size="11.5"><tspan font-weight="bold">Biossimilar</tspan>: troca segura (NOR-SWITCH), mesmo</text>
+<text x="12" y="114" font-size="11.5">seguimento, sem novo rastreio nem pausa</text>
+<text x="12" y="134" font-size="11.5" font-weight="bold">Artroplastia eletiva (ACR/AAHKS 2022)</text>
+<text x="12" y="150" font-size="11.5">MTX, LEF, HCQ, SSZ: manter</text>
+<text x="12" y="166" font-size="11.5">Biológico: suspender e operar no fim do intervalo</text>
+<text x="12" y="180" font-size="11.5">(adalimumabe a cada 14 dias → semana 3)</text>
+<text x="12" y="196" font-size="11.5">JAK: suspender 3 dias antes</text>
+<text x="12" y="212" font-size="11.5">Prednisona: manter a dose (sem dose de estresse)</text>
+<text x="12" y="228" font-size="11.5">Reiniciar ~14 dias após, com ferida boa</text>
+</g>
+</svg>
