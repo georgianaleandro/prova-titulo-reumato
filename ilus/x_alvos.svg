@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 620" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="620" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Mapa de alvos: citocina → quem produz → o que faz → fármaco → o que vigiar</text>
+<g transform="translate(10,32)" font-size="10.8">
+<rect width="760" height="578" rx="8" fill="#f8fafc" stroke="#475569"/>
+<rect x="6" y="6" width="748" height="20" rx="4" fill="#e2e8f0"/>
+<text x="12" y="20" font-weight="bold">Alvo</text><text x="110" y="20" font-weight="bold">Função fisiológica (explica o efeito adverso)</text><text x="400" y="20" font-weight="bold">Fármacos</text><text x="590" y="20" font-weight="bold">Vigiar</text>
+<text x="12" y="44" font-weight="bold">TNF</text><text x="110" y="44">ativa macrófagos, mantém granuloma; TNFR2 protege</text><text x="400" y="44">IFX (quimérico), ADA, GOL, CZP</text><text x="590" y="44">TB, fungos, IC III–IV,</text>
+<text x="110" y="57">oligodendrócitos; inibe IFN-α da pele</text><text x="400" y="57">(Fab peguilado), ETN (p75-Fc)</text><text x="590" y="57">desmielinização, psoríase</text>
+<text x="12" y="78" font-weight="bold">IL-6</text><text x="110" y="78">gp130 → JAK1/2, TYK2 → STAT3: PCR, febre,</text><text x="400" y="78">tocilizumabe, sarilumabe</text><text x="590" y="78">infecção sem PCR/febre,</text>
+<text x="110" y="91">hepcidina, Th17, mucosa intestinal</text><text x="400" y="91">(anti-receptor)</text><text x="590" y="91">perfuração, lipídios, neutropenia</text>
+<text x="12" y="112" font-weight="bold">IL-1β</text><text x="110" y="112">inflamassoma (NLRP3, pirina) → caspase-1 cliva</text><text x="400" y="112">anacinra (IL-1R), canaquinumabe</text><text x="590" y="112">infecções; neutropenia</text>
+<text x="110" y="125">pró-IL-1β; febre, neutrófilos (gota, FMF, Still)</text><text x="400" y="125">(anti-IL-1β), rilonacepte</text>
+<text x="12" y="146" font-weight="bold">IL-17A/F</text><text x="110" y="146">Th17, T γδ, ILC3; neutrófilos e peptídeos</text><text x="400" y="146">secuquinumabe, ixequizumabe (A);</text><text x="590" y="146">candidíase, piora/início de</text>
+<text x="110" y="159">antimicrobianos nas mucosas; barreira intestinal</text><text x="400" y="159">bimequizumabe (A+F)</text><text x="590" y="159">Crohn (evitar na DII)</text>
+<text x="12" y="180" font-weight="bold">IL-23 / IL-12</text><text x="110" y="180">célula dendrítica/macrófago → mantém Th17 (IL-23)</text><text x="400" y="180">p40: ustequinumabe; p19:</text><text x="590" y="180">NÃO funciona no axial</text>
+<text x="110" y="193">e Th1 (IL-12); p40 comum, p19 só IL-23</text><text x="400" y="193">guselcumabe, risanquizumabe</text><text x="590" y="193">(IL-17 independente de IL-23)</text>
+<text x="12" y="214" font-weight="bold">CD80/86–CD28</text><text x="110" y="214">2º sinal da ativação do linfócito T</text><text x="400" y="214">abatacepte (CTLA4-Ig)</text><text x="590" y="214">menos infecção grave; DPOC</text>
+<text x="12" y="235" font-weight="bold">CD20</text><text x="110" y="235">linfócito B (não plasmócito) → anticorpos,</text><text x="400" y="235">rituximabe</text><text x="590" y="235">HBV (anti-HBc), IgG baixa,</text>
+<text x="110" y="248">apresentação de antígeno</text><text x="590" y="248">LEMP, reação infusional</text>
+<text x="12" y="269" font-weight="bold">BAFF (BLyS)</text><text x="110" y="269">sobrevida de linfócitos B</text><text x="400" y="269">belimumabe</text><text x="590" y="269">depressão; infecções</text>
+<text x="12" y="290" font-weight="bold">IFNAR1</text><text x="110" y="290">IFN tipo I (pDC): antiviral, assinatura do LES</text><text x="400" y="290">anifrolumabe</text><text x="590" y="290">herpes-zóster, vias aéreas</text>
+<text x="12" y="311" font-weight="bold">IL-5</text><text x="110" y="311">Th2/ILC2 → maturação e sobrevida de eosinófilos</text><text x="400" y="311">mepolizumabe; benralizumabe (R)</text><text x="590" y="311">helmintos (raro)</text>
+<text x="12" y="332" font-weight="bold">C5a / C5</text><text x="110" y="332">C5a atrai e pré-ativa neutrófilos (ANCA);</text><text x="400" y="332">avacopan (C5aR1); eculizumabe (C5)</text><text x="590" y="332">fígado (avacopan);</text>
+<text x="110" y="345">C5b-9 = complexo de ataque</text><text x="590" y="345">meningococo (eculizumabe)</text>
+<text x="12" y="366" font-weight="bold">JAK</text><text x="110" y="366">γc (IL-2/7/15/21) → JAK1+3: T e NK; EPO/TPO →</text><text x="400" y="366">tofa (1/3), bari (1/2), upa (1),</text><text x="590" y="366">zóster, linfopenia, anemia (JAK2),</text>
+<text x="110" y="379">JAK2; IL-6/IFN → JAK1; IL-23/IL-12/IFN-I → TYK2</text><text x="400" y="379">deucravacitinibe (TYK2 JH2)</text><text x="590" y="379">TEV, MACE, câncer, CPK, lipídios</text>
+<text x="12" y="400" font-weight="bold">RANKL</text><text x="110" y="400">diferenciação e ativação de osteoclastos</text><text x="400" y="400">denosumabe</text><text x="590" y="400">hipocalcemia (DRC, D baixa);</text>
+<text x="590" y="413">rebote ao suspender</text>
+<text x="12" y="434" font-weight="bold">Esclerostina</text><text x="110" y="434">osteócito inibe Wnt (formação)</text><text x="400" y="434">romosozumabe</text><text x="590" y="434">IAM/AVC no último ano</text>
+<text x="12" y="455" font-weight="bold">PTH1R</text><text x="110" y="455">pulso diário → osteoblasto (janela anabólica)</text><text x="400" y="455">teriparatida, abaloparatida</text><text x="590" y="455">Paget, radioterapia, FA alta</text>
+<text x="12" y="476" font-weight="bold">FPPS</text><text x="110" y="476">via do mevalonato no osteoclasto</text><text x="400" y="476">bisfosfonatos nitrogenados</text><text x="590" y="476">reação de fase aguda (T γδ)</text>
+<line x1="6" x2="754" y1="488" y2="488" stroke="#cbd5e1"/>
+<text x="12" y="506" font-weight="bold">Sintéticos</text>
+<text x="12" y="522">MTX (dose baixa): AICAR transformilase → adenosina (A2A) · Leflunomida: DHODH (pirimidinas) · HCQ: pH lisossomal, TLR7/9</text>
+<text x="12" y="538">Micofenolato: IMPDH (guanosina; linfócitos sem via de salvamento) · Azatioprina: 6-MP/6-TGN (TPMT, NUDT15) · Ciclosporina/tacrolimo: calcineurina → NFAT</text>
+<text x="12" y="554">Colchicina: tubulina (neutrófilos, inflamassoma) · Apremilaste: PDE4 → AMPc · Ciclofosfamida: alquilante (acroleína → cistite)</text>
+<text x="12" y="570">Sulfassalazina: sulfapiridina + 5-ASA (NF-κB; oligospermia) · Talidomida: cereblon (teratogênica, neuropatia)</text>
+</g>
+</svg>
