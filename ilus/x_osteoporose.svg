@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 620" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<defs><marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#444"/></marker></defs>
+<rect width="780" height="620" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Osteoporose: remodelação, densitometria, risco e acompanhamento</text>
+<g transform="translate(10,34)">
+<rect width="375" height="250" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Remodelação e onde os remédios agem</text>
+<rect x="14" y="30" width="150" height="50" rx="6" fill="#dbeafe"/><text x="89" y="50" text-anchor="middle" font-size="11.5" font-weight="bold">Osteoblasto / osteócito</text><text x="89" y="66" text-anchor="middle" font-size="11">produz RANKL e OPG</text>
+<rect x="210" y="30" width="150" height="50" rx="6" fill="#fee2e2"/><text x="285" y="50" text-anchor="middle" font-size="11.5" font-weight="bold">Osteoclasto</text><text x="285" y="66" text-anchor="middle" font-size="11">RANK ativado → reabsorve</text>
+<path d="M166 55 L206 55" stroke="#444" marker-end="url(#a)"/><text x="186" y="48" text-anchor="middle" font-size="10">RANKL</text>
+<text x="14" y="100" font-size="11"><tspan font-weight="bold">OPG</tspan> = receptor falso que sequestra o RANKL</text>
+<text x="14" y="114" font-size="11"><tspan font-weight="bold">Denosumabe</tspan> = anticorpo anti-RANKL (age como a OPG)</text>
+<text x="14" y="128" font-size="11"><tspan font-weight="bold">Bisfosfonato</tspan> = inibe farnesil pirofosfato sintase</text>
+<text x="14" y="142" font-size="11"><tspan font-weight="bold">Estrogênio</tspan> baixo → mais RANKL, menos OPG → perda</text>
+<text x="14" y="156" font-size="11">trabecular rápida (coluna); aromatase e menopausa</text>
+<text x="14" y="172" font-size="11"><tspan font-weight="bold">Esclerostina</tspan> (osteócito) freia a via Wnt; <tspan font-weight="bold">romosozumabe</tspan></text>
+<text x="14" y="186" font-size="11">a bloqueia: ↑formação (P1NP) e ↓reabsorção (CTX)</text>
+<text x="14" y="202" font-size="11"><tspan font-weight="bold">PTH intermitente</tspan> (teriparatida, abaloparatida) é</text>
+<text x="14" y="216" font-size="11">anabólico; PTH contínuo alto → reabsorção cortical</text>
+<text x="14" y="232" font-size="11"><tspan font-weight="bold">Glicocorticoide</tspan>: apoptose de osteoblastos e osteócitos,</text>
+<text x="14" y="246" font-size="11">↓formação (P1NP e osteocalcina baixos); fratura precoce</text>
+</g>
+<g transform="translate(395,34)">
+<rect width="375" height="250" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Densitometria</text>
+<text x="12" y="40" font-size="11.5"><tspan font-weight="bold">T-score</tspan> (pós-menopausa, homem ≥50): ≥−1 normal;</text>
+<text x="12" y="54" font-size="11.5">−1 a −2,5 baixa massa; ≤−2,5 osteoporose</text>
+<text x="12" y="70" font-size="11.5">Vale o MENOR T entre L1-L4, colo e fêmur total</text>
+<text x="12" y="86" font-size="11.5"><tspan font-weight="bold">Z-score</tspan> (pré-menopausa, homem &lt;50): ≤−2,0 =</text>
+<text x="12" y="100" font-size="11.5">"abaixo do esperado para a idade"</text>
+<text x="12" y="118" font-size="11.5"><tspan font-weight="bold">Excluir vértebra</tspan> fraturada, com artefato ou &gt;1 DP</text>
+<text x="12" y="132" font-size="11.5">da vizinha; usar ≥2 vértebras. Osteófitos e aorta</text>
+<text x="12" y="146" font-size="11.5">calcificada elevam a coluna falsamente</text>
+<text x="12" y="164" font-size="11.5"><tspan font-weight="bold">Rádio 33%</tspan>: quadril ou coluna inválidos,</text>
+<text x="12" y="178" font-size="11.5">hiperparatireoidismo (osso cortical), obesidade</text>
+<text x="12" y="196" font-size="11.5"><tspan font-weight="bold">Comparar</tspan> só no mesmo aparelho, usando a mínima</text>
+<text x="12" y="210" font-size="11.5">variação significativa (DMO em g/cm², não T-score)</text>
+<text x="12" y="228" font-size="11.5"><tspan font-weight="bold">TBS</tspan>: microarquitetura trabecular (≤1,200 degradado);</text>
+<text x="12" y="242" font-size="11.5"><tspan font-weight="bold">VFA</tspan>: fratura vertebral oculta muda o risco</text>
+</g>
+<g transform="translate(10,294)">
+<rect width="375" height="316" rx="8" fill="#fff7ed" stroke="#c2410c"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Risco e quando tratar</text>
+<text x="12" y="40" font-size="11.5"><tspan font-weight="bold">Osteoporose clínica</tspan>: fratura de quadril ou vértebra por</text>
+<text x="12" y="54" font-size="11.5">fragilidade, mesmo com T &gt;−2,5 (dedos dos pés, mãos,</text>
+<text x="12" y="68" font-size="11.5">face e crânio não contam como fragilidade)</text>
+<text x="12" y="86" font-size="11.5"><tspan font-weight="bold">FRAX Brasil</tspan>: probabilidade em 10 anos de fratura</text>
+<text x="12" y="100" font-size="11.5">maior e de quadril; ABRASSO compara com limiar de</text>
+<text x="12" y="114" font-size="11.5">intervenção por idade. Não inclui quedas, dose de</text>
+<text x="12" y="128" font-size="11.5">corticoide, DMO da coluna, diabetes tipo 2</text>
+<text x="12" y="146" font-size="11.5"><tspan font-weight="bold">Muito alto risco</tspan>: fratura nos últimos 12 meses,</text>
+<text x="12" y="160" font-size="11.5">fratura em tratamento, várias fraturas, T ≤−3,0,</text>
+<text x="12" y="174" font-size="11.5">corticoide em dose alta, FRAX muito alto</text>
+<text x="12" y="188" font-size="11.5">→ começar por anabólico (romosozumabe, teriparatida)</text>
+<text x="12" y="206" font-size="11.5"><tspan font-weight="bold">Rastreio</tspan>: mulheres ≥65, homens ≥70, antes se risco</text>
+<text x="12" y="224" font-size="11.5"><tspan font-weight="bold">Fratura de quadril</tspan>: mortalidade de 20–30% em 1 ano</text>
+<text x="12" y="242" font-size="11.5"><tspan font-weight="bold">Pico de massa óssea</tspan>: fim da 2ª à 3ª década</text>
+<text x="12" y="260" font-size="11.5"><tspan font-weight="bold">Perda de altura</tspan> ≥4 cm ou cifose nova → radiografia</text>
+<text x="12" y="274" font-size="11.5">de coluna em perfil ou VFA</text>
+<text x="12" y="292" font-size="11.5"><tspan font-weight="bold">Vitamina D</tspan> ≥30 ng/mL antes de zoledronato</text>
+<text x="12" y="306" font-size="11.5">e denosumabe (risco de hipocalcemia)</text>
+</g>
+<g transform="translate(395,294)">
+<rect width="375" height="316" rx="8" fill="#fdf4ff" stroke="#a21caf"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Causas secundárias e acompanhamento</text>
+<text x="12" y="40" font-size="11.5"><tspan font-weight="bold">Investigar</tspan> (homem, pré-menopausa, Z baixo, fratura</text>
+<text x="12" y="54" font-size="11.5">inesperada): cálcio, fósforo, PTH, 25-OH vitamina D,</text>
+<text x="12" y="68" font-size="11.5">TSH, creatinina, hemograma, eletroforese de proteínas,</text>
+<text x="12" y="82" font-size="11.5">calciúria de 24 h, testosterona (homem), antitrans-</text>
+<text x="12" y="96" font-size="11.5">glutaminase IgA com IgA total (doença celíaca)</text>
+<text x="12" y="114" font-size="11.5"><tspan font-weight="bold">Fármacos</tspan>: glicocorticoide, inibidor de aromatase,</text>
+<text x="12" y="128" font-size="11.5">análogo de GnRH, anticonvulsivante indutor</text>
+<text x="12" y="142" font-size="11.5">(fenitoína), IBP, heparina; tiazídico PROTEGE</text>
+<text x="12" y="160" font-size="11.5"><tspan font-weight="bold">PTH alto com vitamina D baixa e calciúria baixa</tspan>:</text>
+<text x="12" y="174" font-size="11.5">hiperparatireoidismo secundário; repor e reavaliar</text>
+<text x="12" y="192" font-size="11.5"><tspan font-weight="bold">Marcadores</tspan>: CTX (reabsorção), em jejum, pela manhã;</text>
+<text x="12" y="206" font-size="11.5">P1NP (formação). Queda &gt;25–30% em 3–6 meses com</text>
+<text x="12" y="220" font-size="11.5">antirreabsortivo = adesão e resposta</text>
+<text x="12" y="238" font-size="11.5"><tspan font-weight="bold">Falha</tspan>: 2 ou mais fraturas em tratamento, ou 1 fratura</text>
+<text x="12" y="252" font-size="11.5">+ marcador sem queda e/ou perda de DMO acima da</text>
+<text x="12" y="266" font-size="11.5">mínima variação significativa</text>
+<text x="12" y="284" font-size="11.5"><tspan font-weight="bold">Queda de DMO abaixo da mínima variação</tspan>: não é</text>
+<text x="12" y="298" font-size="11.5">perda real; manter o tratamento</text>
+</g>
+</svg>
