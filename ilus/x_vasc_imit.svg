@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 560" font-family="Arial,Helvetica,sans-serif" font-size="12">
+<rect width="780" height="560" fill="#fff"/>
+<text x="390" y="22" text-anchor="middle" font-weight="bold" font-size="15">Vasculites por imunocomplexo, PAN e imitadores de vasculite</text>
+<g transform="translate(10,34)">
+<rect width="375" height="516" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Imunocomplexos e médios vasos</text>
+<text x="12" y="40" font-size="11" font-weight="bold">Crioglobulinemia</text>
+<text x="12" y="54" font-size="11">Tipo I: monoclonal isolada (mieloma, Waldenström):</text>
+<text x="12" y="68" font-size="11">hiperviscosidade, oclusão</text>
+<text x="12" y="82" font-size="11">Tipo II: IgM MONOclonal com atividade de FR + IgG</text>
+<text x="12" y="96" font-size="11">policlonal (HCV ~80–90%) · Tipo III: tudo policlonal</text>
+<text x="12" y="110" font-size="11">Púrpura, artralgia, neuropatia, GN membranoproliferativa;</text>
+<text x="12" y="124" font-size="11">C4 muito baixo, FR alto → antiviral de ação direta;</text>
+<text x="12" y="138" font-size="11">grave (rim, nervo): + rituximabe ± corticoide/plasmaférese</text>
+<text x="12" y="160" font-size="11" font-weight="bold">Vasculite por IgA</text>
+<text x="12" y="174" font-size="11">Púrpura, artrite, dor abdominal, nefrite após IVAS;</text>
+<text x="12" y="188" font-size="11">IgA perivascular na IF; adulto: nefrite mais grave</text>
+<text x="12" y="202" font-size="11">(IgA1 pouco galactosilada → imunocomplexos)</text>
+<text x="12" y="224" font-size="11" font-weight="bold">Urticariforme hipocomplementêmica</text>
+<text x="12" y="238" font-size="11">Urtica &gt;24 h que arde e deixa mancha, angioedema,</text>
+<text x="12" y="252" font-size="11">C1q baixo, anti-C1q; C1-INH normal; LES associado</text>
+<text x="12" y="274" font-size="11" font-weight="bold">Anti-MBG (Goodpasture)</text>
+<text x="12" y="288" font-size="11">Anti-colágeno IV α3; hemorragia alveolar (tabaco</text>
+<text x="12" y="302" font-size="11">expõe o antígeno) + GN crescêntica; IgG linear →</text>
+<text x="12" y="316" font-size="11">plasmaférese + corticoide + ciclofosfamida</text>
+<text x="12" y="330" font-size="11">(diálise na admissão + 100% crescentes: recupera pouco)</text>
+<text x="12" y="352" font-size="11" font-weight="bold">Poliarterite nodosa</text>
+<text x="12" y="366" font-size="11">Médios vasos: microaneurismas, infartos renais,</text>
+<text x="12" y="380" font-size="11">HAS renovascular, mononeurite, orquite, livedo,</text>
+<text x="12" y="394" font-size="11">nódulos; SEM GN, sem hemorragia alveolar, ANCA−</text>
+<text x="12" y="408" font-size="11">HBV: antiviral + corticoide curto + plasmaférese</text>
+<text x="12" y="422" font-size="11">(imunossupressão longa aumenta a replicação viral)</text>
+<text x="12" y="436" font-size="11">Idiopática: corticoide ± ciclofosfamida</text>
+<text x="12" y="458" font-size="11" font-weight="bold">Takayasu</text>
+<text x="12" y="472" font-size="11">Jovem, subclávia/aorta, diferença de PA e pulso;</text>
+<text x="12" y="486" font-size="11">corticoide + MTX (ou tocilizumabe, anti-TNF);</text>
+<text x="12" y="500" font-size="11">seguimento com angio-RM (lesões novas em remissão)</text>
+</g>
+<g transform="translate(395,34)">
+<rect width="375" height="516" rx="8" fill="#fef2f2" stroke="#b91c1c"/>
+<text x="187" y="18" text-anchor="middle" font-weight="bold">Imitadores (afastar antes de imunossuprimir)</text>
+<text x="12" y="40" font-size="11" font-weight="bold">Levamisol (adulterante da cocaína)</text>
+<text x="12" y="54" font-size="11">Púrpura retiforme necrótica em orelhas, nariz,</text>
+<text x="12" y="68" font-size="11">coxas; neutropenia/agranulocitose; MPO e PR3 juntos</text>
+<text x="12" y="82" font-size="11">(ANCA antielastase), anticoagulante lúpico;</text>
+<text x="12" y="96" font-size="11">vasculopatia trombótica → suspender a droga</text>
+<text x="12" y="118" font-size="11" font-weight="bold">ANCA induzido por fármaco</text>
+<text x="12" y="132" font-size="11">Propiltiouracil (mais comum), hidralazina, minociclina:</text>
+<text x="12" y="146" font-size="11">MPO em título muito alto, FAN, às vezes anti-histona</text>
+<text x="12" y="160" font-size="11">→ suspender; imunossuprimir se grave (rim, pulmão)</text>
+<text x="12" y="182" font-size="11" font-weight="bold">Ateroembolismo (cristais de colesterol)</text>
+<text x="12" y="196" font-size="11">Após cateterismo/anticoagulação; livedo, dedo azul com</text>
+<text x="12" y="210" font-size="11">pulsos presentes, lesão renal, eosinofilia,</text>
+<text x="12" y="224" font-size="11">eosinofilúria, C3 baixo, placas de Hollenhorst</text>
+<text x="12" y="238" font-size="11">(retina); biópsia: fendas de colesterol</text>
+<text x="12" y="260" font-size="11" font-weight="bold">Endocardite infecciosa</text>
+<text x="12" y="274" font-size="11">Febre, sopro novo, prótese, púrpura, GN, FR, C3</text>
+<text x="12" y="288" font-size="11">baixo e até PR3-ANCA → hemoculturas + eco</text>
+<text x="12" y="302" font-size="11">transesofágico ANTES de imunossuprimir</text>
+<text x="12" y="324" font-size="11" font-weight="bold">Outros</text>
+<text x="12" y="338" font-size="11">SAF catastrófica, calcifilaxia, mixoma atrial,</text>
+<text x="12" y="352" font-size="11">escorbuto, displasia fibromuscular, mediólise</text>
+<text x="12" y="366" font-size="11">arterial segmentar, infecções (sífilis, HIV)</text>
+<text x="12" y="388" font-size="11" font-weight="bold">Tratamento das vasculites ANCA (resumo)</text>
+<text x="12" y="402" font-size="11">Indução grave: corticoide + rituximabe (RAVE) ou</text>
+<text x="12" y="416" font-size="11">ciclofosfamida; PEXIVAS: dose reduzida de corticoide;</text>
+<text x="12" y="430" font-size="11">avacopan (anti-C5aR; ADVOCATE) poupa corticoide</text>
+<text x="12" y="444" font-size="11">Manutenção: rituximabe 500 mg/6 meses (MAINRITSAN)</text>
+<text x="12" y="458" font-size="11">por 24–48 meses</text>
+<text x="12" y="472" font-size="11">Profilaxia: SMX-TMP contra Pneumocystis</text>
+<text x="12" y="486" font-size="11">GEPA recidivante: mepolizumabe (MIRRA)</text>
+<text x="12" y="500" font-size="11">GEPA: coração define o prognóstico (FFS)</text>
+</g>
+</svg>
