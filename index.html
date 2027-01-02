@@ -370,12 +370,23 @@ function buscaB(termo){const ws=[...new Set(normB(termo).split(' ').filter(w=>w.
   const res=pgs.map(p=>({p,n:ls.reduce((a,m)=>a+(m.get(p)||0),0),k:ls.filter(m=>m.has(p)).length})).sort((a,b)=>b.k-a.k||b.n-a.n).slice(0,6);
   return {ws:usadas,res,todos}}
 function capDe(p){let c=null;for(const x of LIDX.caps){if(x[0]<=p-1)c=x;else break}return c}
-function abreBusca(termo){termo=String(termo||'').replace(/\s+/g,' ').trim().slice(0,80);if(!termo)return;
-  $('#mod').innerHTML='<div class="modal" data-fecha="1"><div><h3>Buscar no Livro da SBR</h3><p class="sub">“'+esc(termo)+'”</p><p>Procurando…</p></div></div>';
-  lidx().then(()=>{const r=buscaB(termo);let h='<h3>Buscar no Livro da SBR</h3><p class="sub">“'+esc(termo)+'”</p>';
-    if(!r.res.length)h+='<p>Não achei essa palavra no índice do livro. Tente tocar duas vezes em outra palavra, ou selecione um trecho com o dedo e toque duas vezes nele.</p>';
+/* definição breve antes das páginas do livro */
+const normD=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\- ]+/g,' ').replace(/\s+/g,' ').trim();
+let DEFX=null;function defIdx(){if(DEFX)return DEFX;DEFX={};((S.banco&&S.banco.def)||[]).forEach((e,i)=>e[0].forEach(t=>{const k=normD(t);if(k&&DEFX[k]==null)DEFX[k]=i}));return DEFX}
+function acheDef(termo){const X=defIdx(),D=(S.banco&&S.banco.def)||[];const n=normD(termo);if(!n)return null;
+  const vs=w=>[w,w.replace(/s$/,''),w.replace(/es$/,''),w.replace(/oes$/,'ao'),w.replace(/ais$/,'al'),w.replace(/eis$/,'el'),w+'s'];
+  for(const v of vs(n))if(X[v]!=null)return D[X[v]];
+  const ks=Object.keys(X).filter(k=>k.length>=4&&(' '+n+' ').includes(' '+k+' ')).sort((a,b)=>b.length-a.length);if(ks.length)return D[X[ks[0]]];
+  const ws=n.split(' ').filter(w=>w.length>=4).sort((a,b)=>b.length-a.length);for(const w of ws)for(const v of vs(w))if(X[v]!=null)return D[X[v]];
+  return null}
+const DEFF=['Definição breve do app','Glossário de manobras do app','Resumo da aba Consulta'];
+function blocoDef(termo){const d=acheDef(termo);if(!d)return '';return '<div class="card" style="margin:8px 0;padding:10px 12px;background:var(--surface-2,#f4f6fb)"><p style="margin:0"><b>O que é '+esc(d[0][0])+':</b> '+esc(d[1])+'</p><p class="sub" style="margin:4px 0 0">'+DEFF[d[2]||0]+'. Para ler mais, veja as páginas abaixo.</p></div>'}
+function abreBusca(termo){termo=String(termo||'').replace(/\s+/g,' ').trim().slice(0,80);if(!termo)return;const bd=blocoDef(termo);
+  $('#mod').innerHTML='<div class="modal" data-fecha="1"><div><h3>Buscar no Livro da SBR</h3><p class="sub">“'+esc(termo)+'”</p>'+bd+'<p>Procurando as páginas…</p></div></div>';
+  lidx().then(()=>{const r=buscaB(termo);let h='<h3>Buscar no Livro da SBR</h3><p class="sub">“'+esc(termo)+'”</p>'+bd;
+    if(!r.res.length)h+='<p>'+(bd?'Não achei páginas do livro para essa palavra.':'Não achei essa palavra no índice do livro.')+' Tente tocar duas vezes em outra palavra, ou selecione um trecho com o dedo e toque duas vezes nele.</p>';
     else{h+=(r.todos===false?'<p class="note">Nenhuma página tem todas as palavras juntas; mostro as que têm mais delas.</p>':'')+r.res.map(x=>{const c=capDe(x.p);return '<div class="li"><div class="grow"><b>Página '+x.p+'</b><div class="sub">'+(c?'Cap. '+c[1]+(c[2]?' · '+esc(c[2]):''):'')+'</div></div><span class="sub">'+x.n+(x.n>1?' vezes':' vez')+'</span></div>'}).join('')+'<p class="note">Páginas do PDF do Livro da SBR (3ª ed., 2023), a mesma numeração das indicações "Se quiser ler sobre isso". A primeira é onde o assunto aparece mais.</p>'}
-    $('#mod').innerHTML='<div class="modal" data-fecha="1"><div>'+h+'<div class="row" style="margin-top:10px"><button class="btn" data-fecha="1">Fechar</button></div></div></div>'}).catch(()=>{$('#mod').innerHTML='<div class="modal" data-fecha="1"><div><h3>Buscar no Livro da SBR</h3><p>Não consegui abrir o índice do livro agora. Confira a internet e tente de novo.</p><button class="btn" data-fecha="1">Fechar</button></div></div>'})}
+    $('#mod').innerHTML='<div class="modal" data-fecha="1"><div>'+h+'<div class="row" style="margin-top:10px"><button class="btn" data-fecha="1">Fechar</button></div></div></div>'}).catch(()=>{$('#mod').innerHTML='<div class="modal" data-fecha="1"><div><h3>Buscar no Livro da SBR</h3>'+bd+'<p>Não consegui abrir o índice do livro agora. Confira a internet e tente de novo.</p><button class="btn" data-fecha="1">Fechar</button></div></div>'})}
 function palavraEm(x,y,alvo){const s=getSelection&&getSelection();if(s&&!s.isCollapsed){const t=String(s).trim();if(t.split(/\s+/).length>1||t.length>2)return t}
   const w=alvo.closest&&alvo.closest('[data-w]');if(w)return w.textContent;
   let node,off;if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(r){node=r.startContainer;off=r.startOffset}}else if(document.caretPositionFromPoint){const r=document.caretPositionFromPoint(x,y);if(r){node=r.offsetNode;off=r.offset}}
@@ -698,7 +709,7 @@ function gPasso(i){const B=S.banco||{};const rx=(B.rx||{}).sacroiliite_ny||Objec
   ['Provas antigas (2023 a 2002)','As provas mais antigas seguem um modelo diferente do atual, e alguns gabaritos oficiais ficaram desatualizados com a literatura nova.','<p class="gbig">Quando o gabarito de uma prova antiga não bate mais com o que se sabe hoje, o comentário avisa e explica o que vale agora. Logo abaixo da pegadinha, cada questão antiga mostra como o mesmo conceito poderia cair no modelo atual, com um minicaso e o caminho do raciocínio.</p>'+(S.Q&&S.Q['P2003-37']?blocoMod(S.Q['P2003-37']):'')],
   ['Grife o que importa','Escolha a ferramenta e toque nas palavras. Dois toques marcam o trecho inteiro.',
    '<div class="mkbar">'+GMK.map(([k,n])=>'<button class="mkb mkb-'+k+(G.tool===k?' on':'')+'" data-gtool="'+k+'">'+n+'</button>').join('')+'</div><p class="q-txt" style="font-size:16px">'+gTexto()+'</p>'],
-  ['Onde ler no livro','Sem ferramenta escolhida, toque duas vezes numa palavra:',
+  ['Onde ler no livro','Sem ferramenta escolhida, toque duas vezes numa palavra para ver o que ela é e onde ler no livro:',
    '<p class="q-txt" style="font-size:17px">'+['sindesmófito','condrocalcinose','esclerodactilia'].map(w=>'<button type="button" class="gpal" data-gpal="'+w+'">'+w+'</button>').join(' · ')+'</p><div id="gpag" class="gcom" style="min-height:24px">'+(G.pag||'')+'</div>'],
   ['Imagens com setas','Toque num rótulo para acender só aquele achado:',rx&&rx.a?figAberta(rx.a):''],
   ['Onde dói','Cada cor é um tipo de causa (tendão, bursa, ligamento…). Toque numa área do desenho ou num nome:',B.dr?mapaReg('joelho_medial',null):''],
@@ -732,7 +743,7 @@ document.addEventListener('click',e=>{const g=document.getElementById('guia');if
   if(d.galt!=null){G.sel=Number(d.galt);return gDesenha()}
   if(d.gtool){G.tool=d.gtool;return gDesenha()}
   if(d.gw!=null){const i=Number(d.gw),now=Date.now();if(gTap&&gTap.i===i&&now-gTap.t<350){gTap=null;const ws=GTX.split(' ');let a=i,b=i;while(a>0&&!/[.,;]$/.test(ws[a-1]))a--;while(b<ws.length-1&&!/[.,;]$/.test(ws[b]))b++;for(let k=a;k<=b;k++){if(G.tool==='x')delete G.mk[k];else G.mk[k]=G.tool}}else{gTap={i,t:now};if(G.tool==='x')delete G.mk[i];else G.mk[i]=G.mk[i]===G.tool?undefined:G.tool}return gDesenha()}
-  if(d.gpal){const now=Date.now(),w=d.gpal;if(gTap&&gTap.w===w&&now-gTap.t<400){gTap=null;G.pag='Procurando…';gDesenha();lidx().then(()=>{const r=buscaB(w);const pg=(r.res||[]).slice(0,6).map(x=>x.p);G.pag=pg.length?'"'+w+'" aparece no Livro da SBR nas páginas '+pg.join(', ')+'. No app, a lista abre com o capítulo de cada página.':'Não achei essa palavra no índice do livro.';if(G.on&&G.i===3)gDesenha()}).catch(()=>{G.pag='O índice do livro não carregou agora.';if(G.on)gDesenha()})}else gTap={w,t:now};return}
+  if(d.gpal){const now=Date.now(),w=d.gpal;if(gTap&&gTap.w===w&&now-gTap.t<400){gTap=null;G.pag='Procurando…';gDesenha();lidx().then(()=>{const r=buscaB(w);const pg=(r.res||[]).slice(0,6).map(x=>x.p);const dd=acheDef(w);G.pag=(dd?'<b>O que é:</b> '+esc(dd[1])+'<br><br>':'')+(pg.length?'"'+w+'" aparece no Livro da SBR nas páginas '+pg.join(', ')+'. No app, a lista abre com o capítulo de cada página.':'Não achei essa palavra no índice do livro.');if(G.on&&G.i===3)gDesenha()}).catch(()=>{G.pag='O índice do livro não carregou agora.';if(G.on)gDesenha()})}else gTap={w,t:now};return}
   if(d.gv){G.vas=d.gv;G.droga=null;return gDesenha()}
   if(d.gdroga){G.droga=G.droga===d.gdroga?null:d.gdroga;G.vas=false;return gDesenha()}
   if(d.gflip){G.flip=!G.flip;return gDesenha()}
@@ -1433,7 +1444,7 @@ function regAcesso(db,uid,liberado){if(S.dono)return;try{const id=new Date().toI
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
-  try{const r=await fetch('banco.json?v=1798861007');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
+  try{const r=await fetch('banco.json?v=1798861241');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
   S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
   const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},15000);
   if(typeof addEventListener==='function')addEventListener('online',()=>{if(S.offline&&S.loaded){S.offline=false;render()}});
