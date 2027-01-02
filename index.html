@@ -111,7 +111,7 @@ textarea{min-height:110px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .oc{border-top:1px solid var(--line);padding:8px 0}.oc p{margin:4px 0 0}.oc.ok b{color:var(--ok)}.oc.sua b{color:var(--bad)}
-.qimg{display:block;max-width:100%;height:auto;margin:10px 0;border-radius:10px;border:1px solid var(--line);background:#fff}
+.qimcap{margin:12px 0 4px;font-size:13px;font-weight:700;color:var(--mut,#6b7280)}.qimg{display:block;max-width:100%;height:auto;margin:10px 0;border-radius:10px;border:1px solid var(--line);background:#fff}
 .cab{font-weight:700;margin:10px 0 2px;color:var(--pri)}
 
 /* ===== identidade visual ===== */
@@ -928,7 +928,8 @@ function vQ(){
   let h='<div class="q-head"><button class="btn ghost" data-tab="hoje">Sair</button><span class="sub">'+(rv?'Revendo a '+(listaDots(s).indexOf(qid)+1)+'ª':i+' de '+tot)+'</span>'+estrela(qid)+'</div>'+dots(s,qid,!!(s.fim||c.rever||c.verRes))+'<p class="sub" style="margin:10px 0 0">'+tagT(tm)+' '+esc(sesT+orig)+(q.cap?' · cap. '+esc(q.cap):'')+'</p><p class="cab">'+esc(cab)+'</p>'+barraMk(qid)+(()=>{const sp=splitLab(q.e);return sp?'<div class="q-txt" data-qtx="'+qid+'">'+txtMarcado(qid,sp.a)+'</div><p class="sub qtabh">Exames do caso:</p>'+barraMk(qid,1)+'<div class="q-txt qlab" data-qtx="'+qid+'" data-qtj="e">'+txtMarcado(qid,labPV(sp.b),sp.n)+'</div>':'<div class="q-txt" data-qtx="'+qid+'">'+txtMarcado(qid,q.e)+'</div>'})();
   if(rv){const l=listaDots(s).filter(id=>id&&s.resp[id]),k=l.indexOf(qid);h+='<div class="row" style="justify-content:space-between;margin:6px 0">'+(l[k-1]?'<button class="btn sm" data-verir="'+esc(l[k-1])+'">‹ Anterior</button>':'<span></span>')+(l[k+1]?'<button class="btn sm" data-verir="'+esc(l[k+1])+'">Próxima ›</button>':'<span></span>')+'</div>'}
   if(rv&&c.rever)h+='<p class="note" style="margin:6px 0">Revendo uma sessão já feita: abrir de novo não conta como sessão nem entra na % de acerto.</p>';
-  if(q.img&&q.img.length)h+=q.img.map((u,j)=>{const a=q.qi&&q.qi[j];return '<img class="qimg" src="'+esc(u)+'" alt="Imagem da questão" loading="lazy">'+(a&&a.x?'<p class="sub qtabh">Os exames desta imagem em texto, para você grifar:</p>'+barraMk(qid,1)+'<div class="q-txt qtab" data-qtx="'+qid+'" data-qtj="'+j+'">'+txtMarcado(qid,labLin(a.x),qtxOff(j,qid))+'</div>':'')}).join('');
+  if(q.img&&q.img.length){const nI=q.img.length;h+=q.img.map((u,j)=>{const lg=q.ileg&&q.ileg[j];return (lg||nI>1?'<p class="qimcap">'+(nI>1?'Imagem '+(j+1)+' de '+nI+(lg?': ':''):'')+esc(lg||'')+'</p>':'')+'<img class="qimg" src="'+esc(u)+'" alt="'+esc(lg||'Imagem da questão')+'" loading="lazy">'}).join('');
+    h+=q.img.map((u,j)=>{const a=q.qi&&q.qi[j];return a&&a.x?'<p class="sub qtabh">'+(nI>1?'Os exames da imagem '+(j+1):'Os exames da imagem')+' em texto, para você grifar:</p>'+barraMk(qid,1)+'<div class="q-txt qtab" data-qtx="'+qid+'" data-qtj="'+j+'">'+txtMarcado(qid,labLin(a.x),qtxOff(j,qid))+'</div>':''}).join('')}
   if(q.nota)h+='<p class="note">'+esc(q.nota)+'</p>';
   q.o.forEach((o,k)=>{let cl='alt';if(mostra){if(q.an){if(k===s.resp[qid].a)cl+=' sel'}else if(k===q.g)cl+=' cert';else if(k===s.resp[qid].a)cl+=' err'}else{if(c.sel===k)cl+=' sel';if(c.cut[k])cl+=' cut'}
     h+='<button class="'+cl+'" data-alt="'+k+'" '+(mostra?'disabled':'')+'><b>'+L[k]+'</b><span>'+esc(o)+'</span></button>'});
@@ -1452,7 +1453,7 @@ function regAcesso(db,uid,liberado){if(S.dono)return;try{const id=new Date().toI
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
-  try{const r=await fetch('banco.json?v=1798864345');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
+  try{const r=await fetch('banco.json?v=1798899484');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
   S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
   const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},15000);
   if(typeof addEventListener==='function')addEventListener('online',()=>{if(S.offline&&S.loaded){S.offline=false;render()}});
