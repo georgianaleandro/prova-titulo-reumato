@@ -1093,7 +1093,9 @@ function aplicaMk(qid,idx,tool){const n={...(S.notas[qid]||{})};const mk={...(n.
   document.querySelectorAll('[data-qtx="'+qid+'"]').forEach(box=>{const j=box.dataset.qtj;box.innerHTML=txtMarcado(qid,qtxTexto(qid,j),qtxOff(j,qid))});
   document.querySelectorAll('.mkbar').forEach(bar=>{bar.outerHTML=barraMk(qid).split('</div>')[0]+'</div>'})}
 function trecho(box,i){const ws=[...box.querySelectorAll('[data-w]')];const p=Math.max(0,ws.findIndex(w=>Number(w.dataset.w)===i));const fim=w=>/[.;:!?,]$/.test(w.textContent);let a=p,b=p;while(a>0&&!fim(ws[a-1]))a--;while(b<ws.length-1&&!fim(ws[b]))b++;const r=[];for(let k=a;k<=b;k++)r.push(Number(ws[k].dataset.w));return r}
-let mkTimer=null,mkUlt=null,mkSel=null,fTimer=null;
+let mkTimer=null,mkUlt=null,mkSel=null,fTimer=null,mkPrev=null;
+// com uma ferramenta ativa, o clique duplo do mouse não deve selecionar a palavra pelo navegador
+document.addEventListener('mousedown',e=>{if(S.mkt&&e.detail>1&&e.target.closest&&e.target.closest('[data-w]'))e.preventDefault()});
 function fBox(el){return el.closest('.fz')||el.closest('figure')}
 function fFoco(el,v){const[t,i]=v.split(':');const box=fBox(el);if(!box)return;const sel=t==='s'?'[data-si]':'[data-zi]',at=t==='s'?'si':'zi';const ja=box.classList.contains('foco')&&box.dataset.f===v;
   box.querySelectorAll(sel).forEach(n=>n.classList.toggle('sel',!ja&&n.getAttribute('data-'+at)===i));box.querySelectorAll('[data-foco]').forEach(b=>b.classList.toggle('on',!ja&&b.dataset.foco===v));
@@ -1105,9 +1107,14 @@ document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.d
 document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('img[data-fver]');if(im&&im.src&&!im.src.startsWith('data:image/gif')){$('#mod').innerHTML='<div class="modal" data-fecha="1"><div><img src="'+esc(im.src)+'" alt="Foto anexada" style="width:100%;border-radius:10px"><div class="row" style="margin-top:8px"><button class="btn" data-fecha="1">Fechar</button></div></div></div>';return}},true);
 document.addEventListener('click',e=>{
   const w=e.target.closest&&e.target.closest('[data-w]');
-  if(w&&S.mkt){const box=w.closest('[data-qtx]');const s=getSelection&&getSelection();if(s&&!s.isCollapsed)return;const qid=box.dataset.qtx,i=Number(w.dataset.w);
-    if(mkTimer&&mkUlt===i){clearTimeout(mkTimer);mkTimer=null;aplicaMk(qid,trecho(box,i),S.mkt);return}
-    clearTimeout(mkTimer);mkUlt=i;const tool=S.mkt;mkTimer=setTimeout(()=>{mkTimer=null;aplicaMk(qid,[i],tool)},260);return}
+  if(w&&S.mkt){const box=w.closest('[data-qtx]');const s=getSelection&&getSelection();const qid=box.dataset.qtx,i=Number(w.dataset.w);
+    // clique duplo (no computador o navegador seleciona a palavra sozinho; a seleção não pode bloquear)
+    const duplo=e.detail>=2||(mkTimer&&mkUlt===i);
+    if(duplo){try{s&&s.removeAllRanges()}catch(_){}mkSel=null;if(mkTimer){clearTimeout(mkTimer);mkTimer=null}
+      else if(mkPrev&&mkPrev.qid===qid&&mkPrev.i===i&&Date.now()-mkPrev.t<900){const n={...(S.notas[qid]||{})};const mk={...(n.mk||{})};if(mkPrev.had)mk[i]=mkPrev.had;else delete mk[i];n.mk=mk;S.notas[qid]=n}
+      mkPrev=null;aplicaMk(qid,trecho(box,i),S.mkt);return}
+    if(s&&!s.isCollapsed&&String(s).trim().split(/\s+/).length>1)return;
+    clearTimeout(mkTimer);mkUlt=i;const tool=S.mkt;mkTimer=setTimeout(()=>{mkTimer=null;mkPrev={qid,i,t:Date.now(),had:((S.notas[qid]||{}).mk||{})[i]||null};aplicaMk(qid,[i],tool)},e.pointerType==='touch'?260:330);return}
   const zz=e.target.closest&&e.target.closest('ellipse.drz[data-zi]');if(zz){const box=zz.closest('.fz');const b=box&&box.querySelector('[data-foco="z:'+zz.dataset.zi+'"]');if(b){fParar();fFoco(b,b.dataset.foco);const li=b.closest('li');if(li&&li.scrollIntoView)li.scrollIntoView({block:'nearest',behavior:'smooth'});return}}
   const ew=e.target.closest&&e.target.closest('rect[data-evw]');if(ew){S.evSel=+ew.dataset.evw;render();return}
   const el=e.target.closest('button,[data-flip],[data-fecha],input');if(!el)return;
@@ -1468,7 +1475,7 @@ function regAcesso(db,uid,liberado){if(S.dono)return;try{const id=new Date().toI
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
-  try{const r=await fetch('banco.json?v=1798902206');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
+  try{const r=await fetch('banco.json?v=1798903217');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
   S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
   const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},15000);
   if(typeof addEventListener==='function')addEventListener('online',()=>{if(S.offline&&S.loaded){S.offline=false;render()}});
