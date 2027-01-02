@@ -199,15 +199,15 @@ const ordP=(a,b)=>b.prova-a.prova||a.n-b.n;
 function provasDe(t){return S.banco.q.filter(q=>q.prova&&(!t||q.tema===t)).sort(ordP)}
 function contaProvas(t){const vis=respondidas();const all=provasDe(t);return{feitas:all.filter(q=>vis[q.id]).length,tot:all.length}}
 function anos(){return [...new Set(S.banco.q.filter(q=>q.prova).map(q=>q.prova))].sort((a,b)=>b-a)}
-function poolTema(t,n){const vis=respondidas();const nI=Math.max(3,Math.round(n/4));
+function poolTema(t,n,sem,fora,dia){const vis=respondidas();const ex=recentes(hoje(),sem),bl=blocosPerto();if(dia&&dia!==hoje())blocosPerto(dia).forEach(b=>bl.add(b));if(fora)fora.forEach(q=>ex.add(q));const nI=Math.max(3,Math.round(n/4));
   const ordB=b=>(CAL&&CAL.porBloco[b])||'9999';
   const ined=S.banco.q.filter(q=>!q.prova&&GB(q.b)&&GB(q.b).tema===t&&GB(q.b).pronto).sort((a,b)=>ordB(a.b)<ordB(b.b)?-1:ordB(a.b)>ordB(b.b)?1:(a.r-b.r)||(a.id<b.id?-1:1));
-  const nov=ined.filter(q=>!vis[q.id]).map(q=>q.id);
-  const prov=provasDe(t).filter(q=>!vis[q.id]).map(q=>q.id);
+  const nov=ined.filter(q=>!vis[q.id]&&!ex.has(q.id)&&!bl.has(q.b)).map(q=>q.id);
+  const prov=provasDe(t).filter(q=>!vis[q.id]&&!ex.has(q.id)).map(q=>q.id);
   let ids;
   if(prov.length){const ni=Math.min(nI,nov.length);ids=prov.slice(0,n-ni);ids=ids.concat(nov.slice(0,n-ids.length))}
-  else{const err=Object.keys(S.erros).filter(q=>S.Q[q]&&temaQ(S.Q[q])===t);
-    const vistas=ined.filter(q=>vis[q.id]).map(q=>q.id).sort(()=>Math.random()-.5);
+  else{const err=Object.keys(S.erros).filter(q=>S.Q[q]&&temaQ(S.Q[q])===t&&!ex.has(q));
+    const vistas=ined.filter(q=>vis[q.id]&&!ex.has(q.id)&&!bl.has(q.b)).map(q=>q.id).sort(()=>Math.random()-.5);
     ids=[...new Set(err.slice(0,Math.ceil(n/2)).concat(nov,vistas))]}
   return ids.slice(0,n)}
 /* ---------- meta progressiva e ajuste pelo desempenho ---------- */
@@ -318,15 +318,19 @@ function agendar(b,etapa,pct,quando){
   salvaRev(r);return r}
 
 /* ---------- questões já vistas ---------- */
+/* questões vistas hoje ou ontem não voltam (evita inflar o acerto) */
+function recentes(d,sem){d=d||hoje();const a=addD(d,-1),m=new Set();Object.values(S.ses).forEach(s=>{if(s.id===sem)return;Object.entries(s.resp||{}).forEach(([q,r])=>{if(r.d&&r.d>=a&&r.d<=d)m.add(q)});if(!s.fim&&s.tipo!=='erros'&&s.ini&&s.ini>=a&&s.ini<=d)(s.qids||[]).forEach(q=>{if(!(s.resp||{})[q])m.add(q)})});return m}
+function blocosPerto(d){d=d||hoje();const m=new Set();if(typeof CAL!=='undefined'&&CAL)[-1,0,1].forEach(k=>{const b=CAL.porData[addD(d,k)];if(b)m.add(b)});if(d<INICIO&&S.banco){const bb=S.banco.blocos.map(x=>x.id).find(id=>!blocoFeito(id)&&GB(id).pronto);if(bb)m.add(bb)}return m}
+function semRecentes(ids,sem){const ex=recentes(hoje(),sem);return ids.filter(q=>!ex.has(q))}
 function respondidas(){const m={};Object.values(S.ses).forEach(s=>Object.entries(s.resp||{}).forEach(([q,r])=>{(m[q]=m[q]||[]).push(r)}));return m}
 function questoesRev(b){
-  const vis=respondidas();
-  if(GB(b).virt){const t=GB(b).tema,n=S.cfg.revN;let ids=provasDe(t).filter(q=>!vis[q.id]).map(q=>q.id).slice(0,n);
-    if(ids.length<n){const sesQ=(S.ses['b_'+b]?.qids)||[];const err=sesQ.filter(q=>S.erros[q]);const ined=S.banco.q.filter(q=>!q.prova&&q.r&&GB(q.b).tema===t&&!vis[q.id]).map(q=>q.id);ids=ids.concat(err,ined)}
-    return{ids:[...new Set(ids)].slice(0,n),extra:false}}const pool=S.banco.q.filter(q=>q.b===b&&q.r&&!vis[q.id]);
+  const vis=respondidas(),ex=recentes(hoje(),'r_'+b);
+  if(GB(b).virt){const t=GB(b).tema,n=S.cfg.revN;let ids=provasDe(t).filter(q=>!vis[q.id]&&!ex.has(q.id)).map(q=>q.id).slice(0,n);
+    if(ids.length<n){const sesQ=(S.ses['b_'+b]?.qids)||[];const err=sesQ.filter(q=>S.erros[q]&&!ex.has(q));const ined=S.banco.q.filter(q=>!q.prova&&q.r&&GB(q.b).tema===t&&!vis[q.id]&&!ex.has(q.id)).map(q=>q.id);ids=ids.concat(err,ined)}
+    return{ids:[...new Set(ids)].slice(0,n),extra:false}}const pool=S.banco.q.filter(q=>q.b===b&&q.r&&!vis[q.id]&&!ex.has(q.id));
   let ids=pool.slice(0,S.cfg.revN).map(q=>q.id),extra=false;
-  if(ids.length<S.cfg.revN){extra=true;const err=S.banco.q.filter(q=>q.b===b&&!q.r&&S.erros[q.id]).map(q=>q.id);
-    const resto=S.banco.q.filter(q=>q.b===b&&!q.r&&!S.erros[q.id]).map(q=>q.id).sort(()=>Math.random()-.5);
+  if(ids.length<S.cfg.revN){extra=true;const err=S.banco.q.filter(q=>q.b===b&&!q.r&&S.erros[q.id]&&!ex.has(q.id)).map(q=>q.id);
+    const resto=S.banco.q.filter(q=>q.b===b&&!q.r&&!S.erros[q.id]&&!ex.has(q.id)).map(q=>q.id).sort(()=>Math.random()-.5);
     ids=ids.concat(err,resto).slice(0,S.cfg.revN)}
   return{ids,extra}}
 
@@ -334,6 +338,11 @@ function questoesRev(b){
 function iniciar(o){
   // o: {tipo,b,etapa,rid,ids,lim,id}
   let s=S.ses[o.id];
+  if(!s&&(o.tipo==='bloco'||o.tipo==='rev'||o.tipo==='erros'||o.tipo==='ref'))o={...o,ids:semRecentes(o.ids,o.id)};
+  if(s&&!s.fim&&(s.tipo==='bloco'||s.tipo==='rev')){const ex=recentes(hoje(),s.id),r=s.resp||{};const pd0=/^PV_[A-Z]+_(.+)$/.exec(s.b||''),bl=pd0?blocosPerto(pd0[1]):null;if(bl)blocosPerto().forEach(x=>bl.add(x));const keep=s.qids.filter(q=>r[q]||(!ex.has(q)&&!(bl&&S.Q[q]&&bl.has(S.Q[q].b))));
+    if(keep.length<s.qids.length){let add=[];const pv=/^PV_([A-Z]+)_(.+)$/.exec(s.b||'');if(pv){add=poolTema(pv[1],s.qids.length,s.id,keep,pv[2]).filter(q=>!keep.includes(q)).slice(0,s.qids.length-keep.length)}
+      s={...s,qids:keep.concat(add)};if(S.db)salvaSes(s);else S.ses[s.id]=s}}
+  if(!s&&!o.ids.length){aviso('As questões deste grupo já apareceram hoje ou ontem. Para não inflar o seu acerto, elas voltam a partir de depois de amanhã.');return}
   if(!s||(s.fim&&o.tipo!=='bloco')){s={id:o.id,tipo:o.tipo,b:o.b||null,etapa:o.etapa||0,rid:o.rid||null,qids:o.ids,resp:{},fim:false,pct:null,ini:hoje()};if(S.db)salvaSes(s);else S.ses[s.id]=s}
   S.cur={sid:s.id,lim:o.lim||null,feitas:0,sel:null,ch:false,cut:{},mostra:false,ord:[],ver:null};
   S.tab='q';render()}
@@ -1119,17 +1128,17 @@ document.addEventListener('click',e=>{
   if(go){$('#mod').innerHTML='';
     const b=el.dataset.b;
     if(go==='bloco'||go==='plantao'){const ids=S.banco.q.filter(q=>q.b===b&&!q.r).map(q=>q.id);iniciar({id:'b_'+b,tipo:'bloco',b,ids,lim:go==='plantao'?5:null})}
-    if(go==='grande'){const t=el.dataset.t;let ids=poolTema(t,20);if(!ids.length)ids=provasDe(t).map(q=>q.id).sort(()=>Math.random()-.5).slice(0,20);iniciar({id:'g_'+t+'_'+Date.now(),tipo:'livre',ids})}
-    if(go==='dia'){const t=el.dataset.t,b=idDia(t,el.dataset.d||hoje());const s=sesBloco(b);const ids=s?.qids||poolTema(t,nDia(t));iniciar({id:'b_'+b,tipo:'bloco',b,ids,lim:el.dataset.lim?5:null})}
+    if(go==='grande'){const t=el.dataset.t;let ids=poolTema(t,20);if(!ids.length)ids=semRecentes(provasDe(t).map(q=>q.id)).sort(()=>Math.random()-.5).slice(0,20);if(!ids.length){aviso('As questões deste tema já apareceram hoje ou ontem. Para não inflar o seu acerto, elas voltam a partir de depois de amanhã.');return}iniciar({id:'g_'+t+'_'+Date.now(),tipo:'livre',ids})}
+    if(go==='dia'){const t=el.dataset.t,b=idDia(t,el.dataset.d||hoje());const s=sesBloco(b);const ids=s?.qids||poolTema(t,nDia(t),null,null,el.dataset.d||hoje());iniciar({id:'b_'+b,tipo:'bloco',b,ids,lim:el.dataset.lim?5:null})}
     if(go==='marcadas'){const f=el.dataset.f;const ids=Object.entries(S.notas).filter(([q,n])=>S.Q[q]&&(f==='fav'?n.fav:n.txt)).map(([q])=>q);if(ids.length)iniciar({id:'m_'+f+'_'+Date.now(),tipo:'livre',ids})}
     if(go==='uma'){const q=el.dataset.q;const ja=Object.values(S.ses).filter(s=>s.resp&&s.resp[q]&&s.resp[q].d===hoje()).sort((a,b)=>(b.dFim||'')<(a.dFim||'')?-1:1)[0];if(ja){reverSes(ja.id,q);return}if(S.Q[q])iniciar({id:'u_'+q+'_'+Date.now(),tipo:'livre',ids:[q]})}
     if(go==='rever'){reverSes(el.dataset.s);return}
-    if(go==='ref2'){const t=el.dataset.t,n=S.cfg.diaN||20;const err=Object.keys(S.erros).filter(q=>S.Q[q]&&temaQ(S.Q[q])===t).slice(0,Math.ceil(n/2));const ids=[...new Set(err.concat(poolTema(t,n)))].slice(0,n);if(ids.length)iniciar({id:'RF_'+t+'_'+hoje()+'_'+Date.now(),tipo:'ref',ids});else aviso('Não há questões novas deste tema agora.')}
-    if(go==='ref'){const t=el.dataset.t,n=Number(el.dataset.n)||10;const err=Object.keys(S.erros).filter(q=>S.Q[q]&&temaQ(S.Q[q])===t);const ids=[...new Set(err.concat(poolTema(t,n)))].slice(0,n);if(ids.length)iniciar({id:'RF_'+t+'_'+hoje()+'_'+Date.now(),tipo:'ref',ids})}
+    if(go==='ref2'){const t=el.dataset.t,n=S.cfg.diaN||20;const err=semRecentes(Object.keys(S.erros).filter(q=>S.Q[q]&&temaQ(S.Q[q])===t)).slice(0,Math.ceil(n/2));const ids=[...new Set(err.concat(poolTema(t,n)))].slice(0,n);if(ids.length)iniciar({id:'RF_'+t+'_'+hoje()+'_'+Date.now(),tipo:'ref',ids});else aviso('Não há questões novas deste tema agora.')}
+    if(go==='ref'){const t=el.dataset.t,n=Number(el.dataset.n)||10;const err=semRecentes(Object.keys(S.erros).filter(q=>S.Q[q]&&temaQ(S.Q[q])===t));const ids=[...new Set(err.concat(poolTema(t,n)))].slice(0,n);if(ids.length)iniciar({id:'RF_'+t+'_'+hoje()+'_'+Date.now(),tipo:'ref',ids})}
     if(go==='ano'){const y=Number(el.dataset.y),sid='ano_'+y,s=S.ses[sid];const ids=S.banco.q.filter(q=>q.prova===y).sort(ordP).map(q=>q.id);if(s&&s.fim){iniciar({id:'ano_'+y+'_'+Date.now(),tipo:'livre',ids})}else iniciar({id:sid,tipo:'livre',ids})}
     if(go==='refazer'){const ids=S.banco.q.filter(q=>q.b===b&&!q.r).map(q=>q.id);iniciar({id:'l_'+b+'_'+Date.now(),tipo:'livre',b,ids})}
     if(go==='rev'){const r=S.revs[el.dataset.r];const sid='r_'+r.id;let ids=S.ses[sid]?.qids;if(!ids){const x=questoesRev(r.b);ids=x.ids}iniciar({id:sid,tipo:'rev',b:r.b,etapa:r.etapa,rid:r.id,ids})}
-    if(go==='erros'){const ids=Object.keys(S.erros).filter(q=>S.Q[q]).sort(()=>Math.random()-.5).slice(0,10);if(ids.length)iniciar({id:'e_'+hoje()+'_'+Date.now(),tipo:'erros',ids})}
+    if(go==='erros'){const ids=semRecentes(Object.keys(S.erros).filter(q=>S.Q[q])).sort(()=>Math.random()-.5).slice(0,10);if(ids.length)iniciar({id:'e_'+hoje()+'_'+Date.now(),tipo:'erros',ids});else aviso('As questões que você errou hoje ou ontem voltam a partir de depois de amanhã, para não inflar o seu acerto.')}
     if(go==='resumo'){S.cur={sid:'b_'+b};S.tab='res';render()}
     if(go==='fc'||go==='fcadi'||go==='fcreg'){fcIniciar(go,el.dataset.r)}
     if(go==='cont'){const s=S.ses[S.cur.sid];iniciar({id:s.id,tipo:s.tipo,b:s.b,ids:s.qids})}
@@ -1417,7 +1426,7 @@ function regAcesso(db,uid,liberado){if(S.dono)return;try{const id=new Date().toI
 /* ---------- carga ---------- */
 async function boot(d){
   if(d&&d.tab){S.tab=d.tab;pAtual=d.pAtual||null;mesVisto=d.mesVisto||null}
-  try{const r=await fetch('banco.json?v=1798860014');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
+  try{const r=await fetch('banco.json?v=1798860463');S.banco=await r.json()}catch(x){$('#app').innerHTML='<p>Não consegui abrir o banco de questões. Recarregue a página.</p>';return}
   S.banco.q.forEach(q=>S.Q[q.id]=q);S.banco.blocos.forEach(b=>S.B[b.id]=b);calBlocos();render();
   const timer=setTimeout(()=>{if(!S.loaded){S.offline=true;render()}},15000);
   if(typeof addEventListener==='function')addEventListener('online',()=>{if(S.offline&&S.loaded){S.offline=false;render()}});
